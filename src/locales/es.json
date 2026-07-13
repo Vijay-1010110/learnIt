@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "courses": "Cursos",
+    "admin": "Editor de Niveles"
+  },
+  "home": {
+    "welcome": "Bienvenido a",
+    "description": "Parques de juegos interactivos para la comprensión conceptual profunda en matemáticas y física.",
+    "start_learning": "Empezar a Aprender",
+    "explore": "Explora nuestra biblioteca de cursos interactivos y parques de física."
+  },
+  "courses": {
+    "available": "Cursos Disponibles",
+    "select": "Selecciona un curso para comenzar a aprender a través de parques interactivos.",
+    "none_found": "No se encontraron cursos en la base de datos.",
+    "chapters": "Capítulos",
+    "back": "Volver a Cursos"
+  }
+}

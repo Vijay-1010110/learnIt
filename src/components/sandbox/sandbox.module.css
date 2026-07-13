@@ -1,0 +1,89 @@
+.sandboxLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.playgroundArea {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.toolsContainer {
+  background: var(--bg-card);
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+[data-theme='dark'] .toolsContainer {
+  border-color: #333;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.toolsTitle {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.toolsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.toolItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toolHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+}
+
+.sliderGroup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.slider {
+  flex: 1;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.stepButton {
+  background: var(--text-primary);
+  color: var(--bg-card);
+  border: none;
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  padding-bottom: 2px;
+}
+
+.stepButton:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}

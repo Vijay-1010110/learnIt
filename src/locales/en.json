@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "courses": "Courses",
+    "admin": "Admin Level Editor"
+  },
+  "home": {
+    "welcome": "Welcome to",
+    "description": "Interactive playgrounds for deep conceptual understanding in math and physics.",
+    "start_learning": "Start Learning",
+    "explore": "Explore our library of interactive courses and physics sandboxes."
+  },
+  "courses": {
+    "available": "Available Courses",
+    "select": "Select a course to begin learning through interactive sandboxes.",
+    "none_found": "No courses found in the database.",
+    "chapters": "Chapters",
+    "back": "Back to Courses"
+  }
+}

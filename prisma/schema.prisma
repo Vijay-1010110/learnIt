@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Course {
+  id          String    @id @default(uuid())
+  title       String
+  description String
+  language    String    @default("en")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  
+  chapters    Chapter[]
+}
+
+model Chapter {
+  id          String    @id @default(uuid())
+  title       String
+  order       Int       @default(0)
+  courseId    String
+  course      Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  
+  lessons     Lesson[]
+}
+
+model Lesson {
+  id                String   @id @default(uuid())
+  title             String
+  content           String   @default("")
+  order             Int      @default(0)
+  chapterId         String?
+  chapter           Chapter? @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  
+  // This JSON field powers the Sandbox Game Engine
+  // It stores playgroundType, variables[], tools[]
+  sandboxConfigJson String   
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
