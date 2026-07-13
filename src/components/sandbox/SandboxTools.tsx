@@ -1,11 +1,56 @@
 'use client';
 import { useSandboxStore } from '@/store/sandboxStore';
 import styles from './sandbox.module.css';
+import { useState, useEffect, useRef } from 'react';
 
 export default function SandboxTools() {
   const tools = useSandboxStore((state) => state.tools);
   const variables = useSandboxStore((state) => state.variables);
   const setVariable = useSandboxStore((state) => state.setVariable);
+
+  // Animation Loop State
+  const [playing, setPlaying] = useState<Record<string, boolean>>({});
+  const requestRef = useRef<number | null>(null);
+  const lastTimeRef = useRef<number>(0);
+
+  useEffect(() => {
+    const activeTools = tools.filter(t => t.type === 'PLAYBACK' && playing[t.id]);
+    
+    if (activeTools.length === 0) {
+      if (requestRef.current) cancelAnimationFrame(requestRef.current);
+      return;
+    }
+
+    const animate = (time: number) => {
+      // Throttle to 30 FPS (approx 33.3ms per frame)
+      if (time - lastTimeRef.current >= 33.3) {
+        lastTimeRef.current = time;
+        
+        const currentVariables = useSandboxStore.getState().variables;
+        const setVar = useSandboxStore.getState().setVariable;
+        
+        activeTools.forEach(tool => {
+           const v = currentVariables[tool.targetVariableId];
+           if (v) {
+              let nextVal = v.value + (tool.speed || 0.1);
+              if (nextVal > v.max) nextVal = v.min; // Loop back
+              setVar(tool.targetVariableId, nextVal);
+           }
+        });
+      }
+      requestRef.current = requestAnimationFrame(animate);
+    };
+
+    requestRef.current = requestAnimationFrame(animate);
+
+    return () => {
+      if (requestRef.current) cancelAnimationFrame(requestRef.current);
+    };
+  }, [playing, tools]);
+
+  const togglePlay = (toolId: string) => {
+    setPlaying(prev => ({ ...prev, [toolId]: !prev[toolId] }));
+  };
 
   if (tools.length === 0) return null;
 
@@ -52,6 +97,32 @@ export default function SandboxTools() {
               </div>
             );
           }
+
+          if (tool.type === 'PLAYBACK') {
+            const isPlaying = playing[tool.id];
+            return (
+              <div key={tool.id} className={styles.toolItem} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div className={styles.toolHeader} style={{ marginBottom: 0 }}>
+                  <label>{tool.label} ({variable.value.toFixed(1)})</label>
+                </div>
+                <button 
+                  onClick={() => togglePlay(tool.id)}
+                  style={{ 
+                    padding: '0.5rem 1rem', 
+                    background: isPlaying ? '#ef4444' : 'var(--primary-color)', 
+                    color: '#fff', 
+                    border: 'none', 
+                    borderRadius: '6px',
+                    cursor: 'pointer',
+                    fontWeight: 500
+                  }}
+                >
+                  {isPlaying ? '⏸ Pause' : '▶ Play'}
+                </button>
+              </div>
+            );
+          }
+
           return null;
         })}
       </div>

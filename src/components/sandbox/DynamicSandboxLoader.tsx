@@ -57,7 +57,7 @@ export default function DynamicSandboxLoader({ configJson }: { configJson: strin
       </div>
       
       {/* Conditionally render the correct engine based on the database config */}
-      {engineType === '2D_MATH' && <MathGraph2D graphType={graphType} />}
+      {engineType === '2D_MATH' && <MathGraph2D />}
       {engineType === '3D_PHYSICS' && <PhysicsGraph3D />}
       
       <SandboxTools />

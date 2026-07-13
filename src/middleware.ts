@@ -13,7 +13,7 @@ export async function middleware(req: NextRequest) {
     }
 
     // Check for the auth cookie
-    const token = req.cookies.get('admin_token')?.value;
+    const token = req.cookies.get('auth_token')?.value || req.cookies.get('admin_token')?.value;
 
     if (!token) {
       // No token found, redirect to login
@@ -23,7 +23,11 @@ export async function middleware(req: NextRequest) {
     try {
       // Verify the token
       const payload = await verifyAuth(token);
-      if (payload.role !== 'admin') {
+      
+      // Allow legacy admin or new ADMIN / SUPER_ADMIN
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const role = (payload as any).role;
+      if (role !== 'admin' && role !== 'ADMIN' && role !== 'SUPER_ADMIN') {
         throw new Error('Invalid role');
       }
       return NextResponse.next();

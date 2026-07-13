@@ -16,6 +16,8 @@ export default function MathGraph2D() {
   const domain = useSandboxStore((state) => state.domain);
   const showGrid = useSandboxStore((state) => state.showGrid);
   const transformMatrix = useSandboxStore((state) => state.transformMatrix);
+  const highlights = useSandboxStore((state) => state.highlights) || [];
+  const texts = useSandboxStore((state) => state.texts) || [];
 
   // We memoize the X-values based on the domain so we don't recalculate the array layout constantly
   const xValues = useMemo(() => {
@@ -82,7 +84,20 @@ export default function MathGraph2D() {
       .y1(d => yScale(d.y1))
       .curve(d3.curveNatural);
 
-      // Pre-compile Matrix
+    // Pre-compile Math.js expressions for performance
+    const compiledFuncs: Record<string, math.EvalFunction> = {};
+    functions.forEach(f => {
+      try { compiledFuncs[f.id] = math.compile(f.expr); } catch (e) {}
+    });
+
+    const compiledPointsX: Record<string, math.EvalFunction> = {};
+    const compiledPointsY: Record<string, math.EvalFunction> = {};
+    points.forEach(p => {
+      try { compiledPointsX[p.id] = math.compile(p.xExpr); } catch (e) {}
+      try { compiledPointsY[p.id] = math.compile(p.yExpr); } catch (e) {}
+    });
+
+    // Pre-compile Matrix
       const compiledMatrix: math.EvalFunction[] = [];
       if (transformMatrix) {
         transformMatrix.forEach(expr => {
@@ -204,14 +219,56 @@ export default function MathGraph2D() {
           }
         }
 
-        return { functionData, regionData, pointData, gridData };
+        // Calculate Highlights (polygons to support shearing)
+        const highlightData: Record<string, [number, number][]> = {};
+        highlights.forEach(h => {
+            const corners = [
+                [h.xDomain[0], h.yDomain[0]],
+                [h.xDomain[1], h.yDomain[0]],
+                [h.xDomain[1], h.yDomain[1]],
+                [h.xDomain[0], h.yDomain[1]],
+                [h.xDomain[0], h.yDomain[0]] // close path
+            ];
+            highlightData[h.id] = corners.map(c => {
+                let finalX = c[0]; let finalY = c[1];
+                if (matrixVals) {
+                    finalX = matrixVals[0]*c[0] + matrixVals[2]*c[1];
+                    finalY = matrixVals[1]*c[0] + matrixVals[3]*c[1];
+                }
+                return [finalX, finalY] as [number, number];
+            });
+        });
+
+        // Calculate Texts
+        const textData: Record<string, {x: number, y: number, evaluatedText: string, color?: string}> = {};
+        texts.forEach(t => {
+            const evaluatedText = t.text.replace(/\{\{([\s\S]+?)\}\}/g, (match, expr) => {
+                try {
+                    const result = math.evaluate(expr, pointScope);
+                    if (typeof result === 'number') {
+                        return Number.isInteger(result) ? result.toString() : result.toFixed(2);
+                    }
+                    return String(result);
+                } catch(e) { return match; }
+            });
+            
+            let finalX = t.x; let finalY = t.y;
+            if (matrixVals) {
+               finalX = matrixVals[0]*t.x + matrixVals[2]*t.y;
+               finalY = matrixVals[1]*t.x + matrixVals[3]*t.y;
+            }
+            textData[t.id] = { x: finalX, y: finalY, evaluatedText, color: t.color };
+        });
+
+        return { functionData, regionData, pointData, gridData, highlightData, textData };
       };
 
     // --- Initial Render ---
     const initialData = calculateGraphData();
     
     // Draw Grid Lines (underneath everything)
-    const gridElements: Record<string, d3.Selection<SVGLineElement, unknown, null, undefined>> = {};
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const gridElements: Record<string, d3.Selection<SVGLineElement, any, null, undefined>> = {};
     if (showGrid) {
       initialData.gridData.forEach(line => {
         gridElements[line.id] = g.append('line')
@@ -222,8 +279,20 @@ export default function MathGraph2D() {
       });
     }
 
+    // Draw Highlights (below regions)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const highlightPaths: Record<string, d3.Selection<SVGPathElement, any, null, undefined>> = {};
+    highlights.forEach(h => {
+      highlightPaths[h.id] = g.append('path')
+        .datum(initialData.highlightData[h.id])
+        .attr('fill', h.color || 'rgba(255, 255, 0, 0.2)')
+        .attr('stroke', 'none')
+        .attr('d', lineGen);
+    });
+
     // Draw Regions first (so they sit behind the lines)
-    const regionPaths: Record<string, d3.Selection<SVGPathElement, unknown, null, undefined>> = {};
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const regionPaths: Record<string, d3.Selection<SVGPathElement, any, null, undefined>> = {};
     regions.forEach(r => {
       regionPaths[r.id] = g.append('path')
         .datum(initialData.regionData[r.id])
@@ -231,8 +300,9 @@ export default function MathGraph2D() {
         .attr('d', areaGen);
     });
 
-    // Draw Function Lines
-    const functionPaths: Record<string, d3.Selection<SVGPathElement, unknown, null, undefined>> = {};
+    // Draw Functions
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const functionPaths: Record<string, d3.Selection<SVGPathElement, any, null, undefined>> = {};
     functions.forEach(f => {
       functionPaths[f.id] = g.append('path')
         .datum(initialData.functionData[f.id])
@@ -286,8 +356,10 @@ export default function MathGraph2D() {
     });
 
     // Draw Points
-    const pointCircles: Record<string, d3.Selection<SVGCircleElement, unknown, null, undefined>> = {};
-    const pointLabels: Record<string, d3.Selection<SVGTextElement, unknown, null, undefined>> = {};
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const pointCircles: Record<string, d3.Selection<SVGCircleElement, any, null, undefined>> = {};
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const pointLabels: Record<string, d3.Selection<SVGTextElement, any, null, undefined>> = {};
     
     points.forEach(p => {
       const data = initialData.pointData[p.id];
@@ -308,6 +380,21 @@ export default function MathGraph2D() {
           .style('font-family', 'KaTeX_Math, serif')
           .text(data.label);
       }
+    });
+
+    // Draw Live Canvas Texts
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const canvasTexts: Record<string, d3.Selection<SVGTextElement, any, null, undefined>> = {};
+    texts.forEach(t => {
+      const data = initialData.textData[t.id];
+      if (!data) return;
+      canvasTexts[t.id] = g.append('text')
+        .attr('x', xScale(data.x))
+        .attr('y', yScale(data.y))
+        .attr('fill', data.color || 'var(--text-primary)')
+        .style('font-size', '16px')
+        .style('font-family', 'KaTeX_Math, serif')
+        .text(data.evaluatedText);
     });
 
     // --- Expose Update Method for GSAP Animation ---
@@ -334,6 +421,17 @@ export default function MathGraph2D() {
           gsap.to(regionPaths[r.id].node(), {
             duration: 0.3,
             attr: { d: areaGen(newData.regionData[r.id]) ?? '' },
+            ease: 'power2.out'
+          });
+        }
+      });
+
+      // Animate Highlights
+      highlights.forEach(h => {
+        if (highlightPaths[h.id]) {
+          gsap.to(highlightPaths[h.id].node(), {
+            duration: 0.3,
+            attr: { d: lineGen(newData.highlightData[h.id]) ?? '' },
             ease: 'power2.out'
           });
         }
@@ -401,11 +499,26 @@ export default function MathGraph2D() {
           }
         }
       });
+
+      // Animate Texts
+      texts.forEach(t => {
+        const data = newData.textData[t.id];
+        if (!data || !canvasTexts[t.id]) return;
+        
+        // Update text content immediately (GSAP doesn't animate text content well without plugins)
+        canvasTexts[t.id].text(data.evaluatedText);
+        
+        gsap.to(canvasTexts[t.id].node(), {
+          duration: 0.3,
+          attr: { x: xScale(data.x), y: yScale(data.y) },
+          ease: 'power2.out'
+        });
+      });
     };
 
   // Only re-run the complete D3 setup if the structural definition changes
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [functions.length, regions.length, points.length, domain[0], domain[1], showGrid, transformMatrix ? 'mat' : '']); 
+  }, [functions.length, regions.length, points.length, highlights.length, texts.length, domain[0], domain[1], showGrid, transformMatrix ? 'mat' : '']); 
 
   // --- React to Variable Changes ---
   useEffect(() => {

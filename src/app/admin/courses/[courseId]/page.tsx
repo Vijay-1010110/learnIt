@@ -1,7 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { createChapter } from '@/actions/admin';
+import { createChapter, pushCourseToPublic } from '@/actions/admin';
 
 export default async function AdminCourseDetailsPage({ params }: { params: Promise<{ courseId: string }> }) {
   const { courseId } = await params;
@@ -20,13 +20,34 @@ export default async function AdminCourseDetailsPage({ params }: { params: Promi
 
   // We need to bind the courseId to the server action
   const createChapterAction = createChapter.bind(null, course.id);
+  const pushCourseAction = pushCourseToPublic.bind(null, course.id);
 
   return (
     <div>
-      <div style={{ marginBottom: '2rem' }}>
-        <Link href="/admin/courses" style={{ color: 'var(--text-secondary)', textDecoration: 'none', marginBottom: '1rem', display: 'inline-block' }}>&larr; Back to Courses</Link>
-        <h1 style={{ fontSize: '2rem', margin: '0 0 0.5rem 0' }}>{course.title}</h1>
-        <p style={{ margin: 0, color: 'var(--text-secondary)' }}>{course.description}</p>
+      <div style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div>
+          <Link href="/admin/courses" style={{ color: 'var(--text-secondary)', textDecoration: 'none', marginBottom: '1rem', display: 'inline-block' }}>&larr; Back to Courses</Link>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '0.5rem' }}>
+            <h1 style={{ fontSize: '2rem', margin: 0 }}>{course.title}</h1>
+            <span style={{ padding: '0.25rem 0.75rem', borderRadius: '100px', fontSize: '0.85rem', fontWeight: 600, background: course.status === 'PUBLISHED' ? '#dcfce7' : course.status === 'IN_REVIEW' ? '#fef08a' : '#e2e8f0', color: course.status === 'PUBLISHED' ? '#166534' : course.status === 'IN_REVIEW' ? '#854d0e' : '#475569' }}>
+              {course.status}
+            </span>
+          </div>
+          <p style={{ margin: 0, color: 'var(--text-secondary)' }}>{course.description}</p>
+        </div>
+        
+        {course.status === 'DRAFT' && (
+          <form action={pushCourseAction}>
+            <button type="submit" className="btn btn-primary" style={{ padding: '0.75rem 1.5rem', fontWeight: 600 }}>
+              Push to Public &uarr;
+            </button>
+          </form>
+        )}
+        {course.status === 'IN_REVIEW' && (
+          <button disabled className="btn btn-secondary" style={{ padding: '0.75rem 1.5rem', fontWeight: 600, opacity: 0.7, cursor: 'not-allowed' }}>
+            Pending Review
+          </button>
+        )}
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 350px', gap: '2rem' }}>

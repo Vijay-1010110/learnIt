@@ -1,14 +1,42 @@
 import { prisma } from '../src/lib/prisma';
+import bcrypt from 'bcryptjs';
 
 async function main() {
-  console.log('Seeding demo course...');
+  console.log('Seeding demo course and accounts...');
 
-  // 1. Create a Course
+  // 1. Create Default Users
+  const superAdminPassword = bcrypt.hashSync('superadmin', 10);
+  const adminPassword = bcrypt.hashSync('admin123', 10);
+
+  const superAdmin = await prisma.user.create({
+    data: {
+      email: 'super@admin.com',
+      passwordHash: superAdminPassword,
+      role: 'SUPER_ADMIN',
+      name: 'Super Admin',
+    }
+  });
+  console.log('Created SUPER_ADMIN (super@admin.com / superadmin)');
+
+  const admin = await prisma.user.create({
+    data: {
+      email: 'admin@admin.com',
+      passwordHash: adminPassword,
+      role: 'ADMIN',
+      name: 'Local Admin',
+    }
+  });
+  console.log('Created ADMIN (admin@admin.com / admin123)');
+
+  // 2. Create a Course authored by Super Admin
   const course = await prisma.course.create({
     data: {
       title: 'Interactive Mathematics & Physics',
       description: 'Master the fundamental concepts of waves, algebra, and spatial reasoning through interactive play.',
       language: 'en',
+      authorId: superAdmin.id,
+      status: 'PUBLISHED',
+      pricingType: 'FREE',
       chapters: {
         create: [
           {
@@ -19,6 +47,7 @@ async function main() {
                 {
                   title: '1. The Sine Wave',
                   order: 1,
+                  isPreview: true, // Mark first lesson as free trial preview
                   content: '## Understanding Sine Waves\n\nA sine wave is a mathematical curve that describes a smooth periodic oscillation. It occurs naturally in many areas of physics, including sound waves, light waves, and alternating current.\n\nThe general equation is:\n$$y(t) = A \\sin(2 \\pi f t)$$\n\n- $A$ represents **Amplitude** (how tall the wave is).\n- $f$ represents **Frequency** (how tightly packed the waves are).\n\n**Goal:** Use the sliders below to see how modifying Amplitude and Frequency physically changes the wave.',
                     sandboxConfigJson: JSON.stringify({
                       playgroundType: '2D_MATH',
@@ -59,20 +88,27 @@ async function main() {
                     })
                 },
                 {
-                  title: '3. Spatial Rotation in 3D',
+                  title: '3. Spatial Waves & Vectors in 3D',
                   order: 3,
-                  content: '## 3D Spatial Reasoning\n\nMathematics isn\'t just lines on a graph. To understand physics, we must understand 3D space.\n\nEuler angles allow us to rotate a 3D object around the X, Y, and Z axes. \n\n**Goal:** Use the sliders to rotate the cube. Can you visualize how changing the X rotation differs from the Y rotation?',
+                  content: '## Advanced 3D Engine\n\nMathematics isn\'t just lines on a graph. To understand physics, we must understand 3D space.\n\nOur advanced 3D Engine dynamically parses mathematical strings (like `$z = \\sin(x - t) + \\cos(y - t)$`) into undulating 3D meshes in real-time at 24 FPS!\n\nIt also supports dynamic Vectors and Points that track along with the math.\n\n**Goal:** Press the **Play** button on the Time (t) slider to watch the 3D surface ripple like a water wave, while the tracking vector accurately traces the spatial coordinates!',
                   sandboxConfigJson: JSON.stringify({
-                    playgroundType: '3D_PHYSICS',
+                    playgroundType: '3D_MATH',
                     variables: [
-                      { id: 'rotX', value: 0, min: 0, max: 6.28 },
-                      { id: 'rotY', value: 0, min: 0, max: 6.28 },
-                      { id: 'rotZ', value: 0, min: 0, max: 6.28 }
+                      { id: 't', value: 0, min: 0, max: 20, step: 0.1 },
+                      { id: 'amp', value: 1.5, min: 0.1, max: 3, step: 0.1 }
+                    ],
+                    functions3d: [
+                      { id: 'f1', expr: 'amp * (sin(x - t) + cos(y - t))', color: '#0070f3', opacity: 0.8 }
+                    ],
+                    points3d: [
+                      { id: 'p1', xExpr: 'cos(t)*3', yExpr: 'amp * (sin(cos(t)*3 - t) + cos(sin(t)*3 - t))', zExpr: 'sin(t)*3', color: '#ff0000', label: 'P(t)' }
+                    ],
+                    vectors3d: [
+                      { id: 'v1', startX: '0', startY: '-2', startZ: '0', endX: 'cos(t)*3', endY: 'amp * (sin(cos(t)*3 - t) + cos(sin(t)*3 - t))', endZ: 'sin(t)*3', color: '#16a34a', label: 'v(t)' }
                     ],
                     tools: [
-                      { id: 't4', type: 'SLIDER', targetVariableId: 'rotX', label: 'Rotate X' },
-                      { id: 't5', type: 'SLIDER', targetVariableId: 'rotY', label: 'Rotate Y' },
-                      { id: 't6', type: 'SLIDER', targetVariableId: 'rotZ', label: 'Rotate Z' }
+                      { id: 'tool_time', type: 'PLAYBACK', targetVariableId: 't', label: 'Time (t)', speed: 0.1 },
+                      { id: 'tool_amp', type: 'SLIDER', targetVariableId: 'amp', label: 'Wave Amplitude' }
                     ]
                   })
                 },
@@ -120,6 +156,38 @@ async function main() {
                     ],
                     tools: [
                       { id: 't1', type: 'SLIDER', targetVariableId: 'k', label: 'Shear (X)' }
+                    ]
+                  })
+                },
+                {
+                  title: '6. Advanced Features Showcase',
+                  order: 6,
+                  content: '## Advanced Sandbox Features\n\nThis sandbox demonstrates the new advanced engine capabilities:\n\n- **Live Equations:** The text you are reading right now calculates live variables! The radius of the blue circle is **{{ r }}**, which means the Area is exactly **{{ pi * r^2 }}**. Move the radius slider and watch these numbers change in real time!\n- **Playback Animation:** Press the **Play** button on the Time variable (`t`) to see the red particle continuously revolve around the circle at 30 FPS.\n- **Highlights:** Notice the perfectly mapped green rectangle in the first quadrant, rendering via the `HIGHLIGHTS` config.\n- **Canvas Text:** Look directly at the graph! A dynamic label calculates the area.\n\n**Goal:** Turn on the playback, drag the radius slider, and observe how the engine beautifully updates the text, graph, points, and labels all at once.',
+                  sandboxConfigJson: JSON.stringify({
+                    playgroundType: '2D_MATH',
+                    domain: [-10, 10],
+                    showGrid: true,
+                    variables: [
+                      { id: 't', value: 0, min: 0, max: 6.28 },
+                      { id: 'r', value: 5, min: 1, max: 9 }
+                    ],
+                    functions: [
+                      { id: 'circle_top', expr: 'sqrt(r^2 - x^2)', color: '#0070f3' },
+                      { id: 'circle_bot', expr: '-sqrt(r^2 - x^2)', color: '#0070f3' }
+                    ],
+                    points: [
+                      { id: 'particle', xExpr: 'r * cos(t)', yExpr: 'r * sin(t)', color: '#ef4444', showGuides: true }
+                    ],
+                    highlights: [
+                      { id: 'h1', type: 'RECT', xDomain: [0, 9], yDomain: [0, 9], color: 'rgba(34, 197, 94, 0.1)' }
+                    ],
+                    texts: [
+                      { id: 'canvas_label', text: 'Area = {{ pi * r^2 }}', x: -4, y: 8, color: 'var(--text-primary)' },
+                      { id: 'particle_label', text: 'p=({{ r * cos(t) }}, {{ r * sin(t) }})', x: 2, y: -8, color: '#ef4444' }
+                    ],
+                    tools: [
+                      { id: 't1', type: 'PLAYBACK', targetVariableId: 't', label: 'Time (t)', speed: 0.05 },
+                      { id: 't2', type: 'SLIDER', targetVariableId: 'r', label: 'Radius (r)' }
                     ]
                   })
                 }

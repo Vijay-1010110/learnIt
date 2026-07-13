@@ -2,15 +2,24 @@
 import { prisma } from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { getUserSession } from '@/lib/auth';
 
 export async function createCourse(formData: FormData) {
   const title = formData.get('title') as string;
   const description = formData.get('description') as string;
 
-  if (!title || !description) return { error: 'Missing fields' };
+  if (!title || !description) throw new Error('Missing fields');
+
+  const session = await getUserSession();
+  if (!session) throw new Error('Unauthorized');
 
   const course = await prisma.course.create({
-    data: { title, description }
+    data: { 
+      title, 
+      description,
+      authorId: session.userId,
+      status: 'DRAFT', // Default new courses to DRAFT in local repo
+    }
   });
 
   revalidatePath('/admin/courses');
@@ -21,7 +30,7 @@ export async function createChapter(courseId: string, formData: FormData) {
   const title = formData.get('title') as string;
   const order = parseInt(formData.get('order') as string, 10) || 0;
 
-  if (!title) return { error: 'Missing fields' };
+  if (!title) throw new Error('Missing fields');
 
   const chapter = await prisma.chapter.create({
     data: { title, order, courseId }
@@ -35,13 +44,23 @@ export async function createLesson(chapterId: string, courseId: string, formData
   const title = formData.get('title') as string;
   const order = parseInt(formData.get('order') as string, 10) || 0;
 
-  if (!title) return { error: 'Missing fields' };
+  if (!title) throw new Error('Missing fields');
 
-  // Default empty sandbox config
+  // Default 3D Sandbox config for demonstration
   const defaultConfig = JSON.stringify({
-    playgroundType: '2D_MATH',
-    graphType: 'SINE',
-    variables: [],
+    playgroundType: '3D_MATH',
+    variables: [
+      { id: 't', value: 0, min: 0, max: 10, step: 0.1 }
+    ],
+    functions3d: [
+      { id: 'f1', expr: 'sin(x - t) + cos(y - t)', color: '#0070f3', opacity: 0.8 }
+    ],
+    points3d: [
+      { id: 'p1', xExpr: 'cos(t)*2', yExpr: 'sin(t)*2', zExpr: 't/2', color: '#ff0000', label: 'P(t)' }
+    ],
+    vectors3d: [
+      { id: 'v1', startX: '0', startY: '0', startZ: '0', endX: 'cos(t)*2', endY: 'sin(t)*2', endZ: 't/2', color: '#16a34a', label: 'v(t)' }
+    ],
     tools: []
   });
 
@@ -59,7 +78,7 @@ export async function createLesson(chapterId: string, courseId: string, formData
   redirect(`/admin/courses/${courseId}/chapters/${chapterId}/lessons/${lesson.id}`);
 }
 
-export async function updateLessonContent(lessonId: string, courseId: string, chapterId: string, formData: FormData) {
+export async function updateLessonContent(lessonId: string, courseId: string, chapterId: string, prevState: any, formData: FormData) {
   const content = formData.get('content') as string;
   const sandboxConfigJson = formData.get('sandboxConfigJson') as string;
 
@@ -80,4 +99,77 @@ export async function updateLessonContent(lessonId: string, courseId: string, ch
   revalidatePath(`/courses/${courseId}/chapters/${chapterId}/lessons/${lessonId}`);
   
   return { success: true };
+}
+
+export async function pushCourseToPublic(courseId: string) {
+  const session = await getUserSession();
+  if (!session) throw new Error('Unauthorized');
+
+  // Verify course ownership
+  const course = await prisma.course.findUnique({ where: { id: courseId } });
+  if (!course || course.authorId !== session.userId) {
+    throw new Error('You do not own this course');
+  }
+
+  // Create Publish Request
+  await prisma.publishRequest.create({
+    data: {
+      courseId,
+      requestedById: session.userId,
+      status: 'PENDING'
+    }
+  });
+
+  // Update course status to IN_REVIEW
+  await prisma.course.update({
+    where: { id: courseId },
+    data: { status: 'IN_REVIEW' }
+  });
+
+  revalidatePath(`/admin/courses/${courseId}`);
+  redirect(`/admin/courses/${courseId}`);
+}
+
+export async function approvePublishRequest(requestId: string) {
+  const session = await getUserSession();
+  if (!session || session.role !== 'SUPER_ADMIN') throw new Error('Unauthorized');
+
+  const request = await prisma.publishRequest.findUnique({ where: { id: requestId } });
+  if (!request) throw new Error('Not found');
+
+  // Approve request
+  await prisma.publishRequest.update({
+    where: { id: requestId },
+    data: { status: 'APPROVED' }
+  });
+
+  // Make course PUBLIC
+  await prisma.course.update({
+    where: { id: request.courseId },
+    data: { status: 'PUBLISHED' }
+  });
+
+  revalidatePath('/admin/requests');
+}
+
+export async function rejectPublishRequest(requestId: string, comments: string) {
+  const session = await getUserSession();
+  if (!session || session.role !== 'SUPER_ADMIN') throw new Error('Unauthorized');
+
+  const request = await prisma.publishRequest.findUnique({ where: { id: requestId } });
+  if (!request) throw new Error('Not found');
+
+  // Reject request
+  await prisma.publishRequest.update({
+    where: { id: requestId },
+    data: { status: 'REJECTED', comments }
+  });
+
+  // Send course back to DRAFT
+  await prisma.course.update({
+    where: { id: request.courseId },
+    data: { status: 'DRAFT' }
+  });
+
+  revalidatePath('/admin/requests');
 }
