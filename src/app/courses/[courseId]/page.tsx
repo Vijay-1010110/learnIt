@@ -1,9 +1,11 @@
 import { prisma } from '@/lib/prisma';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import styles from './CourseNodeMap.module.css';
 
-export default async function CourseOverviewPage({ params }: { params: Promise<{ courseId: string }> }) {
+export default async function CourseNodeMapPage({ params }: { params: Promise<{ courseId: string }> }) {
   const { courseId } = await params;
+
   const course = await prisma.course.findUnique({
     where: { id: courseId },
     include: {
@@ -11,7 +13,12 @@ export default async function CourseOverviewPage({ params }: { params: Promise<{
         orderBy: { order: 'asc' },
         include: {
           lessons: {
-            orderBy: { order: 'asc' }
+            orderBy: { order: 'asc' },
+            include: {
+              slides: {
+                select: { id: true }
+              }
+            }
           }
         }
       }
@@ -23,65 +30,133 @@ export default async function CourseOverviewPage({ params }: { params: Promise<{
   }
 
   return (
-    <div className="container" style={{ paddingTop: '3rem', paddingBottom: '5rem', maxWidth: '800px' }}>
-      <Link href="/courses" style={{ color: 'var(--accent-blue)', fontWeight: 600, marginBottom: '2rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-        &larr; Back to Catalog
-      </Link>
-      
-      <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-        <h1 style={{ fontSize: '3rem', marginBottom: '1rem' }}>{course.title}</h1>
-        <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto' }}>
-          {course.description}
-        </p>
+    <div style={{ backgroundColor: 'var(--bg-color)', minHeight: '100vh', paddingBottom: '6rem' }}>
+      {/* Hero Header */}
+      <div className={styles.hero}>
+        <div style={{ maxWidth: '800px', margin: '0 auto', position: 'relative', zIndex: 10 }}>
+          <Link href="/courses" style={{ 
+            display: 'inline-flex', 
+            alignItems: 'center', 
+            color: 'rgba(255,255,255,0.8)', 
+            marginBottom: '1.5rem', 
+            fontWeight: 500,
+            textDecoration: 'none'
+          }}>
+            &larr; Back to Courses
+          </Link>
+          <h1 className={styles.heroTitle}>
+            {course.title}
+          </h1>
+          <p style={{ fontSize: '1.2rem', color: 'rgba(255,255,255,0.9)' }}>
+            {course.description}
+          </p>
+        </div>
       </div>
 
-      {course.chapters.length === 0 ? (
-        <div className="card" style={{ textAlign: 'center' }}>
-          <p>No chapters available yet.</p>
-        </div>
-      ) : (
-        <div className="timeline">
-          {course.chapters.map(chapter => (
-            <div key={chapter.id} className="timeline-item" style={{ position: 'relative', marginBottom: '4rem' }}>
-              <div className="timeline-node"></div>
-              
-              <div style={{ marginLeft: '1.5rem' }}>
-                <h2 style={{ fontSize: '1.75rem', marginBottom: '1.5rem', color: 'var(--text-primary)' }}>{chapter.title}</h2>
-                
-                {chapter.lessons.length === 0 ? (
-                  <p style={{ color: 'var(--text-secondary)', fontStyle: 'italic' }}>Lessons coming soon...</p>
-                ) : (
-                  <div style={{ display: 'grid', gap: '1rem' }}>
-                    {chapter.lessons.map((lesson, idx) => (
-                      <Link 
-                        key={lesson.id}
-                        href={`/courses/${course.id}/chapters/${chapter.id}/lessons/${lesson.id}`}
-                        style={{ display: 'block' }}
-                      >
-                        <div className="card" style={{ padding: '1.25rem 1.5rem', display: 'flex', alignItems: 'center' }}>
-                          <div style={{ 
-                            width: '40px', height: '40px', 
-                            borderRadius: '50%', 
-                            background: '#edf2f7', 
-                            display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            fontWeight: 700, color: 'var(--accent-blue)', marginRight: '1rem'
-                          }}>
-                            {idx + 1}
-                          </div>
-                          <div style={{ flex: 1 }}>
-                            <h3 style={{ margin: 0, fontSize: '1.1rem' }}>{lesson.title}</h3>
-                          </div>
-                          <div style={{ color: '#cbd5e0' }}>&rarr;</div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                )}
+      {/* Node Map Container */}
+      <div className="container" style={{ marginTop: '-2rem', position: 'relative', zIndex: 20 }}>
+        <div className={`card ${styles.cardContainer}`}>
+          
+          <div style={{ 
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'space-between', 
+            marginBottom: '3rem', 
+            paddingBottom: '2rem', 
+            borderBottom: '1px solid var(--text-secondary)',
+            flexWrap: 'wrap',
+            gap: '1rem'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <div style={{ fontSize: '2.5rem' }}>🏆</div>
+              <div>
+                <h3 style={{ marginBottom: '0.2rem' }}>Your Progress</h3>
+                <p style={{ fontSize: '0.9rem', margin: 0 }}>0 / {course.chapters.reduce((acc, ch) => acc + ch.lessons.length, 0)} Lessons Completed</p>
               </div>
             </div>
-          ))}
+            {course.chapters[0]?.lessons[0] && (
+              <Link 
+                href={`/lessons/${course.chapters[0].lessons[0].id}`}
+                className="btn btn-primary"
+              >
+                Resume Learning
+              </Link>
+            )}
+          </div>
+
+          <div style={{ position: 'relative', paddingTop: '2rem', paddingBottom: '4rem' }}>
+            {/* The vertical connection line (spine) */}
+            <div className={styles.spine}></div>
+
+            {course.chapters.map((chapter, chapterIdx) => (
+              <div key={chapter.id} style={{ marginBottom: '5rem', position: 'relative', zIndex: 10 }}>
+                {/* Chapter Banner */}
+                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '3rem' }}>
+                  <div style={{
+                    backgroundColor: 'var(--text-primary)',
+                    color: 'var(--bg-card)',
+                    padding: '0.5rem 2rem',
+                    borderRadius: '2rem',
+                    fontWeight: 'bold',
+                    textTransform: 'uppercase',
+                    letterSpacing: '1px',
+                    fontSize: '0.85rem',
+                    border: '4px solid var(--bg-card)',
+                    boxShadow: 'var(--shadow-sm)'
+                  }}>
+                    Unit {chapterIdx + 1}: {chapter.title}
+                  </div>
+                </div>
+
+                {/* Lessons (Nodes) */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '4rem' }}>
+                  {chapter.lessons.map((lesson, lessonIdx) => {
+                    const isLeft = lessonIdx % 2 === 0;
+                    
+                    return (
+                      <div key={lesson.id} className={`${styles.lessonRow} ${isLeft ? styles.lessonLeft : styles.lessonRight}`}>
+                        <Link 
+                          href={`/lessons/${lesson.id}`}
+                          className={`${styles.lessonLink} ${isLeft ? styles.lessonLinkLeft : styles.lessonLinkRight}`}
+                        >
+                          {/* Horizontal connector line */}
+                          <div className={`${styles.connector} ${isLeft ? styles.connectorLeft : styles.connectorRight}`}></div>
+
+                          {/* The Node Circle */}
+                          <div className={`${styles.nodeCircle} ${isLeft ? styles.nodeCircleLeft : styles.nodeCircleRight}`}>
+                            {lessonIdx === 0 && chapterIdx === 0 ? '▶' : '⭐'}
+                          </div>
+                          
+                          {/* Lesson Title */}
+                          <div style={{ marginTop: '1.5rem', maxWidth: '250px' }}>
+                            <h4 style={{ fontSize: '1.2rem', marginBottom: '0.2rem' }}>
+                              {lesson.title}
+                            </h4>
+                            <p style={{ 
+                              fontSize: '0.85rem', 
+                              backgroundColor: 'var(--bg-color)', 
+                              display: 'inline-block', 
+                              padding: '0.2rem 0.5rem', 
+                              borderRadius: '4px' 
+                            }}>
+                              {lesson.slides.length} Interactive Slides
+                            </p>
+                          </div>
+                        </Link>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+
+            {/* End Cap */}
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2rem', position: 'relative', zIndex: 10 }}>
+               <div style={{ width: '1.5rem', height: '1.5rem', borderRadius: '50%', border: '4px solid var(--text-secondary)', backgroundColor: 'var(--bg-card)' }}></div>
+            </div>
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

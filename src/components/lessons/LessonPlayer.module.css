@@ -1,0 +1,150 @@
+/* LessonPlayer.module.css */
+
+.playerWrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: 100px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--bg-color);
+  background-color: var(--bg-card);
+  padding: 1rem 0;
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--bg-color);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.headerTitle {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .headerTitle {
+    display: none;
+  }
+}
+
+.progressContainer {
+  flex: 2;
+  display: flex;
+  gap: 4px;
+  max-width: 400px;
+  margin: 0 2rem;
+}
+
+@media (max-width: 480px) {
+  .progressContainer {
+    margin: 0 1rem;
+  }
+}
+
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  margin-top: 2rem;
+  max-width: 1400px;
+  width: 100%;
+}
+
+.theoryPanel {
+  width: 35%;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.theoryPanelFull {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.sandboxPanel {
+  width: 65%;
+  position: sticky;
+  top: 100px;
+  align-self: flex-start;
+}
+
+@media (max-width: 992px) {
+  .mainContent {
+    flex-direction: column;
+  }
+  
+  .theoryPanel {
+    width: 100%;
+    margin-bottom: 2rem;
+  }
+  
+  .sandboxPanel {
+    width: 100%;
+    position: static;
+  }
+}
+
+.bottomNav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--bg-color);
+  box-shadow: 0 -10px 40px -15px rgba(0,0,0,0.1);
+  z-index: 50;
+  padding: 1rem 0;
+}
+
+.bottomNavContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+}
+
+.backButton {
+  padding: 0.8rem 1.5rem;
+  border-radius: 2rem;
+  border: none;
+  background-color: transparent;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.continueButton {
+  padding: 1rem 3rem;
+  border-radius: 2rem;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-md);
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .continueButton {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+  }
+}

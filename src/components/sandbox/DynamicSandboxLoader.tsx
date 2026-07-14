@@ -32,7 +32,10 @@ export default function DynamicSandboxLoader({ configJson }: { configJson: strin
         parsedConfig.points || [],
         parsedConfig.domain || [-10, 10],
         parsedConfig.showGrid || false,
-        parsedConfig.transformMatrix
+        parsedConfig.transformMatrix,
+        parsedConfig.highlights || [],
+        parsedConfig.texts || [],
+        parsedConfig.layout
       );
     } catch (e) {
       console.error("Failed to parse sandbox config:", e);
@@ -48,14 +51,23 @@ export default function DynamicSandboxLoader({ configJson }: { configJson: strin
 
   const engineType = config.playgroundType || '2D_MATH';
   const graphType = config.graphType || 'SINE';
+  const layout = config.layout || {};
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', width: '100%', maxWidth: '900px', margin: '0 auto' }}>
-      <div style={{ padding: '1rem', background: 'var(--bg-color)', borderRadius: '8px', border: '1px solid var(--text-secondary)' }}>
-        <h3 style={{ margin: 0, color: 'var(--text-primary)' }}>Interactive Sandbox Engine</h3>
-        <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)' }}>Engine: {engineType}</p>
+    <div style={{ 
+      display: 'flex', 
+      flexDirection: 'column', 
+      gap: '2rem', 
+      width: layout.width || '100%', 
+      maxWidth: layout.width ? 'none' : '900px', 
+      margin: layout.float ? '1rem' : '0 auto',
+      float: layout.float || 'none'
+    }}>
+      <div style={{ textAlign: 'right', marginBottom: '-1rem', paddingRight: '1rem' }}>
+        <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '1px' }}>
+          Interactive Workspace
+        </span>
       </div>
-      
       {/* Conditionally render the correct engine based on the database config */}
       {engineType === '2D_MATH' && <MathGraph2D />}
       {engineType === '3D_PHYSICS' && <PhysicsGraph3D />}

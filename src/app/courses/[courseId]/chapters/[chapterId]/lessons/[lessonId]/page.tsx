@@ -5,7 +5,7 @@ import { isAdmin } from '@/lib/auth';
 import DynamicSandboxLoader from '@/components/sandbox/DynamicSandboxLoader';
 import MarkdownRenderer from '@/components/sandbox/MarkdownRenderer';
 
-export default async function LessonPage({ 
+export default async function LessonSlidePage({ 
   params 
 }: { 
   params: Promise<{ courseId: string, chapterId: string, lessonId: string }> 
@@ -77,20 +77,32 @@ export default async function LessonPage({
       {/* Main Sandbox Area */}
       <main style={{ flex: 1, padding: '2rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         
-        {/* Theory Section (Markdown + KaTeX) */}
+        {/* Theory Section & Dynamic Interactive Engine */}
         <div style={{ width: '100%', maxWidth: '900px', marginBottom: '3rem' }}>
           <h2 style={{ fontSize: '2.5rem', marginBottom: '1.5rem' }}>{lesson.title}</h2>
-          <MarkdownRenderer content={lesson.content} />
+          {!lesson.content.includes('[SANDBOX]') ? (
+            <div key="layout-default">
+              <MarkdownRenderer content={lesson.content} />
+              <div style={{ marginTop: '2rem', clear: 'both' }}>
+                <DynamicSandboxLoader configJson={lesson.sandboxConfigJson} />
+              </div>
+            </div>
+          ) : (
+            <div key="layout-inline">
+              {lesson.content.split('[SANDBOX]')[0] ? <MarkdownRenderer content={lesson.content.split('[SANDBOX]')[0]} /> : null}
+              <div style={{ margin: '1rem 0' }}>
+                <DynamicSandboxLoader configJson={lesson.sandboxConfigJson} />
+              </div>
+              {lesson.content.split('[SANDBOX]')[1] ? <MarkdownRenderer content={lesson.content.split('[SANDBOX]')[1]} /> : null}
+            </div>
+          )}
         </div>
-
-        {/* Dynamic Interactive Engine */}
-        <DynamicSandboxLoader configJson={lesson.sandboxConfigJson} />
 
         {/* Slide Navigation (Next/Prev) */}
         <div style={{ width: '100%', maxWidth: '900px', marginTop: '4rem', paddingTop: '2rem', borderTop: '2px solid #eaeaea', display: 'flex', justifyContent: 'space-between' }}>
           
           {prevLesson ? (
-            <Link href={`/courses/${courseId}/chapters/${chapterId}/lessons/${prevLesson.id}`} className="btn" style={{ background: '#e2e8f0', color: 'var(--text-primary)' }}>
+            <Link href={`/courses/${courseId}/chapters/${chapterId}/lessons/${prevLesson.id}`} className="btn btn-secondary" style={{ padding: '1rem 2rem', fontSize: '1.1rem' }}>
               &larr; Previous Slide
             </Link>
           ) : <div></div>}

@@ -207,6 +207,7 @@ function DynamicVector3D({ vectorDef, scope }: { vectorDef: any, scope: any }) {
  */
 export default function PhysicsGraph3D({ config }: { config?: any }) {
   const variables = useSandboxStore((state) => state.variables);
+  const layout = useSandboxStore((state) => state.layout);
   
   // Build math scope from sandbox variables
   const scope = useMemo(() => {
@@ -223,7 +224,14 @@ export default function PhysicsGraph3D({ config }: { config?: any }) {
   const vectors = config?.vectors3d || [];
 
   return (
-    <div style={{ width: '100%', height: '100%', minHeight: '400px', border: '1px solid var(--border-color)', borderRadius: '12px', background: '#fafafa', overflow: 'hidden' }}>
+    <div className="card" style={{ 
+      width: '100%', 
+      height: layout?.height || '400px',
+      position: 'relative',
+      overflow: 'hidden',
+      background: '#fafafa',
+      padding: 0
+    }}>
       <Canvas camera={{ position: [8, 8, 8], fov: 45 }}>
         <color attach="background" args={['#fafafa']} />
         

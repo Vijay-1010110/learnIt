@@ -24,11 +24,26 @@ model User {
   publishRequests PublishRequest[]
 }
 
+model Roadmap {
+  id              String    @id @default(uuid())
+  title           String
+  description     String
+  order           Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  courses         Course[]
+}
+
 model Course {
   id              String    @id @default(uuid())
   title           String
   description     String
   language        String    @default("en")
+  order           Int       @default(0)
+  
+  roadmapId       String?
+  roadmap         Roadmap?  @relation(fields: [roadmapId], references: [id])
   
   // Repository Mechanics
   status          String    @default("DRAFT") // DRAFT, IN_REVIEW, PUBLISHED, TRASHED
@@ -61,6 +76,16 @@ model Chapter {
 }
 
 model Lesson {
+  id          String    @id @default(uuid())
+  title       String
+  order       Int       @default(0)
+  chapterId   String
+  chapter     Chapter   @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  
+  slides      Slide[]
+}
+
+model Slide {
   id                String   @id @default(uuid())
   title             String
   content           String   @default("")
@@ -69,8 +94,8 @@ model Lesson {
   // Free Trial Gate
   isPreview         Boolean  @default(false) 
 
-  chapterId         String?
-  chapter           Chapter? @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  lessonId          String
+  lesson            Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
   
   // This JSON field powers the Sandbox Game Engine
   // It stores playgroundType, variables[], tools[]

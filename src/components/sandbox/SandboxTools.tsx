@@ -7,6 +7,7 @@ export default function SandboxTools() {
   const tools = useSandboxStore((state) => state.tools);
   const variables = useSandboxStore((state) => state.variables);
   const setVariable = useSandboxStore((state) => state.setVariable);
+  const evaluateAction = useSandboxStore((state) => state.evaluateAction);
 
   // Animation Loop State
   const [playing, setPlaying] = useState<Record<string, boolean>>({});
@@ -59,7 +60,29 @@ export default function SandboxTools() {
       <h3 className={styles.toolsTitle}>Sandbox Tools</h3>
       <div className={styles.toolsList}>
         {tools.map((tool) => {
-          const variable = variables[tool.targetVariableId];
+          if (tool.type === 'BUTTON') {
+            return (
+              <div key={tool.id} className={styles.toolItem} style={{ display: 'flex', justifyContent: 'center' }}>
+                <button 
+                  onClick={() => { if (tool.actionExpr) evaluateAction(tool.actionExpr); }}
+                  style={{
+                    width: '100%',
+                    padding: '0.75rem',
+                    background: 'var(--primary-color)',
+                    color: 'white',
+                    border: 'none',
+                    borderRadius: '8px',
+                    cursor: 'pointer',
+                    fontWeight: 'bold'
+                  }}
+                >
+                  {tool.label}
+                </button>
+              </div>
+            );
+          }
+
+          const variable = tool.targetVariableId ? variables[tool.targetVariableId] : undefined;
           if (!variable) return null;
 
           if (tool.type === 'SLIDER') {
@@ -72,24 +95,24 @@ export default function SandboxTools() {
                 <div className={styles.sliderGroup}>
                   <button 
                     className={styles.stepButton} 
-                    onClick={() => setVariable(variable.id, Math.max(variable.min, variable.value - 0.1))}
-                    disabled={variable.value <= variable.min}
+                    onClick={() => setVariable(variable.id, Math.max(variable.min ?? -Infinity, (variable.value as number) - 0.1))}
+                    disabled={(variable.value as number) <= (variable.min ?? -Infinity)}
                   >
                     -
                   </button>
                   <input
                     type="range"
-                    min={variable.min}
-                    max={variable.max}
+                    min={variable.min ?? 0}
+                    max={variable.max ?? 10}
                     step={0.1}
-                    value={variable.value}
+                    value={variable.value as number}
                     onChange={(e) => setVariable(variable.id, parseFloat(e.target.value))}
                     className={styles.slider}
                   />
                   <button 
                     className={styles.stepButton} 
-                    onClick={() => setVariable(variable.id, Math.min(variable.max, variable.value + 0.1))}
-                    disabled={variable.value >= variable.max}
+                    onClick={() => setVariable(variable.id, Math.min(variable.max ?? Infinity, (variable.value as number) + 0.1))}
+                    disabled={(variable.value as number) >= (variable.max ?? Infinity)}
                   >
                     +
                   </button>
@@ -103,7 +126,7 @@ export default function SandboxTools() {
             return (
               <div key={tool.id} className={styles.toolItem} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div className={styles.toolHeader} style={{ marginBottom: 0 }}>
-                  <label>{tool.label} ({variable.value.toFixed(1)})</label>
+                  <label>{tool.label} ({(variable.value as number).toFixed(1)})</label>
                 </div>
                 <button 
                   onClick={() => togglePlay(tool.id)}
@@ -119,6 +142,47 @@ export default function SandboxTools() {
                 >
                   {isPlaying ? '⏸ Pause' : '▶ Play'}
                 </button>
+              </div>
+            );
+          }
+
+          if (tool.type === 'TOGGLE') {
+            return (
+              <div key={tool.id} className={styles.toolItem} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div className={styles.toolHeader} style={{ marginBottom: 0 }}>
+                  <label>{tool.label}</label>
+                </div>
+                <label style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
+                  <input 
+                    type="checkbox" 
+                    checked={!!variable.value} 
+                    onChange={(e) => setVariable(variable.id, e.target.checked)}
+                    style={{ width: '20px', height: '20px', cursor: 'pointer' }}
+                  />
+                </label>
+              </div>
+            );
+          }
+
+          if (tool.type === 'TEXT_INPUT') {
+            return (
+              <div key={tool.id} className={styles.toolItem}>
+                <div className={styles.toolHeader}>
+                  <label>{tool.label}</label>
+                </div>
+                <input
+                  type="text"
+                  value={String(variable.value)}
+                  onChange={(e) => setVariable(variable.id, e.target.value)}
+                  style={{
+                    width: '100%',
+                    padding: '0.5rem',
+                    borderRadius: '4px',
+                    border: '1px solid #ccc',
+                    fontFamily: 'monospace',
+                    fontSize: '1rem'
+                  }}
+                />
               </div>
             );
           }

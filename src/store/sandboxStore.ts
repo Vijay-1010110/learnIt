@@ -3,17 +3,18 @@ import { create } from 'zustand';
 // Defines a generic sandbox state
 export type SandboxVariable = {
   id: string;
-  value: number;
-  min: number;
-  max: number;
+  value: number | string | boolean;
+  min?: number;
+  max?: number;
 };
 
 export type SandboxTool = {
   id: string;
-  type: 'SLIDER' | 'DRAG_POINT' | 'TOGGLE' | 'PLAYBACK';
-  targetVariableId: string;
+  type: 'SLIDER' | 'DRAG_POINT' | 'TOGGLE' | 'PLAYBACK' | 'TEXT_INPUT' | 'BUTTON';
+  targetVariableId?: string; // Optional because BUTTON might not target one specific var
   label: string;
   speed?: number;
+  actionExpr?: string; // For BUTTON: dynamic math.js expression to evaluate on click
 };
 
 export type SandboxFunction = {
@@ -56,6 +57,13 @@ export type SandboxText = {
   color?: string;
 };
 
+export type SandboxLayout = {
+  width?: string;
+  height?: string;
+  float?: string;
+  align?: string;
+};
+
 export type SandboxState = {
   variables: Record<string, SandboxVariable>;
   tools: SandboxTool[];
@@ -67,7 +75,9 @@ export type SandboxState = {
   domain: [number, number];
   showGrid?: boolean;
   transformMatrix?: [string, string, string, string];
-  setVariable: (id: string, value: number) => void;
+  layout?: SandboxLayout;
+  setVariable: (id: string, value: number | string | boolean) => void;
+  evaluateAction: (expr: string) => void;
   loadConfig: (
     variables: SandboxVariable[], 
     tools: SandboxTool[], 
@@ -78,7 +88,8 @@ export type SandboxState = {
     showGrid?: boolean,
     transformMatrix?: [string, string, string, string],
     highlights?: SandboxHighlight[],
-    texts?: SandboxText[]
+    texts?: SandboxText[],
+    layout?: SandboxLayout
   ) => void;
 };
 
@@ -91,6 +102,7 @@ export const useSandboxStore = create<SandboxState>((set) => ({
   highlights: [],
   texts: [],
   domain: [-10, 10],
+  layout: undefined,
   setVariable: (id, value) =>
     set((state) => ({
       variables: {
@@ -98,9 +110,34 @@ export const useSandboxStore = create<SandboxState>((set) => ({
         [id]: { ...state.variables[id], value },
       },
     })),
-  loadConfig: (variablesList, tools, functions = [], regions = [], points = [], domain = [-10, 10], showGrid = false, transformMatrix, highlights = [], texts = []) => {
+  evaluateAction: (expr: string) => {
+    set((state) => {
+      try {
+        const scope: any = {};
+        Object.values(state.variables).forEach(v => scope[v.id] = v.value);
+        
+        // Let mathjs parse and evaluate the action string, modifying the scope object directly
+        const math = require('mathjs'); // We can require it dynamically for the store
+        math.evaluate(expr, scope);
+
+        // Map the mutated scope back to variables
+        const newVariables = { ...state.variables };
+        Object.keys(newVariables).forEach(key => {
+          if (scope[key] !== undefined && scope[key] !== newVariables[key].value) {
+            newVariables[key] = { ...newVariables[key], value: scope[key] };
+          }
+        });
+
+        return { variables: newVariables };
+      } catch (e) {
+        console.error('Failed to evaluate action:', e);
+        return state;
+      }
+    });
+  },
+  loadConfig: (variablesList, tools, functions = [], regions = [], points = [], domain = [-10, 10], showGrid = false, transformMatrix, highlights = [], texts = [], layout) => {
     const variables: Record<string, SandboxVariable> = {};
     variablesList.forEach((v) => (variables[v.id] = v));
-    set({ variables, tools, functions, regions, points, domain, showGrid, transformMatrix, highlights, texts });
+    set({ variables, tools, functions, regions, points, domain, showGrid, transformMatrix, highlights, texts, layout });
   },
 }));
