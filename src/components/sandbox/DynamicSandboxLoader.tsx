@@ -16,6 +16,8 @@ const EngineLoader = () => (
 
 const MathGraph2D = dynamic(() => import('@/components/sandbox/playgrounds/MathGraph2D'), { ssr: false, loading: EngineLoader });
 const PhysicsGraph3D = dynamic(() => import('@/components/sandbox/playgrounds/PhysicsGraph3D'), { ssr: false, loading: EngineLoader });
+const QuizEngine = dynamic(() => import('@/components/sandbox/playgrounds/QuizEngine'), { ssr: false, loading: EngineLoader });
+const ExpressionSandbox = dynamic(() => import('@/components/sandbox/playgrounds/ExpressionSandbox'), { ssr: false, loading: EngineLoader });
 const SandboxTools = dynamic(() => import('@/components/sandbox/SandboxTools'), { ssr: false });
 
 export default function DynamicSandboxLoader({ configJson }: { configJson: string }) {
@@ -53,6 +55,28 @@ export default function DynamicSandboxLoader({ configJson }: { configJson: strin
   const graphType = config.graphType || 'SINE';
   const layout = config.layout || {};
 
+  // 1) If it's a QUIZ, it overrides the graphing engines and renders the Quiz Engine directly
+  if (config.playgroundType === 'QUIZ') {
+    return (
+      <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '1rem', height: '100%' }}>
+        <QuizEngine config={config} />
+      </div>
+    );
+  }
+
+  // 2) If it's an EXPRESSION Sandbox
+  if (config.playgroundType === 'EXPRESSION') {
+    return (
+      <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '1rem', height: '100%' }}>
+        <div style={{ flex: 1, minHeight: '400px', display: 'flex', flexDirection: 'column' }}>
+          <ExpressionSandbox config={config} />
+        </div>
+        <SandboxTools />
+      </div>
+    );
+  }
+
+  // 3) Normal Graphing Engines
   return (
     <div style={{ 
       display: 'flex', 
@@ -68,9 +92,13 @@ export default function DynamicSandboxLoader({ configJson }: { configJson: strin
           Interactive Workspace
         </span>
       </div>
+      
       {/* Conditionally render the correct engine based on the database config */}
-      {engineType === '2D_MATH' && <MathGraph2D />}
-      {engineType === '3D_PHYSICS' && <PhysicsGraph3D />}
+      {engineType === '3D_PHYSICS' ? (
+        <PhysicsGraph3D />
+      ) : (
+        <MathGraph2D />
+      )}
       
       <SandboxTools />
     </div>

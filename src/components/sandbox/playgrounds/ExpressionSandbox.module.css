@@ -1,0 +1,43 @@
+.expressionContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.expressionBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+  transition: all 0.2s ease-out;
+  color: var(--text-primary);
+}
+
+.sizeNormal {
+  font-size: 1.5rem;
+}
+
+.sizeLarge {
+  font-size: 2.5rem;
+}
+
+.sizeHuge {
+  font-size: 4rem;
+}
+
+/* Ensure KaTeX display equations don't have unnecessary margins */
+.expressionBox :global(.katex-display) {
+  margin: 0;
+}

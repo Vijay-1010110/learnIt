@@ -7,7 +7,7 @@
 // ---------------------------------------------------------
 export interface SandboxConfigV1 {
   schemaVersion?: 1;
-  playgroundType?: '2D_MATH' | '3D_PHYSICS';
+  playgroundType?: '2D_MATH' | '3D_PHYSICS' | 'QUIZ' | 'EXPRESSION';
   graphType?: string;
   variables?: Array<{
     id: string;
@@ -51,6 +51,21 @@ export interface SandboxConfigV1 {
     float?: 'left' | 'right' | 'none';
     enableZoom?: boolean;
   };
+  quiz?: {
+    question: string;
+    type: 'MULTIPLE_CHOICE' | 'CHECKBOXES';
+    options: Array<{
+      id: string;
+      text: string;
+      isCorrect: boolean;
+      explanation?: string;
+    }>;
+  };
+  expressions?: Array<{
+    id: string;
+    latex: string;
+    size?: 'normal' | 'large' | 'huge';
+  }>;
 }
 
 // ---------------------------------------------------------
