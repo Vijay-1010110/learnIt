@@ -239,7 +239,7 @@ export default function PhysicsGraph3D({ config }: { config?: any }) {
         <directionalLight position={[10, 10, 5]} intensity={1} castShadow />
         <pointLight position={[-10, -10, -10]} intensity={0.5} />
 
-        <OrbitControls enableZoom={true} autoRotate={false} makeDefault />
+        <OrbitControls enableZoom={layout?.enableZoom || false} enablePan={layout?.enableZoom || false} autoRotate={false} makeDefault />
 
         {/* Axes Helper */}
         <axesHelper args={[5]} />

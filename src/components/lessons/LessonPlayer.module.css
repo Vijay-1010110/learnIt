@@ -72,9 +72,10 @@
 }
 
 .theoryPanel {
-  width: 35%;
-  font-size: 1.1rem;
-  line-height: 1.8;
+  width: 40%;
+  font-size: 1.15rem;
+  line-height: 1.9;
+  padding-right: 1.5rem;
 }
 
 .theoryPanelFull {
@@ -84,25 +85,28 @@
 }
 
 .sandboxPanel {
-  width: 65%;
+  width: 60%;
   position: sticky;
   top: 100px;
   align-self: flex-start;
+  filter: drop-shadow(0 10px 25px rgba(0,0,0,0.05));
 }
 
 @media (max-width: 992px) {
   .mainContent {
-    flex-direction: column;
+    flex-direction: column-reverse;
   }
   
   .theoryPanel {
     width: 100%;
     margin-bottom: 2rem;
+    padding-right: 0;
   }
   
   .sandboxPanel {
     width: 100%;
     position: static;
+    margin-bottom: 2rem;
   }
 }
 
@@ -112,8 +116,12 @@
   left: 0;
   width: 100%;
   background-color: var(--bg-card);
-  border-top: 1px solid var(--bg-color);
-  box-shadow: 0 -10px 40px -15px rgba(0,0,0,0.1);
+  /* Fallback for glassmorphism */
+  background: color-mix(in srgb, var(--bg-card) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-color);
+  box-shadow: 0 -10px 40px -15px rgba(0,0,0,0.15);
   z-index: 50;
   padding: 1rem 0;
 }
@@ -140,6 +148,12 @@
   font-size: 1.1rem;
   box-shadow: var(--shadow-md);
   color: white;
+  transition: all 0.2s ease;
+}
+
+.continueButton:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
 }
 
 @media (max-width: 600px) {

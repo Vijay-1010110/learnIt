@@ -49,6 +49,7 @@ export interface SandboxConfigV1 {
   layout?: {
     width?: string;
     float?: 'left' | 'right' | 'none';
+    enableZoom?: boolean;
   };
 }
 

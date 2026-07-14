@@ -375,22 +375,23 @@ export default function MathGraph2D() {
     // Initial render
     render(initialData, zoomTransformRef.current, false);
 
-    // Zoom setup
-    const zoom = d3.zoom<SVGSVGElement, unknown>()
-      .scaleExtent([0.1, 10])
-      .on('zoom', (event) => {
-        zoomTransformRef.current = event.transform;
-        render(calculateGraphData(), event.transform, false);
-      })
-      .on('start', () => svg.style('cursor', 'grabbing'))
-      .on('end', () => svg.style('cursor', 'grab'));
-
-    svg.call(zoom as any);
-
     // Export update method for the variable useEffect
     (svgRef.current as any).updateGraph = () => {
       render(calculateGraphData(), zoomTransformRef.current, true);
     };
+
+    if (layout?.enableZoom) {
+      const zoom = d3.zoom<SVGSVGElement, unknown>()
+        .scaleExtent([0.1, 10])
+        .on('zoom', (event) => {
+          zoomTransformRef.current = event.transform;
+          render(calculateGraphData(), event.transform, false);
+        })
+        .on('start', () => svg.style('cursor', 'grabbing'))
+        .on('end', () => svg.style('cursor', 'grab'));
+  
+      svg.call(zoom as any);
+    }
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [functions.length, regions.length, points.length, highlights.length, texts.length, domain[0], domain[1], showGrid, transformMatrix ? 'mat' : '']); 
@@ -409,9 +410,11 @@ export default function MathGraph2D() {
       padding: 0 
     }}>
       <svg ref={svgRef} style={{ width: '100%', height: layout?.height ? '100%' : 'auto', display: 'block' }}></svg>
-      <div style={{ position: 'absolute', bottom: '1.5rem', right: '1.5rem', background: 'var(--bg-card)', border: '1px solid var(--border-color)', padding: '0.25rem 0.5rem', borderRadius: '4px', fontSize: '0.8rem', color: 'var(--text-secondary)', pointerEvents: 'none', opacity: 0.8 }}>
-        Scroll to Zoom / Drag to Pan
-      </div>
+      {layout?.enableZoom && (
+        <div style={{ position: 'absolute', bottom: '1.5rem', right: '1.5rem', background: 'var(--bg-card)', border: '1px solid var(--border-color)', padding: '0.25rem 0.5rem', borderRadius: '4px', fontSize: '0.8rem', color: 'var(--text-secondary)', pointerEvents: 'none', opacity: 0.8 }}>
+          Scroll to Zoom / Drag to Pan
+        </div>
+      )}
     </div>
   );
 }
