@@ -184,3 +184,45 @@ export async function rejectPublishRequest(requestId: string, comments: string) 
 
   revalidatePath('/admin/requests');
 }
+
+export async function saveAdminNotes(courseId: string, formData: FormData) {
+  const notes = formData.get('notes') as string;
+  
+  await prisma.course.update({
+    where: { id: courseId },
+    data: { adminNotes: notes }
+  });
+
+  revalidatePath(`/admin/courses/${courseId}`);
+}
+
+export async function saveTodoList(courseId: string, formData: FormData) {
+  const todoList = formData.get('todoList') as string;
+  
+  try {
+    JSON.parse(todoList);
+  } catch (e) {
+    throw new Error('Invalid JSON for todo list');
+  }
+
+  await prisma.course.update({
+    where: { id: courseId },
+    data: { todoList }
+  });
+
+  revalidatePath(`/admin/courses/${courseId}`);
+}
+
+export async function logAdminAction(courseId: string, action: string, details: string = '') {
+  const session = await getUserSession();
+  if (!session) return; // Silent fail if no session
+
+  await prisma.courseLog.create({
+    data: {
+      courseId,
+      userId: session.userId,
+      action,
+      details
+    }
+  });
+}

@@ -1,8 +1,26 @@
-import { getCourses } from '@/actions/courses';
+import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
+import styles from './courses.module.css';
 
 export default async function CoursesPage() {
-  const courses = await getCourses();
+  // Fetch Roadmaps and their published courses
+  const roadmaps = await prisma.roadmap.findMany({
+    orderBy: { order: 'asc' },
+    include: {
+      courses: {
+        where: { status: 'PUBLISHED' },
+        orderBy: { order: 'asc' },
+      }
+    }
+  });
+
+  // Also fetch uncategorized published courses
+  const uncategorizedCourses = await prisma.course.findMany({
+    where: { roadmapId: null, status: 'PUBLISHED' },
+    orderBy: { order: 'asc' }
+  });
+
+  const hasAnyContent = roadmaps.length > 0 || uncategorizedCourses.length > 0;
 
   return (
     <div className="container" style={{ paddingTop: '4rem', paddingBottom: '4rem' }}>
@@ -11,7 +29,7 @@ export default async function CoursesPage() {
         Dive into interactive, bite-sized lessons in math and physics. Select a path below to begin your journey.
       </p>
       
-      {courses.length === 0 ? (
+      {!hasAnyContent ? (
         <div className="card" style={{ textAlign: 'center', maxWidth: '600px', margin: '0 auto' }}>
           <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🔭</div>
           <h3>The universe is empty...</h3>
@@ -21,39 +39,66 @@ export default async function CoursesPage() {
           </Link>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '2rem' }}>
-          {courses.map(course => (
-            <Link key={course.id} href={`/courses/${course.id}`} style={{ display: 'block' }}>
-              <div className="card" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-                <div style={{ 
-                  height: '140px', 
-                  background: 'linear-gradient(135deg, var(--accent-blue) 0%, #2b6cb0 100%)', 
-                  margin: '-2rem -2rem 1.5rem -2rem',
-                  borderTopLeftRadius: 'var(--border-radius-lg)',
-                  borderTopRightRadius: 'var(--border-radius-lg)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: 'white',
-                  fontSize: '4rem'
-                }}>
-                  {/* Placeholder icon, could be dynamic later */}
-                  ⚛️
-                </div>
-                <h2 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>{course.title}</h2>
-                <p style={{ color: 'var(--text-secondary)', flex: 1 }}>{course.description}</p>
-                
-                <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid #edf2f7', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--accent-blue)' }}>
-                    {course.chapters.length} Chapters
-                  </span>
-                  <span style={{ fontSize: '1.2rem', color: '#cbd5e0' }}>&rarr;</span>
-                </div>
+        <div className={styles.roadmapContainer}>
+          {roadmaps.map(roadmap => (
+            <div key={roadmap.id} className={styles.roadmapSection}>
+              <div className={styles.roadmapHeader}>
+                <h2>{roadmap.title}</h2>
+                <p>{roadmap.description}</p>
               </div>
-            </Link>
+              
+              <div className={styles.courseGrid}>
+                {roadmap.courses.length === 0 ? (
+                  <div className={styles.emptyRoadmap}>Coming Soon...</div>
+                ) : (
+                  roadmap.courses.map(course => (
+                    <CourseCard key={course.id} course={course} />
+                  ))
+                )}
+              </div>
+            </div>
           ))}
+
+          {uncategorizedCourses.length > 0 && (
+            <div className={styles.roadmapSection}>
+              <div className={styles.roadmapHeader}>
+                <h2>More Courses</h2>
+                <p>Standalone explorations</p>
+              </div>
+              <div className={styles.courseGrid}>
+                {uncategorizedCourses.map(course => (
+                  <CourseCard key={course.id} course={course} />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>
+  );
+}
+
+// Reusable Course Card Component
+function CourseCard({ course }: { course: any }) {
+  return (
+    <Link href={`/courses/${course.id}`} className={styles.courseLink}>
+      <div className={`card ${styles.courseCard}`}>
+        <div className={styles.courseImagePlaceholder}>
+          ⚛️
+        </div>
+        <div className={styles.courseContent}>
+          <h3>{course.title}</h3>
+          <p>{course.description}</p>
+        </div>
+        
+        <div className={styles.courseFooter}>
+          <div className={styles.metadata}>
+            <span className={styles.metaPill}>{course.totalChapters} Chapters</span>
+            <span className={styles.metaPill}>{course.totalLessons} Lessons</span>
+          </div>
+          <span className={styles.arrow}>&rarr;</span>
+        </div>
+      </div>
+    </Link>
   );
 }

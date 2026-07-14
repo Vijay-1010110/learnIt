@@ -22,6 +22,8 @@ model User {
   authoredCourses Course[]      @relation("CourseAuthor")
   enrollments     Enrollment[]
   publishRequests PublishRequest[]
+  courseLogs      CourseLog[]
+  supportTickets  AdminSupportTicket[]
 }
 
 model Roadmap {
@@ -56,6 +58,12 @@ model Course {
   price           Float     @default(0.00)
   hasFreeTrial    Boolean   @default(false)
   
+  // Admin Metadata & Tracking
+  adminNotes      String?   // Private scratchpad
+  todoList        String    @default("[]") // Stored as JSON string array
+  totalChapters   Int       @default(0) // Cached for UI
+  totalLessons    Int       @default(0) // Cached for UI
+  
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
   deletedAt       DateTime? // Recycle Bin
@@ -63,6 +71,7 @@ model Course {
   chapters        Chapter[]
   enrollments     Enrollment[]
   publishRequests PublishRequest[]
+  logs            CourseLog[]
 }
 
 model Chapter {
@@ -133,4 +142,28 @@ model PublishRequest {
 
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
+}
+
+model CourseLog {
+  id        String   @id @default(uuid())
+  courseId  String
+  userId    String
+  action    String   // e.g., PUSH, PULL, UPDATE_LESSON, CREATE_CHAPTER
+  details   String?  // Optional extra context or JSON payload
+  createdAt DateTime @default(now())
+
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AdminSupportTicket {
+  id        String   @id @default(uuid())
+  adminId   String
+  type      String   @default("REMINDER") // REMINDER, SUPPORT
+  message   String
+  status    String   @default("OPEN") // OPEN, RESOLVED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  admin     User     @relation(fields: [adminId], references: [id], onDelete: Cascade)
 }
