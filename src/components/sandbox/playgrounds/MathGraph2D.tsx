@@ -99,7 +99,7 @@ export default function MathGraph2D() {
       let matrixVals: [number, number, number, number] | null = null;
       if (compiledMatrix.length === 4) {
         const scope: any = {};
-        Object.values(variablesRef.current).forEach(v => scope[v.id] = v.value);
+        Object.values(variablesRef.current).forEach(v => scope[v.id] = Number(v.value));
         matrixVals = [
           compiledMatrix[0].evaluate(scope),
           compiledMatrix[1].evaluate(scope),
@@ -118,7 +118,7 @@ export default function MathGraph2D() {
 
       xValues.forEach((x, i) => {
         const scope: any = { x };
-        Object.values(variablesRef.current).forEach(v => scope[v.id] = v.value);
+        Object.values(variablesRef.current).forEach(v => scope[v.id] = Number(v.value));
 
         functions.forEach(f => {
           try {
@@ -151,7 +151,7 @@ export default function MathGraph2D() {
 
       const pointData: Record<string, {x: number, y: number, label?: string, xLabel?: string, yLabel?: string, color?: string, showGuides?: boolean}> = {};
       const pointScope: any = {};
-      Object.values(variablesRef.current).forEach(v => pointScope[v.id] = v.value);
+      Object.values(variablesRef.current).forEach(v => pointScope[v.id] = Number(v.value));
 
       points.forEach(p => {
         try {

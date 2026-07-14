@@ -37,8 +37,9 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
           properties: {
             title: { type: "string" },
             description: { type: "string" },
+            authorId: { type: "string", description: "User ID of the author" }
           },
-          required: ["title", "description"],
+          required: ["title", "description", "authorId"],
         },
       },
       {
@@ -103,7 +104,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
     if (name === "create_course") {
       const course = await prisma.course.create({
-        data: { title: String(args?.title), description: String(args?.description) }
+        data: { title: String(args?.title), description: String(args?.description), authorId: String(args?.authorId || 'admin_user_id') }
       });
       return { content: [{ type: "text", text: `Course created with ID: ${course.id}` }] };
     }
@@ -121,7 +122,14 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         data: { 
           chapterId: String(args?.chapterId), 
           title: String(args?.title), 
-          order: Number(args?.order),
+          order: Number(args?.order)
+        }
+      });
+      await prisma.slide.create({
+        data: {
+          lessonId: lesson.id,
+          title: 'Introduction',
+          order: 0,
           content: '## New Slide',
           sandboxConfigJson: defaultConfig
         }
@@ -133,13 +141,16 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       // Validate JSON
       JSON.parse(String(args?.sandboxConfigJson));
       
-      await prisma.lesson.update({
-        where: { id: String(args?.lessonId) },
-        data: { 
-          content: String(args?.content), 
-          sandboxConfigJson: String(args?.sandboxConfigJson) 
-        }
-      });
+      const slide = await prisma.slide.findFirst({ where: { lessonId: String(args?.lessonId) }, orderBy: { order: 'asc' } });
+      if (slide) {
+        await prisma.slide.update({
+          where: { id: slide.id },
+          data: { 
+            content: String(args?.content), 
+            sandboxConfigJson: String(args?.sandboxConfigJson) 
+          }
+        });
+      }
       return { content: [{ type: "text", text: `Lesson updated successfully.` }] };
     }
 

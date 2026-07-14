@@ -29,15 +29,19 @@ export default function SandboxTools() {
         
         const currentVariables = useSandboxStore.getState().variables;
         const setVar = useSandboxStore.getState().setVariable;
+        const updates: Record<string, number> = {};
         
         activeTools.forEach(tool => {
+           if (!tool.targetVariableId) return;
            const v = currentVariables[tool.targetVariableId];
            if (v) {
-              let nextVal = v.value + (tool.speed || 0.1);
-              if (nextVal > v.max) nextVal = v.min; // Loop back
-              setVar(tool.targetVariableId, nextVal);
+              let nextVal = Number(v.value) + (tool.speed || 0.1);
+              if (v.max !== undefined && nextVal > v.max) nextVal = v.min !== undefined ? v.min : 0; // Loop back
+              updates[tool.targetVariableId] = nextVal;
            }
         });
+
+        Object.entries(updates).forEach(([id, val]) => setVar(id, val));
       }
       requestRef.current = requestAnimationFrame(animate);
     };
@@ -90,7 +94,7 @@ export default function SandboxTools() {
               <div key={tool.id} className={styles.toolItem}>
                 <div className={styles.toolHeader}>
                   <label>{tool.label}</label>
-                  <span>{variable.value.toFixed(1)}</span>
+                  <span>{Number(variable.value).toFixed(1)}</span>
                 </div>
                 <div className={styles.sliderGroup}>
                   <button 

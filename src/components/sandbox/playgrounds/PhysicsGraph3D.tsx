@@ -213,7 +213,7 @@ export default function PhysicsGraph3D({ config }: { config?: any }) {
   const scope = useMemo(() => {
     const s: Record<string, number> = {};
     Object.values(variables).forEach(v => {
-      s[v.id] = v.value;
+      s[v.id] = Number(v.value);
     });
     return s;
   }, [variables]);

@@ -68,7 +68,15 @@ export async function createLesson(chapterId: string, courseId: string, formData
     data: { 
       title, 
       order, 
-      chapterId,
+      chapterId
+    }
+  });
+
+  await prisma.slide.create({
+    data: {
+      lessonId: lesson.id,
+      title: 'Introduction',
+      order: 0,
       content: '## New Slide\n\nAdd markdown theory here.',
       sandboxConfigJson: defaultConfig
     }
@@ -89,10 +97,13 @@ export async function updateLessonContent(lessonId: string, courseId: string, ch
     return { error: 'Invalid JSON configuration.' };
   }
 
-  await prisma.lesson.update({
-    where: { id: lessonId },
-    data: { content, sandboxConfigJson }
-  });
+  const slide = await prisma.slide.findFirst({ where: { lessonId: lessonId }, orderBy: { order: 'asc' } });
+  if (slide) {
+    await prisma.slide.update({
+      where: { id: slide.id },
+      data: { content, sandboxConfigJson }
+    });
+  }
 
   revalidatePath(`/admin/courses/${courseId}/chapters/${chapterId}/lessons/${lessonId}`);
   // Also revalidate the public route

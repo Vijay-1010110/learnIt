@@ -17,7 +17,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
   const processedContent = content.replace(/\{\{([\s\S]+?)\}\}/g, (match, expr) => {
     try {
       const scope: Record<string, number> = {};
-      Object.values(variables).forEach(v => { scope[v.id] = v.value; });
+      Object.values(variables).forEach(v => { scope[v.id] = Number(v.value); });
       const result = math.evaluate(expr, scope);
       
       if (typeof result === 'number') {

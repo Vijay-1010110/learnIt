@@ -29,10 +29,10 @@ export default function DynamicSandboxLoader({ configJson }: { configJson: strin
         parsedConfig.tools || [],
         parsedConfig.functions || [],
         parsedConfig.regions || [],
-        parsedConfig.points || [],
+        (parsedConfig.points || []) as any,
         parsedConfig.domain || [-10, 10],
         parsedConfig.showGrid || false,
-        parsedConfig.transformMatrix,
+        parsedConfig.transformMatrix as any,
         parsedConfig.highlights || [],
         parsedConfig.texts || [],
         parsedConfig.layout
