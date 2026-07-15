@@ -32,8 +32,8 @@ export async function middleware(request: NextRequest) {
   }
 
 
-  // Protect /super-admin routes with Blackhole logic
-  if (pathname.startsWith('/super-admin')) {
+  // Protect /citadel-os-8x9q2 routes with Blackhole logic
+  if (pathname.startsWith('/citadel-os-8x9q2')) {
     const token = request.cookies.get('auth_token')?.value;
 
     if (!token) {
@@ -58,5 +58,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/super-admin/:path*'],
+  matcher: ['/admin/:path*', '/citadel-os-8x9q2/:path*'],
 };

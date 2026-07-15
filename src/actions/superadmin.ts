@@ -34,7 +34,7 @@ export async function toggleUserBlock(userId: string, currentStatus: boolean, is
     }
   });
 
-  revalidatePath('/super-admin/users');
+  revalidatePath('/citadel-os-8x9q2/users');
   return { success: true };
 }
 
@@ -54,7 +54,7 @@ export async function approveCoursePublish(requestId: string, courseId: string) 
     })
   ]);
 
-  revalidatePath('/super-admin/requests');
+  revalidatePath('/citadel-os-8x9q2/requests');
 }
 
 export async function rejectCoursePublish(requestId: string, courseId: string) {
@@ -72,7 +72,7 @@ export async function rejectCoursePublish(requestId: string, courseId: string) {
     })
   ]);
 
-  revalidatePath('/super-admin/requests');
+  revalidatePath('/citadel-os-8x9q2/requests');
 }
 
 export async function createAdminTask(formData: FormData) {
@@ -91,7 +91,7 @@ export async function createAdminTask(formData: FormData) {
     }
   });
 
-  revalidatePath('/super-admin/tasks');
+  revalidatePath('/citadel-os-8x9q2/tasks');
 }
 
 export async function updateAdminTaskStatus(taskId: string, newStatus: string) {
@@ -103,7 +103,7 @@ export async function updateAdminTaskStatus(taskId: string, newStatus: string) {
     data: { status: newStatus }
   });
 
-  revalidatePath('/super-admin/tasks');
+  revalidatePath('/citadel-os-8x9q2/tasks');
 }
 
 export async function refundTransaction(transactionId: string) {
@@ -122,7 +122,7 @@ export async function refundTransaction(transactionId: string) {
     })
   ]);
 
-  revalidatePath('/super-admin/financials');
+  revalidatePath('/citadel-os-8x9q2/financials');
 }
 
 export async function settleLedger(ledgerId: string) {
@@ -140,5 +140,5 @@ export async function settleLedger(ledgerId: string) {
     })
   ]);
 
-  revalidatePath('/super-admin/financials');
+  revalidatePath('/citadel-os-8x9q2/financials');
 }

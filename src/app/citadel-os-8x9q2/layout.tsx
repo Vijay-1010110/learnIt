@@ -47,27 +47,27 @@ export default async function SuperAdminLayout({
         <nav style={{ flex: 1, padding: '1.5rem 1rem' }}>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             <li>
-              <Link href="/super-admin" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', color: '#e4e4e7', textDecoration: 'none', borderRadius: '8px', transition: 'all 0.2s ease', hover: { background: 'rgba(255,255,255,0.1)' } }}>
+              <Link href="/citadel-os-8x9q2" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', color: '#e4e4e7', textDecoration: 'none', borderRadius: '8px', transition: 'all 0.2s ease', hover: { background: 'rgba(255,255,255,0.1)' } }}>
                 <Activity size={18} /> Overview
               </Link>
             </li>
             <li>
-              <Link href="/super-admin/requests" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', color: '#e4e4e7', textDecoration: 'none', borderRadius: '8px', transition: 'all 0.2s ease' }}>
+              <Link href="/citadel-os-8x9q2/requests" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', color: '#e4e4e7', textDecoration: 'none', borderRadius: '8px', transition: 'all 0.2s ease' }}>
                 <Shield size={18} /> Publish Approvals
               </Link>
             </li>
             <li>
-              <Link href="/super-admin/users" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', color: '#e4e4e7', textDecoration: 'none', borderRadius: '8px', transition: 'all 0.2s ease' }}>
+              <Link href="/citadel-os-8x9q2/users" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', color: '#e4e4e7', textDecoration: 'none', borderRadius: '8px', transition: 'all 0.2s ease' }}>
                 <Users size={18} /> Users & Nodes
               </Link>
             </li>
             <li>
-              <Link href="/super-admin/tasks" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', color: '#e4e4e7', textDecoration: 'none', borderRadius: '8px', transition: 'all 0.2s ease' }}>
+              <Link href="/citadel-os-8x9q2/tasks" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', color: '#e4e4e7', textDecoration: 'none', borderRadius: '8px', transition: 'all 0.2s ease' }}>
                 <CheckSquare size={18} /> Admin Tasks
               </Link>
             </li>
             <li>
-              <Link href="/super-admin/financials" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', color: '#e4e4e7', textDecoration: 'none', borderRadius: '8px', transition: 'all 0.2s ease' }}>
+              <Link href="/citadel-os-8x9q2/financials" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', color: '#e4e4e7', textDecoration: 'none', borderRadius: '8px', transition: 'all 0.2s ease' }}>
                 <Wallet size={18} /> Financials
               </Link>
             </li>
