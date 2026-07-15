@@ -10,21 +10,100 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// ---------------------------------------------------------
+// AUTHENTICATION MODELS
+// ---------------------------------------------------------
+
 model User {
   id           String   @id @default(uuid())
-  role         String   @default("STUDENT") // STUDENT, ADMIN, SUPER_ADMIN
+  email        String   @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  isBlocked    Boolean  @default(false)
+  
+  profile                 UserProfile?
+  enrollments             Enrollment[]
+  instructorApplications  InstructorApplication[]
+  transactions            Transaction[]
+}
+
+model UserProfile {
+  id                  String   @id @default(uuid())
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  avatarUrl           String?
+  bio                 String?
+  timezone            String?
+  
+  globalLearningScore Int      @default(0)
+  streakDays          Int      @default(0)
+
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model Instructor {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  isBlocked    Boolean  @default(false)
+  
+  profile                 InstructorProfile?
+  authoredCourses Course[]             @relation("CourseAuthor")
+  publishRequests PublishRequest[]
+  courseLogs      CourseLog[]
+  supportTickets  AdminSupportTicket[]
+  ledgers         Ledger[]
+  assignedTasks   AdminTask[]
+}
+
+model InstructorProfile {
+  id                    String   @id @default(uuid())
+  instructorId          String   @unique
+  instructor            Instructor @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+  
+  avatarUrl             String?
+  bio                   String?
+  expertiseArea         String?
+  
+  localRepoAccessPoint  String?
+  permissionsJson       String   @default("{}") // Store granular permissions
+
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+model SuperAdmin {
+  id           String   @id @default(uuid())
   email        String   @unique
   passwordHash String
   name         String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
   
-  authoredCourses Course[]      @relation("CourseAuthor")
-  enrollments     Enrollment[]
-  publishRequests PublishRequest[]
-  courseLogs      CourseLog[]
-  supportTickets  AdminSupportTicket[]
+  auditLogs    SecurityAuditLog[]
 }
+
+model InstructorApplication {
+  id        String   @id @default(uuid())
+  userId    String
+  status    String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  reason    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ---------------------------------------------------------
+// COURSE MODELS
+// ---------------------------------------------------------
 
 model Roadmap {
   id              String    @id @default(uuid())
@@ -50,7 +129,7 @@ model Course {
   // Repository Mechanics
   status          String    @default("DRAFT") // DRAFT, IN_REVIEW, PUBLISHED, TRASHED
   authorId        String
-  author          User      @relation("CourseAuthor", fields: [authorId], references: [id])
+  author          Instructor @relation("CourseAuthor", fields: [authorId], references: [id])
   parentCourseId  String?   // Used when an admin "pulls" a public course
   
   // Monetization
@@ -72,6 +151,7 @@ model Course {
   enrollments     Enrollment[]
   publishRequests PublishRequest[]
   logs            CourseLog[]
+  transactions    Transaction[]
 }
 
 model Chapter {
@@ -118,8 +198,9 @@ model Enrollment {
   id        String   @id @default(uuid())
   userId    String
   courseId  String
-  status    String   @default("ACTIVE") // ACTIVE, EXPIRED, REFUNDED
-  progress  String   @default("{}") // Store lesson completion data as JSON string
+  status                String   @default("ACTIVE") // ACTIVE, EXPIRED, REFUNDED
+  progress              String   @default("{}") // Store lesson completion data as JSON string
+  lastAccessedLessonId  String?  // Track where the student left off
   
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
@@ -137,8 +218,8 @@ model PublishRequest {
   status        String   @default("PENDING") // PENDING, APPROVED, REJECTED
   comments      String?
   
-  course        Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  requestedBy   User     @relation(fields: [requestedById], references: [id], onDelete: Cascade)
+  course        Course     @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  requestedBy   Instructor @relation(fields: [requestedById], references: [id], onDelete: Cascade)
 
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
@@ -152,8 +233,8 @@ model CourseLog {
   details   String?  // Optional extra context or JSON payload
   createdAt DateTime @default(now())
 
-  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course    Course     @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  user      Instructor @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model AdminSupportTicket {
@@ -165,5 +246,91 @@ model AdminSupportTicket {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  admin     User     @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  admin     Instructor @relation(fields: [adminId], references: [id], onDelete: Cascade)
+}
+
+model AdminTask {
+  id           String   @id @default(uuid())
+  title        String
+  description  String
+  status       String   @default("PENDING") // PENDING, IN_PROGRESS, COMPLETED
+  
+  assignedToId String
+  assignedTo   Instructor @relation(fields: [assignedToId], references: [id], onDelete: Cascade)
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// ---------------------------------------------------------
+// FINANCIAL & COMMISSION MODELS
+// ---------------------------------------------------------
+
+model Transaction {
+  id          String   @id @default(uuid())
+  userId      String
+  courseId    String
+  amount      Float
+  currency    String   @default("USD")
+  status      String   @default("COMPLETED") // COMPLETED, REFUNDED
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  ledgers     Ledger[]
+  
+  createdAt   DateTime @default(now())
+}
+
+model Affiliate {
+  id              String   @id @default(uuid())
+  name            String
+  email           String   @unique
+  referralCode    String   @unique
+  commissionRate  Float    @default(0.15) // 15% default
+  
+  ledgers         Ledger[]
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Ledger {
+  id              String   @id @default(uuid())
+  transactionId   String
+  
+  // Who is getting this cut? 
+  // e.g. "PLATFORM", "INSTRUCTOR", "AFFILIATE"
+  recipientType   String   
+  
+  // Nullable IDs depending on recipientType
+  instructorId    String?
+  affiliateId     String?
+  
+  amount          Float
+  status          String   @default("PENDING") // PENDING, PAID, REFUNDED
+  
+  transaction     Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  instructor      Instructor? @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+  affiliate       Affiliate?  @relation(fields: [affiliateId], references: [id], onDelete: Cascade)
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// ---------------------------------------------------------
+// SUPER ADMIN AUDIT MODELS
+// ---------------------------------------------------------
+
+model SecurityAuditLog {
+  id            String   @id @default(uuid())
+  superAdminId  String
+  action        String
+  targetId      String?  // The ID of the User, Instructor, or Ledger being affected
+  details       String?  // JSON payload of changes
+  ipAddress     String?
+  
+  superAdmin    SuperAdmin @relation(fields: [superAdminId], references: [id])
+  
+  createdAt     DateTime @default(now())
 }

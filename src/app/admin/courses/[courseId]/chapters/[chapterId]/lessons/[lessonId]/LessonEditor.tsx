@@ -1,10 +1,11 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState, useState, useEffect } from 'react';
 import { updateLessonContent } from '@/actions/admin';
 import Link from 'next/link';
 import MarkdownRenderer from '@/components/sandbox/MarkdownRenderer';
 import DynamicSandboxLoader from '@/components/sandbox/DynamicSandboxLoader';
+import { CheckCircle2, Loader2, AlertCircle } from 'lucide-react';
 
 export default function LessonEditor({ 
   lesson, 
@@ -15,14 +16,14 @@ export default function LessonEditor({
   courseId: string, 
   chapterId: string 
 }) {
-  // Bind parameters to the server action
   const updateAction = updateLessonContent.bind(null, lesson.id, courseId, chapterId);
   const [state, formAction, isPending] = useActionState(updateAction, null);
 
-  // Local state for the Live Preview
   const [contentInput, setContentInput] = useState(lesson.content);
   const [jsonInput, setJsonInput] = useState(lesson.sandboxConfigJson);
   const [jsonError, setJsonError] = useState('');
+  
+  const [saveStatus, setSaveStatus] = useState<'idle' | 'unsaved' | 'saving' | 'saved'>('idle');
 
   const handleJsonChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const val = e.target.value;
@@ -34,6 +35,51 @@ export default function LessonEditor({
       setJsonError(err.message);
     }
   };
+
+  // 1. Prevent accidental closing if unsaved
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (saveStatus === 'unsaved' || saveStatus === 'saving') {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [saveStatus]);
+
+  // 2. Debounced Auto-Save
+  useEffect(() => {
+    // Don't save if there's no changes from DB state initially
+    if (contentInput === lesson.content && jsonInput === lesson.sandboxConfigJson) {
+      return;
+    }
+    
+    // Don't auto-save invalid JSON
+    if (jsonError) return;
+
+    setSaveStatus('unsaved');
+
+    const timeoutId = setTimeout(async () => {
+      setSaveStatus('saving');
+      
+      const formData = new FormData();
+      formData.append('content', contentInput);
+      formData.append('sandboxConfigJson', jsonInput);
+      
+      await updateAction(null, formData);
+      
+      setSaveStatus('saved');
+      
+      // Clear the "Saved ✅" message after a few seconds
+      setTimeout(() => {
+        setSaveStatus(prev => prev === 'saved' ? 'idle' : prev);
+      }, 3000);
+      
+    }, 2000); // 2 second debounce
+
+    return () => clearTimeout(timeoutId);
+  }, [contentInput, jsonInput, jsonError]);
 
   return (
     <form action={formAction} style={{ display: 'grid', gridTemplateColumns: 'minmax(300px, 1fr) minmax(300px, 1fr) minmax(400px, 1.5fr)', gap: '1.5rem', height: 'calc(100vh - 150px)' }}>
@@ -53,7 +99,16 @@ export default function LessonEditor({
 
       {/* Column 2: Sandbox JSON Config */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', height: '100%' }}>
-        <h2 style={{ fontSize: '1.25rem', margin: 0 }}>2. Sandbox Config (JSON)</h2>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <h2 style={{ fontSize: '1.25rem', margin: 0 }}>2. Sandbox Config (JSON)</h2>
+          
+          {/* Save Status Indicator */}
+          <div style={{ fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 500 }}>
+            {saveStatus === 'unsaved' && <span style={{ color: '#eab308' }}><AlertCircle size={16} /> Unsaved changes</span>}
+            {saveStatus === 'saving' && <span style={{ color: 'var(--accent-blue)', display: 'flex', alignItems: 'center', gap: '0.25rem' }}><Loader2 size={16} className="animate-spin" /> Saving...</span>}
+            {saveStatus === 'saved' && <span style={{ color: '#16a34a' }}><CheckCircle2 size={16} /> Saved</span>}
+          </div>
+        </div>
         
         <textarea 
           name="sandboxConfigJson" 
@@ -75,19 +130,13 @@ export default function LessonEditor({
           </div>
         )}
         
-        {state?.success && (
-          <div style={{ padding: '0.75rem', background: '#dcfce3', color: '#166534', borderRadius: '8px', fontSize: '0.85rem' }}>
-            Successfully saved and deployed!
-          </div>
-        )}
-
         <button 
           type="submit" 
-          disabled={isPending || !!jsonError}
+          disabled={isPending || !!jsonError || saveStatus === 'saving'}
           className="btn btn-primary" 
-          style={{ padding: '1rem', opacity: (isPending || jsonError) ? 0.5 : 1 }}
+          style={{ padding: '1rem', opacity: (isPending || jsonError || saveStatus === 'saving') ? 0.5 : 1 }}
         >
-          {isPending ? 'Saving...' : 'Save Configuration'}
+          {isPending ? 'Saving...' : 'Manual Save'}
         </button>
       </div>
 

@@ -8,25 +8,53 @@ async function main() {
   const superAdminPassword = bcrypt.hashSync('superadmin', 10);
   const adminPassword = bcrypt.hashSync('admin123', 10);
 
-  const superAdmin = await prisma.user.create({
-    data: {
+  const superAdmin = await prisma.superAdmin.upsert({
+    where: { email: 'super@admin.com' },
+    update: {},
+    create: {
       email: 'super@admin.com',
       passwordHash: superAdminPassword,
-      role: 'SUPER_ADMIN',
       name: 'Super Admin',
     }
   });
-  console.log('Created SUPER_ADMIN (super@admin.com / superadmin)');
+  console.log('Created SuperAdmin (super@admin.com / superadmin)');
 
-  const admin = await prisma.user.create({
-    data: {
+  const instructor = await prisma.instructor.upsert({
+    where: { email: 'admin@admin.com' },
+    update: {},
+    create: {
       email: 'admin@admin.com',
       passwordHash: adminPassword,
-      role: 'ADMIN',
-      name: 'Local Admin',
+      name: 'Local Admin (Instructor)',
+      profile: {
+        create: {
+          bio: 'Passionate math and physics teacher.',
+          expertiseArea: 'STEM',
+          localRepoAccessPoint: '/local/drafts/admin',
+          permissionsJson: JSON.stringify({ canPublish: true, canReview: true })
+        }
+      }
     }
   });
-  console.log('Created ADMIN (admin@admin.com / admin123)');
+  console.log('Created Instructor (admin@admin.com / admin123)');
+
+  const student = await prisma.user.upsert({
+    where: { email: 'student@learnit.com' },
+    update: {},
+    create: {
+      email: 'student@learnit.com',
+      passwordHash: bcrypt.hashSync('student123', 10),
+      name: 'Demo Student',
+      profile: {
+        create: {
+          bio: 'Lifelong learner.',
+          globalLearningScore: 150,
+          streakDays: 3
+        }
+      }
+    }
+  });
+  console.log('Created Student (student@learnit.com / student123)');
 
   // 2. Create a Roadmap -> Course -> Chapter -> Lesson -> Slide
   const roadmap = await prisma.roadmap.create({
@@ -40,7 +68,7 @@ async function main() {
             title: 'Interactive Mathematics & Physics',
             description: 'Master the fundamental concepts of waves, algebra, and spatial reasoning through interactive play.',
             language: 'en',
-            authorId: superAdmin.id,
+            authorId: instructor.id,
             status: 'PUBLISHED',
             pricingType: 'FREE',
             chapters: {

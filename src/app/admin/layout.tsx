@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { adminLogout } from '@/actions/auth';
+import { logout } from '@/actions/auth';
 import { isSuperAdmin } from '@/lib/auth';
 import styles from "./admin.module.css";
 
@@ -31,7 +31,7 @@ export default async function AdminLayout({
         </nav>
 
         <div style={{ padding: '1.5rem', borderTop: '1px solid var(--text-secondary)' }}>
-          <form action={adminLogout}>
+          <form action={logout}>
             <button type="submit" style={{ width: '100%', padding: '0.75rem', background: 'transparent', color: '#ef4444', border: '1px solid #ef4444', borderRadius: '8px', fontWeight: 500, cursor: 'pointer' }}>
               Secure Logout
             </button>

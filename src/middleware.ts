@@ -1,46 +1,62 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { verifyAuth } from '@/lib/auth';
+import { verifyAuth } from './lib/auth';
 
-export async function middleware(req: NextRequest) {
-  // We only want to protect routes that start with /admin
-  const path = req.nextUrl.pathname;
-  
-  if (path.startsWith('/admin')) {
-    // Let the login page through
-    if (path === '/admin/login') {
+export async function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  // Protect /admin routes
+  if (pathname.startsWith('/admin')) {
+    // Exclude the login page itself to prevent redirect loops
+    if (pathname === '/admin/login') {
       return NextResponse.next();
     }
 
-    // Check for the auth cookie
-    const token = req.cookies.get('auth_token')?.value || req.cookies.get('admin_token')?.value;
+    const token = request.cookies.get('auth_token')?.value;
 
     if (!token) {
-      // No token found, redirect to login
-      return NextResponse.redirect(new URL('/admin/login', req.url));
+      return NextResponse.redirect(new URL('/admin/login', request.url));
     }
 
     try {
-      // Verify the token
       const payload = await verifyAuth(token);
       
-      // Allow legacy admin or new ADMIN / SUPER_ADMIN
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const role = (payload as any).role;
-      if (role !== 'admin' && role !== 'ADMIN' && role !== 'SUPER_ADMIN') {
-        throw new Error('Invalid role');
+      if (payload.role !== 'INSTRUCTOR' && payload.role !== 'SUPER_ADMIN') {
+        // Logged in as student, redirect to student dashboard
+        return NextResponse.redirect(new URL('/dashboard?error=unauthorized', request.url));
       }
-      return NextResponse.next();
     } catch (err) {
-      // Token is invalid or expired
-      return NextResponse.redirect(new URL('/admin/login', req.url));
+      // Invalid or expired token
+      return NextResponse.redirect(new URL('/admin/login', request.url));
     }
   }
 
-  // Not an admin route, let it through
+
+  // Protect /super-admin routes with Blackhole logic
+  if (pathname.startsWith('/super-admin')) {
+    const token = request.cookies.get('auth_token')?.value;
+
+    if (!token) {
+      // Blackhole: Pretend the route doesn't exist to scanners
+      return new NextResponse(null, { status: 404 });
+    }
+
+    try {
+      const payload = await verifyAuth(token);
+      
+      if (payload.role !== 'SUPER_ADMIN') {
+        // Blackhole
+        return new NextResponse(null, { status: 404 });
+      }
+    } catch (err) {
+      // Blackhole
+      return new NextResponse(null, { status: 404 });
+    }
+  }
+
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: ['/admin/:path*', '/super-admin/:path*'],
 };

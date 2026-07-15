@@ -8,7 +8,7 @@ const getJwtSecretKey = () => {
 
 export interface AuthPayload {
   userId: string;
-  role: 'STUDENT' | 'ADMIN' | 'SUPER_ADMIN';
+  role: 'STUDENT' | 'INSTRUCTOR' | 'SUPER_ADMIN';
 }
 
 export const verifyAuth = async (token: string): Promise<AuthPayload> => {
@@ -38,18 +38,10 @@ export const signAuth = async (payload: AuthPayload | any) => {
 export const getUserSession = async (): Promise<AuthPayload | null> => {
   try {
     const cookieStore = await cookies();
-    // We can support both admin_token (legacy) and auth_token for smooth migration
-    const token = cookieStore.get('auth_token')?.value || cookieStore.get('admin_token')?.value;
+    const token = cookieStore.get('auth_token')?.value;
     if (!token) return null;
     
-    const payload = await verifyAuth(token);
-    
-    // Legacy support: if token was just { role: 'admin' }, fake a super admin
-    if ((payload as any).role === 'admin') {
-      return { userId: 'legacy_admin', role: 'SUPER_ADMIN' };
-    }
-    
-    return payload;
+    return await verifyAuth(token);
   } catch (err) {
     return null;
   }
@@ -57,7 +49,7 @@ export const getUserSession = async (): Promise<AuthPayload | null> => {
 
 export const isAdmin = async () => {
   const session = await getUserSession();
-  return session?.role === 'ADMIN' || session?.role === 'SUPER_ADMIN';
+  return session?.role === 'INSTRUCTOR' || session?.role === 'SUPER_ADMIN';
 };
 
 export const isSuperAdmin = async () => {

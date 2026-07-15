@@ -226,3 +226,45 @@ export async function logAdminAction(courseId: string, action: string, details: 
     }
   });
 }
+
+export async function approveInstructorApplication(applicationId: string) {
+  const session = await getUserSession();
+  if (!session || session.role !== 'SUPER_ADMIN') throw new Error('Unauthorized');
+
+  const application = await prisma.instructorApplication.findUnique({
+    where: { id: applicationId },
+    include: { user: true }
+  });
+  if (!application) throw new Error('Not found');
+
+  // Mark as approved
+  await prisma.instructorApplication.update({
+    where: { id: applicationId },
+    data: { status: 'APPROVED' }
+  });
+
+  // Provision an Instructor account using their Student email and passwordHash
+  await prisma.instructor.upsert({
+    where: { email: application.user.email },
+    update: {},
+    create: {
+      email: application.user.email,
+      passwordHash: application.user.passwordHash,
+      name: application.user.name + ' (Instructor)'
+    }
+  });
+
+  revalidatePath('/admin/requests');
+}
+
+export async function rejectInstructorApplication(applicationId: string) {
+  const session = await getUserSession();
+  if (!session || session.role !== 'SUPER_ADMIN') throw new Error('Unauthorized');
+
+  await prisma.instructorApplication.update({
+    where: { id: applicationId },
+    data: { status: 'REJECTED' }
+  });
+
+  revalidatePath('/admin/requests');
+}
