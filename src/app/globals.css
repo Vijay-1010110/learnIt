@@ -17,6 +17,7 @@
   --max-width: 1100px;
   --border-radius-md: 12px;
   --border-radius-lg: 20px;
+  --border-color: #e2e8f0;
   --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
   --shadow-md: 0 8px 16px rgba(0,0,0,0.08);
   --shadow-hover: 0 12px 24px rgba(0,0,0,0.12);
@@ -43,6 +44,7 @@
   
   --accent-green: #4ade80;  /* green-400 */
   
+  --border-color: #334155;
   --shadow-sm: 0 2px 4px rgba(0,0,0,0.5);
   --shadow-md: 0 8px 16px rgba(0,0,0,0.6);
   --shadow-hover: 0 12px 24px rgba(0,0,0,0.8);

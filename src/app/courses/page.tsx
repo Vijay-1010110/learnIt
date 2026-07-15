@@ -1,104 +1,67 @@
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
-import styles from './courses.module.css';
+import styles from './page.module.css';
+import { BookOpen, Layers } from 'lucide-react';
+import { getUserSession } from '@/lib/auth';
+import { checkProStatus } from '@/lib/subscription';
 
-export default async function CoursesPage() {
-  // Fetch Roadmaps and their published courses
-  const roadmaps = await prisma.roadmap.findMany({
-    orderBy: { order: 'asc' },
+export default async function PublicCourseCatalog() {
+  const session = await getUserSession();
+  let isPro = false;
+  if (session && session.role === 'STUDENT') {
+    isPro = await checkProStatus(session.userId);
+  }
+  const courses = await prisma.course.findMany({
+    where: { status: 'PUBLISHED' },
     include: {
-      courses: {
-        where: { status: 'PUBLISHED' },
-        orderBy: { order: 'asc' },
-      }
-    }
+      author: true,
+      chapters: { include: { lessons: true } }
+    },
+    orderBy: { createdAt: 'desc' }
   });
-
-  // Also fetch uncategorized published courses
-  const uncategorizedCourses = await prisma.course.findMany({
-    where: { roadmapId: null, status: 'PUBLISHED' },
-    orderBy: { order: 'asc' }
-  });
-
-  const hasAnyContent = roadmaps.length > 0 || uncategorizedCourses.length > 0;
 
   return (
-    <div className="container" style={{ paddingTop: '4rem', paddingBottom: '4rem' }}>
-      <h1 style={{ fontSize: '2.5rem', marginBottom: '1rem', textAlign: 'center' }}>Master New Concepts</h1>
-      <p style={{ color: 'var(--text-secondary)', marginBottom: '4rem', textAlign: 'center', fontSize: '1.2rem', maxWidth: '600px', margin: '0 auto 4rem auto' }}>
-        Dive into interactive, bite-sized lessons in math and physics. Select a path below to begin your journey.
-      </p>
-      
-      {!hasAnyContent ? (
-        <div className="card" style={{ textAlign: 'center', maxWidth: '600px', margin: '0 auto' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🔭</div>
-          <h3>The universe is empty...</h3>
-          <p style={{ marginBottom: '2rem' }}>No courses have been published to the database yet.</p>
-          <Link href="/admin" className="btn btn-primary">
-            Create a Course
-          </Link>
-        </div>
-      ) : (
-        <div className={styles.roadmapContainer}>
-          {roadmaps.map(roadmap => (
-            <div key={roadmap.id} className={styles.roadmapSection}>
-              <div className={styles.roadmapHeader}>
-                <h2>{roadmap.title}</h2>
-                <p>{roadmap.description}</p>
+    <div className={styles.container}>
+      <header className={styles.hero}>
+        <h1 className={styles.title}>Master the Universe</h1>
+        <p className={styles.subtitle}>
+          Interactive, sandbox-driven courses crafted by top-tier nodes across the network.
+        </p>
+      </header>
+
+      <div className={styles.grid}>
+        {courses.map(course => {
+          const totalLessons = course.chapters.reduce((acc, chap) => acc + chap.lessons.length, 0);
+
+          return (
+            <Link key={course.id} href={`/courses/${course.id}`} className={styles.card}>
+              <div className={`${styles.priceTag} ${course.pricingType !== 'FREE' ? styles.priceTagPremium : ''}`}>
+                {course.pricingType === 'FREE' ? 'FREE' : (isPro ? 'PRO' : `$${course.price}`)}
               </div>
               
-              <div className={styles.courseGrid}>
-                {roadmap.courses.length === 0 ? (
-                  <div className={styles.emptyRoadmap}>Coming Soon...</div>
-                ) : (
-                  roadmap.courses.map(course => (
-                    <CourseCard key={course.id} course={course} />
-                  ))
-                )}
+              <h2 className={styles.courseTitle}>{course.title}</h2>
+              <div className={styles.author}>by {course.author?.name || course.author?.email}</div>
+              
+              <p className={styles.courseDesc}>{course.description}</p>
+              
+              <div className={styles.meta}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <Layers size={16} /> {course.chapters.length} Modules
+                </span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <BookOpen size={16} /> {totalLessons} Lessons
+                </span>
               </div>
-            </div>
-          ))}
+            </Link>
+          );
+        })}
 
-          {uncategorizedCourses.length > 0 && (
-            <div className={styles.roadmapSection}>
-              <div className={styles.roadmapHeader}>
-                <h2>More Courses</h2>
-                <p>Standalone explorations</p>
-              </div>
-              <div className={styles.courseGrid}>
-                {uncategorizedCourses.map(course => (
-                  <CourseCard key={course.id} course={course} />
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
-// Reusable Course Card Component
-function CourseCard({ course }: { course: any }) {
-  return (
-    <Link href={`/courses/${course.id}`} className={styles.courseLink}>
-      <div className={`card ${styles.courseCard}`}>
-        <div className={styles.courseImagePlaceholder}>
-          ⚛️
-        </div>
-        <div className={styles.courseContent}>
-          <h3>{course.title}</h3>
-          <p>{course.description}</p>
-        </div>
-        
-        <div className={styles.courseFooter}>
-          <div className={styles.metadata}>
-            <span className={styles.metaPill}>{course.totalChapters} Chapters</span>
-            <span className={styles.metaPill}>{course.totalLessons} Lessons</span>
+        {courses.length === 0 && (
+          <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '4rem', color: '#a1a1aa' }}>
+            No courses are currently published to the network.
           </div>
-          <span className={styles.arrow}>&rarr;</span>
-        </div>
+        )}
       </div>
-    </Link>
+    </div>
   );
 }

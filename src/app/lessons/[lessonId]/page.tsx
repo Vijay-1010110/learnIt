@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import LessonPlayer from '@/components/lessons/LessonPlayer';
 import { getUserSession } from '@/lib/auth';
 import Link from 'next/link';
+import { checkProStatus } from '@/lib/subscription';
 
 export default async function LessonWrapperPage({ params }: { params: Promise<{ lessonId: string }> }) {
   const { lessonId } = await params;
@@ -28,20 +29,31 @@ export default async function LessonWrapperPage({ params }: { params: Promise<{ 
 
   // Paywall Logic
   const session = await getUserSession();
-  const courseId = lesson.chapter.courseId;
+  const course = lesson.chapter.course;
   let isEnrolled = false;
   
-  if (session && session.role === 'USER') {
-    const enrollment = await prisma.enrollment.findUnique({
-      where: {
-        userId_courseId: {
-          userId: session.userId,
-          courseId: courseId
+  if (session && session.role === 'STUDENT') {
+    if (course.pricingType === 'FREE') {
+      isEnrolled = true;
+    } else {
+      // PREMIUM COURSE Logic
+      // 1. Check if user is an active Pro subscriber
+      const isPro = await checkProStatus(session.userId);
+      if (isPro) {
+        isEnrolled = true;
+      } else {
+        // 2. Check if user purchased the course individually
+        const individualPurchase = await prisma.transaction.findFirst({
+          where: {
+            userId: session.userId,
+            courseId: course.id,
+            status: 'COMPLETED'
+          }
+        });
+        if (individualPurchase) {
+          isEnrolled = true;
         }
       }
-    });
-    if (enrollment && enrollment.status === 'ACTIVE') {
-      isEnrolled = true;
     }
   } else if (session && (session.role === 'INSTRUCTOR' || session.role === 'SUPER_ADMIN')) {
     // Admins always have access
@@ -64,10 +76,10 @@ export default async function LessonWrapperPage({ params }: { params: Promise<{ 
             Unlock this course to access interactive exercises, deep-dive theory, and hands-on sandboxes.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <Link href={`/courses/${courseId}`} className="btn btn-primary" style={{ padding: '1rem', fontSize: '1.1rem' }}>
+            <Link href={`/courses/${course.id}`} className="btn btn-primary" style={{ padding: '1rem', fontSize: '1.1rem' }}>
               Enroll Now
             </Link>
-            <Link href={`/courses/${courseId}`} className="btn" style={{ padding: '1rem', color: 'var(--text-secondary)' }}>
+            <Link href={`/courses/${course.id}`} className="btn" style={{ padding: '1rem', color: 'var(--text-secondary)' }}>
               Back to Course
             </Link>
           </div>

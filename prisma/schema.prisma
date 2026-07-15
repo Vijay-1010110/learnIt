@@ -41,6 +41,10 @@ model UserProfile {
   globalLearningScore Int      @default(0)
   streakDays          Int      @default(0)
 
+  subscriptionStatus  String   @default("NONE") // NONE, ACTIVE, CANCELED
+  stripeSubscriptionId String?
+  currentPeriodEnd    DateTime?
+
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
 }
@@ -142,7 +146,10 @@ model Course {
   todoList        String    @default("[]") // Stored as JSON string array
   totalChapters   Int       @default(0) // Cached for UI
   totalLessons    Int       @default(0) // Cached for UI
-  
+  views           Int       @default(0) // Analytics: Total course views
+  completions     Int       @default(0) // Analytics: Total lessons completed
+  metadata        String    @default("{}") // Scalable JSON for custom attributes
+
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
   deletedAt       DateTime? // Recycle Bin

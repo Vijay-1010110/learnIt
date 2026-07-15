@@ -73,7 +73,7 @@ export async function loginInstructor(prevState: any, formData: FormData) {
       const token = await signAuth({ userId: superAdmin.id, role: 'SUPER_ADMIN' });
       const cookieStore = await cookies();
       cookieStore.set('auth_token', token, { httpOnly: true, secure: true, path: '/' });
-      redirect('/admin/courses');
+      redirect('/citadel-os-8x9q2');
     }
   }
 
@@ -99,5 +99,38 @@ export async function applyInstructor(prevState: any, formData: FormData) {
 export async function logout() {
   const cookieStore = await cookies();
   cookieStore.delete('auth_token');
-  redirect('/');
+  redirect('/login');
+}
+
+export async function devAutoLoginSuperAdmin() {
+  if (process.env.NODE_ENV !== 'development') return;
+  const superAdmin = await prisma.superAdmin.findUnique({ where: { email: 'super@admin.com' } });
+  if (superAdmin) {
+    const token = await signAuth({ userId: superAdmin.id, role: 'SUPER_ADMIN' });
+    const cookieStore = await cookies();
+    cookieStore.set('auth_token', token, { httpOnly: true, secure: true, path: '/' });
+    redirect('/citadel-os-8x9q2');
+  }
+}
+
+export async function devAutoLoginInstructor() {
+  if (process.env.NODE_ENV !== 'development') return;
+  const instructor = await prisma.instructor.findUnique({ where: { email: 'admin@admin.com' } });
+  if (instructor) {
+    const token = await signAuth({ userId: instructor.id, role: 'INSTRUCTOR' });
+    const cookieStore = await cookies();
+    cookieStore.set('auth_token', token, { httpOnly: true, secure: true, path: '/' });
+    redirect('/admin/courses');
+  }
+}
+
+export async function devAutoLoginStudent() {
+  if (process.env.NODE_ENV !== 'development') return;
+  const user = await prisma.user.findFirst(); // grab any student
+  if (user) {
+    const token = await signAuth({ userId: user.id, role: 'STUDENT' });
+    const cookieStore = await cookies();
+    cookieStore.set('auth_token', token, { httpOnly: true, secure: true, path: '/' });
+    redirect('/dashboard');
+  }
 }

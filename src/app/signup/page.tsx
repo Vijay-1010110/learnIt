@@ -1,9 +1,14 @@
+'use client';
+
 import { signupUser } from '@/actions/auth';
 import Link from 'next/link';
 import styles from '../login/page.module.css';
 import { BookOpen } from 'lucide-react';
+import { useActionState } from 'react';
 
 export default function SignupPage() {
+  const [state, formAction, isPending] = useActionState(signupUser, null as any);
+
   return (
     <div className={styles.container}>
       <div className={styles.card}>
@@ -13,7 +18,12 @@ export default function SignupPage() {
           <p>Join our interactive learning platform.</p>
         </div>
         
-        <form action={signupUser} className={styles.form}>
+        <form action={formAction} className={styles.form}>
+          {state?.error && (
+            <div style={{ padding: '0.75rem', background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444', border: '1px solid rgba(239, 68, 68, 0.2)', borderRadius: '8px', fontSize: '0.875rem', marginBottom: '1rem' }}>
+              {state.error}
+            </div>
+          )}
           <div className={styles.inputGroup}>
             <label htmlFor="name">Full Name</label>
             <input type="text" id="name" name="name" placeholder="John Doe" required />
@@ -29,8 +39,8 @@ export default function SignupPage() {
             <input type="password" id="password" name="password" placeholder="••••••••" required />
           </div>
 
-          <button type="submit" className={styles.submitBtn}>
-            Sign Up
+          <button type="submit" className={styles.submitBtn} disabled={isPending}>
+            {isPending ? 'Creating Account...' : 'Sign Up'}
           </button>
         </form>
 

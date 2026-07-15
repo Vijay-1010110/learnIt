@@ -1,7 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { createChapter, pushCourseToPublic, saveAdminNotes, saveTodoList } from '@/actions/admin';
+import { createChapter, pushCourseToPublic, saveAdminNotes, saveTodoList, saveCourseMetadata } from '@/actions/admin';
 
 export default async function AdminCourseDetailsPage({ 
   params,
@@ -35,6 +35,7 @@ export default async function AdminCourseDetailsPage({
   const pushCourseAction = pushCourseToPublic.bind(null, course.id);
   const saveNotesAction = saveAdminNotes.bind(null, course.id);
   const saveTodoAction = saveTodoList.bind(null, course.id);
+  const saveMetadataAction = saveCourseMetadata.bind(null, course.id);
 
   // Safely parse JSON todo array
   let todos = [];
@@ -70,9 +71,10 @@ export default async function AdminCourseDetailsPage({
       </div>
 
       {/* Tabs */}
-      <div style={{ borderBottom: '1px solid var(--border-color)', marginBottom: '2rem', display: 'flex', gap: '2rem' }}>
+      <div style={{ borderBottom: '1px solid var(--border-color)', marginBottom: '2rem', display: 'flex', gap: '2rem', overflowX: 'auto' }}>
         <Link href="?tab=content" style={{ paddingBottom: '1rem', fontWeight: 600, color: currentTab === 'content' ? 'var(--accent-blue)' : 'var(--text-secondary)', borderBottom: currentTab === 'content' ? '2px solid var(--accent-blue)' : 'none', textDecoration: 'none' }}>Curriculum Builder</Link>
         <Link href="?tab=todo" style={{ paddingBottom: '1rem', fontWeight: 600, color: currentTab === 'todo' ? 'var(--accent-blue)' : 'var(--text-secondary)', borderBottom: currentTab === 'todo' ? '2px solid var(--accent-blue)' : 'none', textDecoration: 'none' }}>To-Do Tracker</Link>
+        <Link href="?tab=metadata" style={{ paddingBottom: '1rem', fontWeight: 600, color: currentTab === 'metadata' ? 'var(--accent-blue)' : 'var(--text-secondary)', borderBottom: currentTab === 'metadata' ? '2px solid var(--accent-blue)' : 'none', textDecoration: 'none' }}>Metadata</Link>
         <Link href="?tab=notes" style={{ paddingBottom: '1rem', fontWeight: 600, color: currentTab === 'notes' ? 'var(--accent-blue)' : 'var(--text-secondary)', borderBottom: currentTab === 'notes' ? '2px solid var(--accent-blue)' : 'none', textDecoration: 'none' }}>Admin Notes</Link>
         <Link href="?tab=logs" style={{ paddingBottom: '1rem', fontWeight: 600, color: currentTab === 'logs' ? 'var(--accent-blue)' : 'var(--text-secondary)', borderBottom: currentTab === 'logs' ? '2px solid var(--accent-blue)' : 'none', textDecoration: 'none' }}>Activity Log</Link>
       </div>
@@ -113,7 +115,27 @@ export default async function AdminCourseDetailsPage({
           <form action={saveTodoAction}>
             <textarea name="todoList" defaultValue={JSON.stringify(todos, null, 2)} rows={15} style={{ width: '100%', fontFamily: 'monospace', padding: '1rem', borderRadius: '6px', border: '1px solid var(--border-color)' }} />
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1rem' }}>Edit as JSON Array (e.g. `["Write limits lesson", "Fix UI"]`)</p>
-            <button type="submit" className="btn btn-primary">Save To-Do List</button>
+            <textarea 
+              name="todo"
+              defaultValue={todos.join('\n')}
+              style={{ width: '100%', height: '300px', background: 'var(--bg-color)', color: '#fff', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)', marginBottom: '1rem' }}
+            />
+            <button type="submit" className="btn btn-primary">Save Checklist</button>
+          </form>
+        </div>
+      )}
+
+      {currentTab === 'metadata' && (
+        <div className="card">
+          <h3>Course Metadata (JSON)</h3>
+          <p style={{ color: 'var(--text-secondary)' }}>Add flexible metadata such as difficulty, tags, or estimated time. Must be valid JSON.</p>
+          <form action={saveMetadataAction}>
+            <textarea 
+              name="metadata"
+              defaultValue={course.metadata || '{\n  "difficulty": "Beginner",\n  "tags": []\n}'}
+              style={{ width: '100%', height: '300px', background: 'var(--bg-color)', color: '#fff', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)', marginBottom: '1rem', fontFamily: 'monospace' }}
+            />
+            <button type="submit" className="btn btn-primary">Save Metadata</button>
           </form>
         </div>
       )}

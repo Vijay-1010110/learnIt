@@ -1,0 +1,148 @@
+'use server';
+
+import { prisma } from '@/lib/prisma';
+import { getUserSession } from '@/lib/auth';
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+
+export async function enrollInFreeCourse(courseId: string) {
+  const session = await getUserSession();
+  
+  if (!session || session.role !== 'STUDENT') {
+    redirect('/login');
+  }
+
+  const course = await prisma.course.findUnique({
+    where: { id: courseId },
+    include: { chapters: { include: { lessons: true } } }
+  });
+
+  if (!course) throw new Error('Course not found');
+  if (course.pricingType !== 'FREE') {
+    throw new Error('This course requires payment. Please use checkout.');
+  }
+
+  // Check if already enrolled
+  const existing = await prisma.enrollment.findUnique({
+    where: {
+      userId_courseId: {
+        userId: session.userId,
+        courseId: course.id
+      }
+    }
+  });
+
+  let redirectUrl = `/dashboard`;
+
+  if (!existing) {
+    // Find the first lesson to set as lastAccessed
+    let firstLessonId = null;
+    if (course.chapters.length > 0 && course.chapters[0].lessons.length > 0) {
+      firstLessonId = course.chapters[0].lessons[0].id;
+    }
+
+    await prisma.enrollment.create({
+      data: {
+        userId: session.userId,
+        courseId: course.id,
+        lastAccessedLessonId: firstLessonId
+      }
+    });
+    
+    if (firstLessonId) {
+      redirectUrl = `/lessons/${firstLessonId}`;
+    }
+  }
+
+  revalidatePath('/dashboard');
+  revalidatePath(`/courses/${courseId}`);
+  redirect(redirectUrl);
+}
+
+export async function completeLesson(courseId: string, lessonId: string) {
+  const session = await getUserSession();
+  
+  if (!session || session.role !== 'STUDENT') {
+    return { error: 'Unauthorized' };
+  }
+
+  // Find enrollment
+  const enrollment = await prisma.enrollment.findUnique({
+    where: { userId_courseId: { userId: session.userId, courseId: courseId } }
+  });
+
+  if (!enrollment) {
+    return { error: 'Not enrolled' };
+  }
+
+  // Parse progress
+  let progressObj: Record<string, boolean> = {};
+  try {
+    progressObj = JSON.parse(enrollment.progress);
+  } catch (e) {
+    progressObj = {};
+  }
+
+  const alreadyCompleted = progressObj[lessonId] === true;
+  progressObj[lessonId] = true;
+
+  // Update enrollment
+  await prisma.enrollment.update({
+    where: { id: enrollment.id },
+    data: { 
+      progress: JSON.stringify(progressObj),
+      lastAccessedLessonId: lessonId
+    }
+  });
+
+  // Gamification & Analytics (only award points if first time completion)
+  if (!alreadyCompleted) {
+    // Add XP to user
+    await prisma.userProfile.update({
+      where: { userId: session.userId },
+      data: { globalLearningScore: { increment: 50 } }
+    });
+
+    // We can also check streak logic here (for simplicity, we increment if they just completed)
+    // Normally you'd check last activity date vs today.
+    await prisma.userProfile.update({
+      where: { userId: session.userId },
+      data: { streakDays: { increment: 1 } }
+    });
+
+    // Increment instructor analytics (completions)
+    await prisma.course.update({
+      where: { id: courseId },
+      data: { completions: { increment: 1 } }
+    });
+  }
+
+  revalidatePath('/dashboard');
+  revalidatePath(`/courses/${courseId}`);
+  return { success: true, xpEarned: alreadyCompleted ? 0 : 50 };
+}
+
+export async function updateStudentProfile(formData: FormData) {
+  const session = await getUserSession();
+  if (!session || session.role !== 'STUDENT') {
+    throw new Error('Unauthorized');
+  }
+
+  const name = formData.get('name') as string;
+  const bio = formData.get('bio') as string;
+  const avatarUrl = formData.get('avatarUrl') as string;
+
+  await prisma.user.update({
+    where: { id: session.userId },
+    data: { name }
+  });
+
+  await prisma.userProfile.upsert({
+    where: { userId: session.userId },
+    update: { bio, avatarUrl },
+    create: { userId: session.userId, bio, avatarUrl }
+  });
+
+  revalidatePath('/dashboard/settings');
+  revalidatePath(`/profile/${session.userId}`);
+}

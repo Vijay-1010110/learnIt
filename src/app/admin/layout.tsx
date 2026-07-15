@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { logout } from '@/actions/auth';
 import { isSuperAdmin } from '@/lib/auth';
+import { BarChart } from 'lucide-react';
 import styles from "./admin.module.css";
 
 export default async function AdminLayout({
@@ -23,6 +24,9 @@ export default async function AdminLayout({
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             <li><Link href="/admin" style={{ display: 'block', padding: '0.75rem 1rem', borderRadius: '8px', color: 'var(--text-secondary)', textDecoration: 'none', fontWeight: 500 }}>Dashboard</Link></li>
             <li><Link href="/admin/courses" style={{ display: 'block', padding: '0.75rem 1rem', borderRadius: '8px', color: 'var(--text-secondary)', textDecoration: 'none', fontWeight: 500 }}>Manage Courses</Link></li>
+            <li><Link href="/admin/tasks" style={{ display: 'block', padding: '0.75rem 1rem', borderRadius: '8px', color: 'var(--text-secondary)', textDecoration: 'none', fontWeight: 500 }}>My Tasks</Link></li>
+            <li><Link href="/admin/earnings" style={{ display: 'block', padding: '0.75rem 1rem', borderRadius: '8px', color: 'var(--text-secondary)', textDecoration: 'none', fontWeight: 500 }}>Earnings</Link></li>
+            <li><Link href="/admin/analytics" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1rem', borderRadius: '8px', color: 'var(--text-secondary)', textDecoration: 'none', fontWeight: 500 }}><BarChart size={18} /> Analytics</Link></li>
             {superAdmin && (
               <li><Link href="/admin/requests" style={{ display: 'block', padding: '0.75rem 1rem', borderRadius: '8px', color: 'var(--accent-blue)', textDecoration: 'none', fontWeight: 500, background: 'rgba(0,112,243,0.1)' }}>Review Requests &rarr;</Link></li>
             )}

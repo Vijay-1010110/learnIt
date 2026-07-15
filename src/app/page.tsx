@@ -1,6 +1,22 @@
 import Link from 'next/link';
+import { getUserSession } from '@/lib/auth';
 
-export default function Home() {
+export default async function Home() {
+  const session = await getUserSession();
+  
+  let ctaLink = '/login';
+  let ctaText = 'Get Started for Free';
+
+  if (session) {
+    if (session.role === 'STUDENT') {
+      ctaLink = '/dashboard';
+      ctaText = 'Go to Dashboard \u2192';
+    } else {
+      ctaLink = '/admin';
+      ctaText = 'Go to Admin Portal \u2192';
+    }
+  }
+
   return (
     <div style={{ paddingBottom: '4rem' }}>
       {/* Hero Section */}
@@ -18,11 +34,8 @@ export default function Home() {
             Learn math, science, and computer science through interactive, bite-sized sandboxes rather than boring videos.
           </p>
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
-            <Link href="/courses" className="btn btn-primary" style={{ fontSize: '1.1rem', padding: '1rem 2rem' }}>
-              Get Started for Free
-            </Link>
-            <Link href="/admin" className="btn btn-secondary" style={{ fontSize: '1.1rem', padding: '1rem 2rem' }}>
-              Admin Level Editor
+            <Link href={ctaLink} className="btn btn-primary" style={{ fontSize: '1.1rem', padding: '1rem 2rem' }}>
+              {ctaText}
             </Link>
           </div>
         </div>

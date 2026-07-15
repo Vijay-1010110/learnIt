@@ -11,7 +11,9 @@ export async function createCourse(formData: FormData) {
   if (!title || !description) throw new Error('Missing fields');
 
   const session = await getUserSession();
-  if (!session) throw new Error('Unauthorized');
+  if (!session || session.role !== 'INSTRUCTOR') {
+    throw new Error('Only Instructors can author courses.');
+  }
 
   const course = await prisma.course.create({
     data: { 
@@ -267,4 +269,45 @@ export async function rejectInstructorApplication(applicationId: string) {
   });
 
   revalidatePath('/admin/requests');
+}
+
+
+export async function updateMyTaskStatus(taskId: string, newStatus: string) {
+  const session = await getUserSession();
+  if (!session || session.role !== 'INSTRUCTOR') throw new Error('Unauthorized');
+
+  // Verify the task belongs to this instructor
+  const task = await prisma.adminTask.findUnique({ where: { id: taskId } });
+  if (!task || task.assignedToId !== session.userId) throw new Error('Not found or unauthorized');
+
+  await prisma.adminTask.update({
+    where: { id: taskId },
+    data: { status: newStatus }
+  });
+
+  revalidatePath('/admin/tasks');
+  return { success: true };
+}
+
+export async function saveCourseMetadata(courseId: string, formData: FormData) {
+  const session = await getUserSession();
+  if (!session || (session.role !== 'INSTRUCTOR' && session.role !== 'SUPER_ADMIN')) {
+    throw new Error('Unauthorized');
+  }
+
+  const metadata = formData.get('metadata') as string;
+  
+  // Validate JSON
+  try {
+    JSON.parse(metadata);
+  } catch (e) {
+    throw new Error('Invalid JSON format');
+  }
+
+  await prisma.course.update({
+    where: { id: courseId },
+    data: { metadata }
+  });
+
+  revalidatePath(`/admin/courses/${courseId}`);
 }

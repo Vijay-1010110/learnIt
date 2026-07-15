@@ -5,6 +5,9 @@ import { I18nProvider } from "@/components/i18n/I18nProvider";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 import Link from "next/link";
+import { getUserSession } from "@/lib/auth";
+import GlobalShell from "@/components/GlobalShell";
+import { checkProStatus } from "@/lib/subscription";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -13,25 +16,25 @@ export const metadata: Metadata = {
   description: "Interactive playgrounds for learning concepts.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const session = await getUserSession();
+  let isPro = false;
+
+  if (session?.role === 'STUDENT') {
+    isPro = await checkProStatus(session.userId);
+  }
+
   return (
     <html lang="en">
       <body className={inter.className}>
         <I18nProvider>
-          <header style={{ padding: '1rem 2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #eaeaea', background: 'var(--bg-card)' }}>
-            <Link href="/" style={{ textDecoration: 'none', color: 'var(--text-primary)', fontWeight: 'bold', fontSize: '1.5rem' }}>LearnIt</Link>
-            <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
-              <Link href="/courses" style={{ color: 'var(--text-primary)', textDecoration: 'none' }}>Courses</Link>
-              <Link href="/admin" style={{ color: 'var(--text-primary)', textDecoration: 'none' }}>Admin</Link>
-              <LanguageSwitcher />
-              <ThemeToggle />
-            </div>
-          </header>
-          {children}
+          <GlobalShell session={session} isPro={isPro}>
+            {children}
+          </GlobalShell>
         </I18nProvider>
       </body>
     </html>

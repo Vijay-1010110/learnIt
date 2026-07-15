@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation';
 import MarkdownRenderer from '@/components/sandbox/MarkdownRenderer';
 import DynamicSandboxLoader from '@/components/sandbox/DynamicSandboxLoader';
 import Link from 'next/link';
+import confetti from 'canvas-confetti';
+import { completeLesson } from '@/actions/student';
 import styles from './LessonPlayer.module.css';
 
 // Minimal type definition based on Prisma schema
@@ -26,6 +28,7 @@ type Lesson = {
 
 export default function LessonPlayer({ lesson }: { lesson: Lesson }) {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isCompleting, setIsCompleting] = useState(false);
   const router = useRouter();
 
   const slides = lesson.slides;
@@ -35,12 +38,27 @@ export default function LessonPlayer({ lesson }: { lesson: Lesson }) {
   const progressPercent = ((currentIndex + 1) / slides.length) * 100;
   const isLastSlide = currentIndex === slides.length - 1;
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (currentIndex < slides.length - 1) {
       setCurrentIndex(prev => prev + 1);
     } else {
-      // Return to node map after completion
-      router.push(`/courses/${lesson.chapter.course.id}`);
+      // Last slide -> Complete lesson
+      setIsCompleting(true);
+      
+      // Fire confetti!
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#3182ce', '#10b981', '#f59e0b']
+      });
+
+      const res = await completeLesson(lesson.chapter.course.id, lesson.id);
+      
+      setTimeout(() => {
+        setIsCompleting(false);
+        router.push(`/courses/${lesson.chapter.course.id}`);
+      }, 2000);
     }
   };
 
@@ -137,14 +155,13 @@ export default function LessonPlayer({ lesson }: { lesson: Lesson }) {
           </button>
 
           <button 
-            onClick={handleNext}
-            className={`${isLastSlide ? "btn" : "btn btn-primary"} ${styles.continueButton}`}
-            style={{
-              backgroundColor: isLastSlide ? 'var(--accent-green)' : 'var(--accent-blue)',
-            }}
-          >
-            {isLastSlide ? 'Finish Lesson ✓' : 'Continue \u2192'}
-          </button>
+          className={`btn ${isLastSlide ? 'btn-primary' : 'btn-outline'}`}
+          onClick={handleNext}
+          disabled={isCompleting}
+          style={{ padding: '0.75rem 2rem', fontSize: '1.1rem' }}
+        >
+          {isCompleting ? 'Completing...' : (isLastSlide ? 'Complete Lesson 🎉' : 'Continue ➔')}
+        </button>
 
         </div>
       </div>

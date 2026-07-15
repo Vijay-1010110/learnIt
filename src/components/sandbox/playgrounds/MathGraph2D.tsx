@@ -54,7 +54,9 @@ export default function MathGraph2D() {
       .attr("id", "clip")
       .append("rect")
       .attr("width", innerWidth)
-      .attr("height", innerHeight);
+      .attr("height", innerHeight)
+      .attr("rx", 20)
+      .attr("ry", 20);
 
     const gOuter = svg.append('g')
       .attr('transform', `translate(${margin.left},${margin.top})`);
@@ -71,9 +73,9 @@ export default function MathGraph2D() {
       .domain([-10, 10]) 
       .range([innerHeight, 0]);
 
-    // Axis groups
-    const xAxisGroup = gOuter.append('g').attr('color', 'var(--text-secondary)');
-    const yAxisGroup = gOuter.append('g').attr('color', 'var(--text-secondary)');
+    // Axis groups (appended to clipped group so they don't bleed out)
+    const xAxisGroup = g.append('g').attr('color', 'var(--text-secondary)');
+    const yAxisGroup = g.append('g').attr('color', 'var(--text-secondary)');
 
     // Pre-compile Math.js expressions for performance
     const compiledFuncs: Record<string, math.EvalFunction> = {};
@@ -407,7 +409,8 @@ export default function MathGraph2D() {
       width: '100%', 
       height: layout?.height || 'auto',
       position: 'relative',
-      padding: 0 
+      padding: 0,
+      overflow: 'hidden'
     }}>
       <svg ref={svgRef} style={{ width: '100%', height: layout?.height ? '100%' : 'auto', display: 'block' }}></svg>
       {layout?.enableZoom && (
