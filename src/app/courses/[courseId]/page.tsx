@@ -17,7 +17,10 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
       chapters: {
         orderBy: { order: 'asc' },
         include: {
-          lessons: { orderBy: { order: 'asc' } }
+          lessons: { 
+            orderBy: { order: 'asc' },
+            include: { _count: { select: { slides: true } } }
+          }
         }
       }
     }
@@ -179,51 +182,154 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
       <div className={styles.syllabusCard}>
         <h2 style={{ fontSize: '2rem', fontWeight: 700, margin: '0 0 2rem 0', letterSpacing: '-0.02em' }}>Course Syllabus</h2>
         
-        {course.chapters.map(chapter => {
-          const chapTotal = chapter.lessons.length;
-          const chapCompleted = chapter.lessons.filter(l => progressData[l.id]?.completed).length;
-          const chapPercent = chapTotal === 0 ? 0 : Math.round((chapCompleted / chapTotal) * 100);
+        <div style={{ position: 'relative', paddingLeft: '16px' }}>
+        {course.chapters.map((chapter, chapIdx) => {
+          const chapLessons = chapter.lessons;
+          const chapCompleted = chapLessons.filter(l => progressData[l.id]?.completed).length;
+          const chapTotal = chapLessons.length;
+          const chapPercent = chapTotal === 0 ? 0 : (chapCompleted / chapTotal) * 100;
+          const isLastChapter = chapIdx === course.chapters.length - 1;
 
           return (
-          <div key={chapter.id} style={{ marginBottom: '2.5rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.75rem' }}>
-              <div className={styles.chapterTitle} style={{ margin: 0 }}>{chapter.title}</div>
-              {isEnrolled && (
-                <div style={{ fontSize: '0.875rem', color: '#a1a1aa', fontWeight: 600 }}>
-                  {chapCompleted}/{chapTotal} Lessons
-                </div>
-              )}
-            </div>
+          <div key={chapter.id} style={{ position: 'relative', paddingBottom: isLastChapter ? '0' : '3rem' }}>
             
-            {isEnrolled && (
-              <div style={{ width: '100%', height: '4px', background: 'rgba(255,255,255,0.05)', borderRadius: '2px', overflow: 'hidden', marginBottom: '1.5rem' }}>
-                <div style={{ width: `${chapPercent}%`, height: '100%', background: '#6366f1', transition: 'width 0.5s ease' }}></div>
-              </div>
+            {/* Chapter Vertical Line (Connects to next chapter) */}
+            {!isLastChapter && (
+              <div style={{
+                position: 'absolute',
+                left: '-7px',
+                top: '32px',
+                bottom: '-8px',
+                width: '2px',
+                background: 'rgba(255,255,255,0.1)',
+                zIndex: 0
+              }}></div>
             )}
 
-            <ul className={styles.lessonList}>
-              {chapter.lessons.map(lesson => {
+            {/* Chapter Node Circle */}
+            <div style={{
+              position: 'absolute',
+              left: '-16px',
+              top: '6px',
+              width: '20px',
+              height: '20px',
+              borderRadius: '50%',
+              background: chapPercent === 100 ? '#a855f7' : '#1e1e24',
+              border: `3px solid ${chapPercent === 100 ? '#a855f7' : '#a1a1aa'}`,
+              zIndex: 1
+            }}></div>
+
+            <div style={{ paddingLeft: '24px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '1rem' }}>
+                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#fff', margin: 0 }}>{chapter.title}</div>
+                {isEnrolled && (
+                  <div style={{ fontSize: '0.875rem', color: '#a1a1aa', fontWeight: 600 }}>
+                    {chapCompleted}/{chapTotal} Lessons
+                  </div>
+                )}
+              </div>
+              
+              {isEnrolled && (
+                <div style={{ display: 'flex', gap: '4px', width: '100%', height: '4px', marginBottom: '1.5rem' }}>
+                  {chapter.lessons.map((lesson) => {
+                    const isCompleted = progressData[lesson.id]?.completed;
+                    return (
+                      <div 
+                        key={lesson.id} 
+                        style={{ 
+                          flex: 1, 
+                          height: '100%', 
+                          background: isCompleted ? '#6366f1' : 'rgba(255,255,255,0.15)', 
+                          borderRadius: '2px',
+                          transition: 'background 0.3s ease'
+                        }} 
+                      />
+                    );
+                  })}
+                </div>
+              )}
+
+              <div style={{ position: 'relative', marginTop: '1.5rem' }}>
+              {chapter.lessons.map((lesson, index) => {
                 const isCompleted = isEnrolled && progressData[lesson.id]?.completed;
+                const isNextUp = isEnrolled && lesson.id === resumeLessonId;
+                const isLast = index === chapter.lessons.length - 1;
+                const slideCount = lesson._count?.slides || 0;
+
                 return (
-                <li key={lesson.id} className={styles.lessonItem} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 0' }}>
-                  {isEnrolled && (
-                    isCompleted ? (
-                      <CheckCircle size={18} color="#10b981" style={{ flexShrink: 0 }} />
-                    ) : (
-                      <div style={{ width: '18px', height: '18px', borderRadius: '50%', border: '2px solid rgba(255,255,255,0.2)', flexShrink: 0 }}></div>
-                    )
-                  )}
-                  <span style={{ color: isCompleted ? '#a1a1aa' : '#fff' }}>{lesson.title}</span>
-                </li>
+                  <div key={lesson.id} style={{ position: 'relative', paddingBottom: isLast ? '0' : '2.5rem' }}>
+                    {/* Vertical Line */}
+                    {!isLast && (
+                      <div style={{
+                        position: 'absolute',
+                        left: '-17px',
+                        top: '22px',
+                        bottom: '-6px',
+                        width: '2px',
+                        background: isCompleted ? '#6366f1' : 'rgba(255,255,255,0.1)',
+                        zIndex: 0
+                      }}></div>
+                    )}
+                    
+                    {/* Node Circle */}
+                    <div style={{
+                      position: 'absolute',
+                      left: '-24px',
+                      top: '6px',
+                      width: '16px',
+                      height: '16px',
+                      borderRadius: '50%',
+                      background: isCompleted ? '#6366f1' : (isNextUp ? '#312e81' : 'transparent'),
+                      border: `2px solid ${isCompleted ? '#6366f1' : (isNextUp ? '#818cf8' : 'rgba(255,255,255,0.2)')}`,
+                      boxShadow: isNextUp ? '0 0 0 4px rgba(99,102,241,0.2)' : 'none',
+                      boxSizing: 'border-box',
+                      zIndex: 1
+                    }}></div>
+
+                    {/* Lesson Content */}
+                    <div style={{ marginLeft: '8px' }}>
+                      <div style={{ 
+                        color: isCompleted ? '#a1a1aa' : '#fff', 
+                        fontSize: '1.05rem', 
+                        fontWeight: isNextUp ? 600 : 500,
+                        transition: 'color 0.2s ease',
+                        lineHeight: '1.4'
+                      }}>
+                        {lesson.title}
+                      </div>
+                      
+                      <div style={{ marginTop: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <div style={{ display: 'flex', gap: '3px', width: '100px', height: '4px' }}>
+                          {Array.from({ length: Math.max(1, slideCount) }).map((_, i) => (
+                            <div 
+                              key={i}
+                              style={{ 
+                                flex: 1, 
+                                height: '100%', 
+                                background: isCompleted ? '#6366f1' : 'rgba(255,255,255,0.15)', 
+                                borderRadius: '2px'
+                              }} 
+                            />
+                          ))}
+                        </div>
+                        <span style={{ fontSize: '0.75rem', color: '#52525b', fontWeight: 600 }}>
+                          {slideCount} SLIDES
+                        </span>
+                      </div>
+                      
+                    </div>
+                  </div>
                 );
               })}
               {chapter.lessons.length === 0 && (
-                <li className={styles.lessonItem} style={{ color: '#52525b', fontStyle: 'italic' }}>No lessons yet.</li>
+                <div style={{ color: '#52525b', fontStyle: 'italic', marginLeft: '8px' }}>No lessons yet.</div>
               )}
-            </ul>
+              </div>
+            </div>
           </div>
           );
         })}
+        </div>
 
         {course.chapters.length === 0 && (
           <div style={{ color: '#a1a1aa' }}>Syllabus is currently being finalized.</div>
