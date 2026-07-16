@@ -7,10 +7,17 @@ import dynamic from 'next/dynamic';
 // They are ONLY downloaded by the browser if the specific level requires them.
 // We add a loading skeleton so the user can read the theory immediately while the engine boots.
 const EngineLoader = () => (
-  <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-color)', borderRadius: '12px', border: '1px solid var(--text-secondary)' }}>
-    <div className="spinner" style={{ width: '40px', height: '40px', border: '4px solid var(--text-secondary)', borderTopColor: 'var(--accent-blue)', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></div>
-    <p style={{ marginTop: '1rem', color: 'var(--text-secondary)', fontWeight: 500 }}>Booting Sandbox Engine...</p>
-    <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+  <div style={{ width: '100%', minHeight: '400px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'var(--bg-card)', borderRadius: '16px', border: '1px solid rgba(99, 102, 241, 0.2)', boxShadow: 'inset 0 0 40px rgba(0,0,0,0.2)' }}>
+    <div style={{ position: 'relative', width: '80px', height: '80px', marginBottom: '2rem' }}>
+      <div style={{ position: 'absolute', inset: 0, border: '2px solid rgba(99, 102, 241, 0.2)', borderRadius: '16px', animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite' }}></div>
+      <div style={{ position: 'absolute', inset: '10px', background: 'linear-gradient(135deg, #6366f1, #a855f7)', borderRadius: '12px', animation: 'pulseInner 1.5s ease-in-out infinite alternate', boxShadow: '0 0 20px rgba(99, 102, 241, 0.5)' }}></div>
+    </div>
+    <p style={{ margin: 0, color: 'var(--text-primary)', fontWeight: 700, fontSize: '1.25rem', letterSpacing: '0.05em' }}>BOOTING ENGINE</p>
+    <p style={{ marginTop: '0.5rem', color: '#818cf8', fontSize: '0.875rem', fontFamily: 'monospace', opacity: 0.8 }}>INITIALIZING PROTOCOLS...</p>
+    <style>{`
+      @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(1.1); } }
+      @keyframes pulseInner { 0% { transform: scale(0.9); opacity: 0.8; } 100% { transform: scale(1); opacity: 1; } }
+    `}</style>
   </div>
 );
 
