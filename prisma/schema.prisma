@@ -27,6 +27,7 @@ model User {
   enrollments             Enrollment[]
   instructorApplications  InstructorApplication[]
   transactions            Transaction[]
+  achievements            UserAchievement[]
 }
 
 model UserProfile {
@@ -40,6 +41,7 @@ model UserProfile {
   
   globalLearningScore Int      @default(0)
   streakDays          Int      @default(0)
+  lastActivityDate    DateTime?
 
   subscriptionStatus  String   @default("NONE") // NONE, ACTIVE, CANCELED
   stripeSubscriptionId String?
@@ -340,4 +342,34 @@ model SecurityAuditLog {
   superAdmin    SuperAdmin @relation(fields: [superAdminId], references: [id])
   
   createdAt     DateTime @default(now())
+}
+
+// ---------------------------------------------------------
+// GAMIFICATION MODELS
+// ---------------------------------------------------------
+
+model Achievement {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  iconUrl     String?  // URL or Lucide icon name
+  criteria    String   // JSON or string identifier for unlock logic
+  
+  users       UserAchievement[]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model UserAchievement {
+  id            String   @id @default(uuid())
+  userId        String
+  achievementId String
+  
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+  
+  unlockedAt    DateTime @default(now())
+  
+  @@unique([userId, achievementId])
 }

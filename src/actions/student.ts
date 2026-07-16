@@ -97,18 +97,63 @@ export async function completeLesson(courseId: string, lessonId: string) {
 
   // Gamification & Analytics (only award points if first time completion)
   if (!alreadyCompleted) {
-    // Add XP to user
-    await prisma.userProfile.update({
-      where: { userId: session.userId },
-      data: { globalLearningScore: { increment: 50 } }
-    });
+    // Advanced Gamification (XP, accurate Streaks, Achievements)
+    const userProfile = await prisma.userProfile.findUnique({ where: { userId: session.userId } });
+    
+    if (userProfile) {
+      const now = new Date();
+      let newStreak = userProfile.streakDays;
+      
+      if (userProfile.lastActivityDate) {
+        const lastDate = new Date(userProfile.lastActivityDate);
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const lastActivity = new Date(lastDate.getFullYear(), lastDate.getMonth(), lastDate.getDate());
+        
+        const diffTime = Math.abs(today.getTime() - lastActivity.getTime());
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        
+        if (diffDays === 1) {
+          newStreak += 1;
+        } else if (diffDays > 1) {
+          newStreak = 1;
+        }
+      } else {
+        newStreak = 1;
+      }
+      
+      const updatedProfile = await prisma.userProfile.update({
+        where: { userId: session.userId },
+        data: { 
+          globalLearningScore: { increment: 50 },
+          streakDays: newStreak,
+          lastActivityDate: now
+        }
+      });
 
-    // We can also check streak logic here (for simplicity, we increment if they just completed)
-    // Normally you'd check last activity date vs today.
-    await prisma.userProfile.update({
-      where: { userId: session.userId },
-      data: { streakDays: { increment: 1 } }
-    });
+      // Achievement: First Step (Completed 1 lesson)
+      if (Object.keys(progressObj).length === 1) {
+        const achievement = await prisma.achievement.findFirst({ where: { title: "First Step" } });
+        if (achievement) {
+          await prisma.userAchievement.upsert({
+            where: { userId_achievementId: { userId: session.userId, achievementId: achievement.id } },
+            update: {},
+            create: { userId: session.userId, achievementId: achievement.id }
+          });
+        }
+      }
+
+      // Achievement: 7-Day Streak
+      if (updatedProfile.streakDays === 7) {
+        const achievement = await prisma.achievement.findFirst({ where: { title: "7-Day Streak" } });
+        if (achievement) {
+          await prisma.userAchievement.upsert({
+            where: { userId_achievementId: { userId: session.userId, achievementId: achievement.id } },
+            update: {},
+            create: { userId: session.userId, achievementId: achievement.id }
+          });
+        }
+      }
+    }
 
     // Increment instructor analytics (completions)
     await prisma.course.update({
