@@ -201,7 +201,164 @@
 .lessonItem::before {
   content: '▶';
   font-size: 0.75rem;
-  color: #6366f1;
+  color: #3f3f46;
+}
+
+.syllabusTitle {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+}
+
+.desktopBadge {
+  display: block;
+}
+
+.mobileBanner {
+  display: none;
+}
+
+.metadataRow {
+  display: flex;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.statBlock {
+  /* Default desktop stat block */
+}
+
+.chip {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobileBanner {
+    display: block;
+    width: calc(100% + 2rem);
+    height: 180px;
+    margin: -1.5rem -1rem 1.5rem -1rem; /* Full bleed */
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(168, 85, 247, 0.15));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mobileBanner::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -20px;
+    width: 150px;
+    height: 150px;
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 50%;
+    filter: blur(40px);
+  }
+
+  .mobileBanner::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: 10px;
+    width: 120px;
+    height: 120px;
+    background: rgba(168, 85, 247, 0.3);
+    border-radius: 50%;
+    filter: blur(30px);
+  }
+
+  .desktopBadge {
+    display: none; /* Hide old badge on mobile in favor of chip */
+  }
+
+  .metadataRow {
+    gap: 0.5rem;
+    margin: 0 0 1.5rem 0;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .metadataRow::-webkit-scrollbar {
+    display: none;
+  }
+
+  .statBlock {
+    display: none; /* Hide large stats on mobile */
+  }
+
+  .chip {
+    background: rgba(255,255,255,0.05);
+    padding: 0.4rem 0.8rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #a1a1aa;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  
+  .chipPrimary {
+    background: rgba(99, 102, 241, 0.15);
+    color: #818cf8;
+  }
+
+  .container {
+    padding: 1.5rem 1rem 6rem 1rem; /* Added bottom padding for sticky CTA */
+  }
+
+  .heroSplit {
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 0;
+  }
+  
+  .enrollBox {
+    width: 100%;
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-bottom: none;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    box-shadow: none;
+  }
+  
+  .title {
+    font-size: 2rem !important;
+  }
+  
+  .syllabusCard {
+    padding: 1.5rem 1rem; /* Reduced horizontal padding for full bleed feel */
+    border-top: none;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    margin-top: 0;
+  }
+
+  .syllabusTitle {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .enrollBtn {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    border-radius: 0;
+    margin: 0;
+    padding: 1.5rem;
+    z-index: 100;
+    box-shadow: 0 -10px 25px rgba(0,0,0,0.2);
+  }
 }
 
 @keyframes fadeInDown {

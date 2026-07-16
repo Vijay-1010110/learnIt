@@ -97,27 +97,44 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
     <div className={styles.container}>
       <div className={styles.heroSplit}>
         <div className={styles.heroContent}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(99, 102, 241, 0.1)', color: '#818cf8', padding: '0.25rem 0.75rem', borderRadius: '9999px', fontSize: '0.875rem', fontWeight: 600, marginBottom: '1.5rem' }}>
-            <Shield size={16} /> Verified Node: {course.author?.name || course.author?.email}
+          <div className={styles.mobileBanner}></div>
+
+          <div className={styles.desktopBadge}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(99, 102, 241, 0.1)', color: '#818cf8', padding: '0.25rem 0.75rem', borderRadius: '9999px', fontSize: '0.875rem', fontWeight: 600, marginBottom: '1.5rem' }}>
+              <Shield size={16} /> Verified Node: {course.author?.name || course.author?.email}
+            </div>
           </div>
           
-          <h1 className={styles.title} style={{ fontSize: '4rem', textAlign: 'left', margin: '0 0 1.5rem 0' }}>{course.title}</h1>
-          <p className={styles.subtitle} style={{ margin: '0', textAlign: 'left', fontSize: '1.25rem', lineHeight: '1.6' }}>
-            {course.description}
-          </p>
+          <h1 className={styles.title} style={{ textAlign: 'left', margin: '0 0 1rem 0' }}>{course.title}</h1>
+          
+          <div className={styles.metadataRow}>
+            {/* Mobile Chips */}
+            <div className={`${styles.chip} ${styles.chipPrimary}`}>
+              <Shield size={14} /> {course.author?.name || course.author?.email || 'LearnIt'}
+            </div>
+            <div className={styles.chip}>
+              {course.chapters.length} Modules
+            </div>
+            <div className={styles.chip}>
+              {course.chapters.reduce((acc, c) => acc + c.lessons.length, 0)} Lessons
+            </div>
 
-          <div style={{ display: 'flex', gap: '2rem', marginTop: '3rem' }}>
-            <div>
+            {/* Desktop Stats */}
+            <div className={styles.statBlock}>
               <div style={{ fontSize: '2rem', fontWeight: 700, color: '#fff' }}>{course.chapters.length}</div>
               <div style={{ color: '#a1a1aa', fontSize: '0.875rem', fontWeight: 600 }}>MODULES</div>
             </div>
-            <div>
+            <div className={styles.statBlock}>
               <div style={{ fontSize: '2rem', fontWeight: 700, color: '#fff' }}>
                 {course.chapters.reduce((acc, c) => acc + c.lessons.length, 0)}
               </div>
               <div style={{ color: '#a1a1aa', fontSize: '0.875rem', fontWeight: 600 }}>INTERACTIVE LESSONS</div>
             </div>
           </div>
+
+          <p className={`${styles.subtitle} ${styles.courseDesc}`} style={{ margin: '0', textAlign: 'left', fontSize: '1.25rem', lineHeight: '1.6' }}>
+            {course.description}
+          </p>
         </div>
 
         <div className={styles.enrollBox}>
@@ -180,7 +197,7 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
       </div>
 
       <div className={styles.syllabusCard}>
-        <h2 style={{ fontSize: '2rem', fontWeight: 700, margin: '0 0 2rem 0', letterSpacing: '-0.02em' }}>Course Syllabus</h2>
+        <h2 className={styles.syllabusTitle}>Course Syllabus</h2>
         
         <div style={{ position: 'relative', paddingLeft: '16px' }}>
         {course.chapters.map((chapter, chapIdx) => {
@@ -220,10 +237,10 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
             }}></div>
 
             <div style={{ paddingLeft: '24px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '1rem' }}>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#fff', margin: 0 }}>{chapter.title}</div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
+                <div style={{ fontSize: '1.35rem', fontWeight: 700, color: '#fff', margin: 0, lineHeight: 1.3 }}>{chapter.title}</div>
                 {isEnrolled && (
-                  <div style={{ fontSize: '0.875rem', color: '#a1a1aa', fontWeight: 600 }}>
+                  <div style={{ fontSize: '0.875rem', color: '#a1a1aa', fontWeight: 600, whiteSpace: 'nowrap' }}>
                     {chapCompleted}/{chapTotal} Lessons
                   </div>
                 )}

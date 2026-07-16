@@ -1,10 +1,11 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { logout } from '@/actions/auth';
 import styles from './GlobalShell.module.css';
-import { LayoutDashboard, Compass, LogOut, Settings, User, Zap } from 'lucide-react';
+import { LayoutDashboard, Compass, LogOut, Settings, User, Zap, Menu, X } from 'lucide-react';
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -18,6 +19,12 @@ export default function GlobalShell({
   isPro?: boolean;
 }) {
   const pathname = usePathname();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
   
   // Hide shell on immersive or independent routes
   const isLesson = pathname.startsWith('/lessons');
@@ -35,9 +42,36 @@ export default function GlobalShell({
   if (isStudent) {
     return (
       <div className={styles.container}>
-        <aside className={styles.sidebar}>
+        {/* Mobile Header */}
+        <div className={styles.mobileHeader}>
           <div className={styles.logo}>
             LearnIt {isPro && <span style={{ fontSize: '0.7rem', verticalAlign: 'top', background: 'linear-gradient(90deg, #f59e0b, #ef4444)', padding: '0.1rem 0.4rem', borderRadius: '4px', color: '#fff', marginLeft: '0.25rem', letterSpacing: '1px' }}>PRO</span>}
+          </div>
+          <button className={styles.menuButton} onClick={() => setIsMobileMenuOpen(true)}>
+            <Menu size={24} />
+          </button>
+        </div>
+
+        {/* Mobile Backdrop */}
+        {isMobileMenuOpen && (
+          <div className={styles.mobileBackdrop} onClick={() => setIsMobileMenuOpen(false)} />
+        )}
+
+        <aside className={`${styles.sidebar} ${isMobileMenuOpen ? styles.sidebarOpen : ''}`}>
+          
+          <div className={styles.mobileCloseContainer}>
+            <div className={styles.logo}>
+              LearnIt {isPro && <span style={{ fontSize: '0.7rem', verticalAlign: 'top', background: 'linear-gradient(90deg, #f59e0b, #ef4444)', padding: '0.1rem 0.4rem', borderRadius: '4px', color: '#fff', marginLeft: '0.25rem', letterSpacing: '1px' }}>PRO</span>}
+            </div>
+            <button className={styles.closeButton} onClick={() => setIsMobileMenuOpen(false)}>
+              <X size={24} />
+            </button>
+          </div>
+
+          <div className={styles.desktopLogo}>
+            <div className={styles.logo}>
+              LearnIt {isPro && <span style={{ fontSize: '0.7rem', verticalAlign: 'top', background: 'linear-gradient(90deg, #f59e0b, #ef4444)', padding: '0.1rem 0.4rem', borderRadius: '4px', color: '#fff', marginLeft: '0.25rem', letterSpacing: '1px' }}>PRO</span>}
+            </div>
           </div>
           
           <nav className={styles.nav}>
