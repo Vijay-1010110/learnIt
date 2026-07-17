@@ -1,0 +1,126 @@
+{
+  "course": {
+    "title": "Fundamentals of Motion and Waves",
+    "description": "An **interactive** course exploring the basics of motion, gravity, and oscillations. Learn by doing: manipulate parameters and see the real-time effects on graphs and simulations. Understand concepts from the ground up, step by step.",
+    "price": 49.99,
+    "pricingType": "PAID",
+    "chapters": [
+      {
+        "title": "Linear Motion",
+        "order": 1,
+        "lessons": [
+          {
+            "title": "Distance-Time Graphs",
+            "order": 1,
+            "slides": [
+              {
+                "order": 1,
+                "content": "**Linear Motion at Constant Speed:** When an object moves with constant velocity, its distance from the start is proportional to time. On a distance-time graph, this relationship plots as a straight line with slope equal to speed.\n\nWhat do you think happens to the line if the speed increases or decreases? *Think about the steepness of the line.*"
+              },
+              {
+                "order": 2,
+                "content": "Now interact with the graph! The equation is `d = v * t`. Use the slider to change **v** (speed) and see the line update in real-time. Notice: **larger v** makes a steeper line, **v=0** flattens it, and **negative v** flips direction. \n\nWhat happens if you set v = 0? Try it!",
+                "sandboxType": "MathGraph2D",
+                "sandboxConfigJson": {
+                  "expression": "v * x",
+                  "domain": [-5, 5],
+                  "variables": [
+                    {
+                      "name": "v",
+                      "min": -10,
+                      "max": 10,
+                      "default": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "order": 3,
+                "content": "A straight line on a distance-time graph means **constant velocity**. The slope of the line is the speed. - If v=0, the line is horizontal (no movement). - If v is negative, the line slopes downward (object moves backward). \n\n**Quiz:** Why does changing v never bend the line? What concept does that illustrate about motion?"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Projectile Motion",
+        "order": 2,
+        "lessons": [
+          {
+            "title": "Understanding Projectiles",
+            "order": 1,
+            "slides": [
+              {
+                "order": 1,
+                "content": "**Projectile Motion Basics:** An object thrown in the air moves under gravity. Its horizontal and vertical motions are independent. If the initial vertical speed is v0y, its height follows y = v0y t - (1/2) g t^2, a parabolic curve (g ≈ 9.8 m/s²). \n\nGravity constantly accelerates objects downward. How do you think changing the initial speed affects the path?"
+              },
+              {
+                "order": 2,
+                "content": "Let's see it in action! The 3D simulation below launches a sphere with initial velocity under gravity. Experiment with the parameters: try adjusting the **speed** of launch or gravity if possible. Observe the curved trajectory. \n\nHow far does it go if the speed doubles? What if there were **no gravity**? Use the controls to explore.",
+                "sandboxType": "PhysicsGraph3D",
+                "sandboxConfigJson": {
+                  "gravity": -9.8,
+                  "objects": [
+                    {
+                      "type": "sphere",
+                      "mass": 1,
+                      "initialPosition": [0, 0, 0],
+                      "initialVelocity": [10, 20, 0]
+                    }
+                  ]
+                }
+              },
+              {
+                "order": 3,
+                "content": "Key ideas: - With gravity on, the path is a downward **parabola**. - If gravity = 0, the path would be a straight line (no downward acceleration). - Interestingly, *mass* does not affect how the ball falls (neglecting air). All masses accelerate the same in gravity! \n\n**Challenge:** In the sim, try lowering g or increasing mass. What remains unchanged?"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Harmonic Motion and Waves",
+        "order": 3,
+        "lessons": [
+          {
+            "title": "Simple Harmonic Motion",
+            "order": 1,
+            "slides": [
+              {
+                "order": 1,
+                "content": "**Simple Harmonic Motion:** Think of a pendulum or a mass on a spring. These oscillate back and forth. The motion follows a sine wave: x(t) = A sin(2π f t), where **A** is amplitude and **f** is frequency. \n\nA larger A means bigger swings, a larger f means more swings per second. What effect do these have on the graph?"
+              },
+              {
+                "order": 2,
+                "content": "Interact with the sine wave: y = A sin(f x). Use sliders for **A** (amplitude) and **f** (frequency). \n\nNotice: Increasing **A** stretches the wave taller, increasing **f** packs more waves into the same span. \nTry setting A=0 or f=0. What do you observe?",
+                "sandboxType": "MathGraph2D",
+                "sandboxConfigJson": {
+                  "expression": "A * sin(f * x)",
+                  "domain": [-10, 10],
+                  "variables": [
+                    {
+                      "name": "A",
+                      "min": 0,
+                      "max": 5,
+                      "default": 1
+                    },
+                    {
+                      "name": "f",
+                      "min": 0,
+                      "max": 5,
+                      "default": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "order": 3,
+                "content": "Summary: - **Amplitude (A)** controls the peak height of the oscillation. - **Frequency (f)** controls how many cycles appear in a unit length (higher f = shorter wavelength). \n\nIn physics, higher frequency means faster oscillations. What real-world motion can you relate to a sine wave?"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
