@@ -80,7 +80,7 @@ export default async function CourseLandingPage({
   }
 
   const totalLessons = course.chapters.reduce((acc, c) => acc + c.lessons.length, 0);
-  const completedLessons = Object.values(progressData).filter(v => v?.completed).length;
+  const completedLessons = Object.values(progressData).filter(v => v === true || v?.completed === true).length;
   const progressPercent = totalLessons === 0 ? 0 : Math.round((completedLessons / totalLessons) * 100);
 
   let nextUpChapter = '';
@@ -169,22 +169,24 @@ export default async function CourseLandingPage({
 
           {isEnrolled ? (
             <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.875rem', marginBottom: '0.5rem', fontWeight: 600 }}>
-                <span style={{ color: '#a1a1aa' }}>Overall Progress</span>
-                <span style={{ color: '#10b981' }}>{progressPercent}%</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '1rem' }}>
+                <span style={{ color: '#a1a1aa', fontSize: '0.875rem', fontWeight: 600 }}>Overall Progress</span>
+                <span style={{ color: '#10b981', fontSize: '1.5rem', fontWeight: 800, lineHeight: 1 }}>{progressPercent}%</span>
               </div>
-              <div style={{ width: '100%', height: '8px', background: 'rgba(100, 116, 139, 0.25)', borderRadius: '4px', overflow: 'hidden', marginBottom: '1.5rem' }}>
+              <div style={{ width: '100%', height: '6px', background: 'rgba(100, 116, 139, 0.25)', borderRadius: '3px', overflow: 'hidden', marginBottom: '2rem' }}>
                 <div style={{ width: `${progressPercent}%`, height: '100%', background: '#10b981', transition: 'width 0.5s ease' }}></div>
               </div>
-              <div style={{ fontSize: '0.875rem', color: '#a1a1aa', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
+              <div style={{ fontSize: '0.75rem', color: '#a1a1aa', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700 }}>
                 Up Next
               </div>
-              <div style={{ fontSize: '1rem', color: 'var(--text-primary)', fontWeight: 600, marginBottom: '1.5rem', lineHeight: '1.4' }}>
-                {nextUpChapter} <br/>
-                <span style={{ color: '#a1a1aa', fontWeight: 400 }}>{nextUpLesson}</span>
+              <div style={{ fontSize: '1.05rem', color: 'var(--text-primary)', fontWeight: 700, marginBottom: '0.25rem', lineHeight: '1.4' }}>
+                {nextUpChapter}
+              </div>
+              <div style={{ fontSize: '0.9rem', color: '#a1a1aa', fontWeight: 500, marginBottom: '2rem' }}>
+                {nextUpLesson}
               </div>
               <Link href={`/lessons/${resumeLessonId}`} style={{ display: 'block', textDecoration: 'none' }}>
-                <button className={styles.enrollBtn} style={{ background: '#10b981' }}>
+                <button className={styles.enrollBtn} style={{ background: '#10b981', color: '#064e3b', width: '100%' }}>
                   Resume Learning &rarr;
                 </button>
               </Link>
@@ -220,7 +222,7 @@ export default async function CourseLandingPage({
         <div style={{ position: 'relative', paddingLeft: '16px' }}>
         {course.chapters.map((chapter, chapIdx) => {
           const chapLessons = chapter.lessons;
-          const chapCompleted = chapLessons.filter(l => progressData[l.id]?.completed).length;
+          const chapCompleted = chapLessons.filter(l => progressData[l.id] === true || progressData[l.id]?.completed === true).length;
           const chapTotal = chapLessons.length;
           const chapPercent = chapTotal === 0 ? 0 : (chapCompleted / chapTotal) * 100;
           const isLastChapter = chapIdx === course.chapters.length - 1;
@@ -265,97 +267,71 @@ export default async function CourseLandingPage({
                   </div>
                 )}
               </div>
-              
-              {isEnrolled && (
-                <div style={{ display: 'flex', gap: '4px', width: '100%', height: '4px', marginBottom: '1.5rem' }}>
-                  {chapter.lessons.map((lesson) => {
-                    const isCompleted = progressData[lesson.id]?.completed;
-                    return (
-                      <div 
-                        key={lesson.id} 
-                        style={{ 
-                          flex: 1, 
-                          height: '100%', 
-                          background: isCompleted ? '#6366f1' : 'rgba(100, 116, 139, 0.25)', 
-                          borderRadius: '2px',
-                          transition: 'background 0.3s ease'
-                        }} 
-                      />
-                    );
-                  })}
-                </div>
-              )}
-
+              {/* No longer using the top chapter progress bar since cards look cleaner, but keeping the space if needed */}
               <div style={{ position: 'relative', marginTop: '1.5rem' }}>
               {chapter.lessons.map((lesson, index) => {
-                const isCompleted = isEnrolled && progressData[lesson.id]?.completed;
+                const isCompleted = isEnrolled && (progressData[lesson.id] === true || progressData[lesson.id]?.completed === true);
                 const isNextUp = isEnrolled && lesson.id === resumeLessonId;
-                const isLast = index === chapter.lessons.length - 1;
                 const slideCount = lesson._count?.slides || 0;
+                const timeEstimate = Math.max(1, slideCount) * 3;
 
                 return (
-                  <div key={lesson.id} style={{ position: 'relative', paddingBottom: isLast ? '0' : '2.5rem' }}>
-                    {/* Vertical Line */}
-                    {!isLast && (
-                      <div style={{
-                        position: 'absolute',
-                        left: '-17px',
-                        top: '22px',
-                        bottom: '-6px',
-                        width: '2px',
-                        background: isCompleted ? '#6366f1' : 'rgba(100, 116, 139, 0.25)',
-                        zIndex: 0
-                      }}></div>
-                    )}
-                    
-                    {/* Node Circle */}
-                    <div style={{
-                      position: 'absolute',
-                      left: '-24px',
-                      top: '6px',
-                      width: '16px',
-                      height: '16px',
-                      borderRadius: '50%',
-                      background: isCompleted ? '#6366f1' : (isNextUp ? '#312e81' : 'transparent'),
-                      border: `2px solid ${isCompleted ? '#6366f1' : (isNextUp ? '#818cf8' : 'rgba(100, 116, 139, 0.3)')}`,
-                      boxShadow: isNextUp ? '0 0 0 4px rgba(99,102,241,0.2)' : 'none',
-                      boxSizing: 'border-box',
-                      zIndex: 1
-                    }}></div>
-
-                    {/* Lesson Content */}
-                    <div style={{ marginLeft: '8px' }}>
-                      <div style={{ 
-                        color: isCompleted ? 'var(--text-secondary)' : 'var(--text-primary)', 
-                        fontSize: '1.05rem', 
-                        fontWeight: isNextUp ? 600 : 500,
-                        transition: 'color 0.2s ease',
-                        lineHeight: '1.4'
-                      }}>
-                        {lesson.title}
-                      </div>
-                      
-                      <div style={{ marginTop: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <div style={{ display: 'flex', gap: '3px', width: '100px', height: '4px' }}>
-                          {Array.from({ length: Math.max(1, slideCount) }).map((_, i) => (
-                            <div 
-                              key={i}
-                              style={{ 
-                                flex: 1, 
-                                height: '100%', 
-                                background: isCompleted ? '#6366f1' : 'rgba(100, 116, 139, 0.25)', 
-                                borderRadius: '2px'
-                              }} 
-                            />
-                          ))}
+                  <Link href={`/lessons/${lesson.id}`} style={{ textDecoration: 'none', color: 'inherit', display: 'block' }} key={lesson.id}>
+                    <div className={`${styles.lessonCard} ${isNextUp ? styles.lessonCardActive : ''}`}>
+                      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+                        
+                        <div style={{ display: 'flex', gap: '1rem', flex: 1 }}>
+                          {/* Node Circle Inside Card */}
+                          <div style={{
+                            width: '20px',
+                            height: '20px',
+                            borderRadius: '50%',
+                            background: isCompleted ? '#6366f1' : (isNextUp ? '#312e81' : 'transparent'),
+                            border: `2px solid ${isCompleted ? '#6366f1' : (isNextUp ? '#818cf8' : 'rgba(100, 116, 139, 0.3)')}`,
+                            boxShadow: isNextUp ? '0 0 0 4px rgba(99,102,241,0.2)' : 'none',
+                            flexShrink: 0,
+                            marginTop: '2px'
+                          }}></div>
+                          
+                          <div>
+                            <div style={{ 
+                              color: isCompleted ? 'var(--text-secondary)' : 'var(--text-primary)', 
+                              fontSize: '1.05rem', 
+                              fontWeight: isNextUp ? 700 : 600,
+                              lineHeight: '1.4'
+                            }}>
+                              {lesson.title}
+                            </div>
+                            
+                            <div style={{ marginTop: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                              <div style={{ display: 'flex', gap: '3px', width: '80px', height: '4px' }}>
+                                {Array.from({ length: Math.max(1, slideCount) }).map((_, i) => (
+                                  <div 
+                                    key={i}
+                                    style={{ 
+                                      flex: 1, 
+                                      height: '100%', 
+                                      background: isCompleted ? '#6366f1' : 'rgba(100, 116, 139, 0.25)', 
+                                      borderRadius: '2px'
+                                    }} 
+                                  />
+                                ))}
+                              </div>
+                              <span style={{ fontSize: '0.75rem', color: '#52525b', fontWeight: 700, letterSpacing: '0.05em' }}>
+                                {slideCount} SLIDES
+                              </span>
+                            </div>
+                          </div>
                         </div>
-                        <span style={{ fontSize: '0.75rem', color: '#52525b', fontWeight: 600 }}>
-                          {slideCount} SLIDES
-                        </span>
+
+                        {/* Time Estimate */}
+                        <div style={{ fontSize: '0.875rem', color: '#a1a1aa', fontWeight: 600, whiteSpace: 'nowrap', marginLeft: '1rem' }}>
+                          {timeEstimate} min
+                        </div>
+
                       </div>
-                      
                     </div>
-                  </div>
+                  </Link>
                 );
               })}
               {chapter.lessons.length === 0 && (
@@ -372,6 +348,34 @@ export default async function CourseLandingPage({
           <div style={{ color: '#a1a1aa' }}>Syllabus is currently being finalized.</div>
         )}
       </div>
+
+      {/* Feature Cards Bottom Row */}
+      <div className={styles.featureCardsRow} style={{ maxWidth: '1200px', margin: '4rem auto 0 auto' }}>
+        <div className={styles.featureCard}>
+          <div className={styles.featureIcon}>
+            <Zap size={20} />
+          </div>
+          <div className={styles.featureTitle}>Interactive Visuals</div>
+          <div className={styles.featureDesc}>Experience concepts through dynamic animations that you can manipulate in real-time.</div>
+        </div>
+        
+        <div className={styles.featureCard}>
+          <div className={styles.featureIcon}>
+            <Rocket size={20} />
+          </div>
+          <div className={styles.featureTitle}>Deep Intuition</div>
+          <div className={styles.featureDesc}>Focus on the 'Why' behind the concepts. We prioritize conceptual understanding over rote memorization.</div>
+        </div>
+
+        <div className={styles.featureCard}>
+          <div className={styles.featureIcon}>
+            <Shield size={20} />
+          </div>
+          <div className={styles.featureTitle}>Code Examples</div>
+          <div className={styles.featureDesc}>See how these mathematical and physical principles are implemented in modern code.</div>
+        </div>
+      </div>
+
     </div>
   );
 }

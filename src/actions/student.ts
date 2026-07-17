@@ -67,12 +67,22 @@ export async function completeLesson(courseId: string, lessonId: string) {
   }
 
   // Find enrollment
-  const enrollment = await prisma.enrollment.findUnique({
+  let enrollment = await prisma.enrollment.findUnique({
     where: { userId_courseId: { userId: session.userId, courseId: courseId } }
   });
 
   if (!enrollment) {
-    return { error: 'Not enrolled' };
+    if (session.role === 'INSTRUCTOR' || session.role === 'SUPER_ADMIN') {
+      enrollment = await prisma.enrollment.create({
+        data: {
+          userId: session.userId,
+          courseId: courseId,
+          progress: '{}'
+        }
+      });
+    } else {
+      return { error: 'Not enrolled' };
+    }
   }
 
   // Parse progress
