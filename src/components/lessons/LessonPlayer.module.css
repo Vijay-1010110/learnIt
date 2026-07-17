@@ -64,7 +64,7 @@
 .mainContent {
   flex: 1;
   display: flex;
-  flex-direction: row;
+  flex-direction: var(--mcp-desktop-flex-dir, row);
   gap: 2rem;
   margin-top: 2rem;
   max-width: 1400px;
@@ -72,8 +72,9 @@
 }
 
 .theoryPanel {
-  width: 40%;
-  font-size: 1.15rem;
+  width: var(--mcp-desktop-text-width, 40%);
+  font-size: var(--mcp-desktop-font-size, 1.15rem);
+  text-align: var(--mcp-desktop-text-align, left);
   line-height: 1.9;
   padding-right: 1.5rem;
 }
@@ -85,7 +86,7 @@
 }
 
 .sandboxPanel {
-  width: 60%;
+  width: var(--mcp-desktop-visual-width, 60%);
   position: sticky;
   top: 100px;
   align-self: flex-start;
@@ -94,18 +95,22 @@
 
 @media (max-width: 992px) {
   .mainContent {
-    flex-direction: column; /* Stack Theory on top of Sandbox */
+    flex-direction: var(--mcp-mobile-flex-dir, column); /* Stack Theory on top of Sandbox by default */
     margin-top: 1rem;
   }
   
   .theoryPanel {
     width: 100%;
     padding-right: 0;
+    font-size: var(--mcp-mobile-font-size, 1.05rem);
+    text-align: var(--mcp-mobile-text-align, left);
   }
-  
+
   .sandboxPanel {
     width: 100%;
-    position: static;
+    height: var(--mcp-mobile-visual-height, auto);
+    position: relative;
+    top: 0;
   }
 }
 

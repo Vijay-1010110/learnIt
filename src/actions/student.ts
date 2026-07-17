@@ -8,7 +8,7 @@ import { redirect } from 'next/navigation';
 export async function enrollInFreeCourse(courseId: string) {
   const session = await getUserSession();
   
-  if (!session || session.role !== 'STUDENT') {
+  if (!session) {
     redirect('/login');
   }
 
@@ -62,7 +62,7 @@ export async function enrollInFreeCourse(courseId: string) {
 export async function completeLesson(courseId: string, lessonId: string) {
   const session = await getUserSession();
   
-  if (!session || session.role !== 'STUDENT') {
+  if (!session) {
     return { error: 'Unauthorized' };
   }
 

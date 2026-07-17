@@ -87,6 +87,29 @@ export default function LessonPlayer({ lesson, nextLessonId }: { lesson: Lesson,
 
   const hasSandbox = !!currentSlide.sandboxConfigJson && currentSlide.sandboxConfigJson.length > 5;
 
+  let layoutStyles: React.CSSProperties = {};
+  if (hasSandbox) {
+    try {
+      const config = JSON.parse(currentSlide.sandboxConfigJson);
+      const rl = config.responsiveLayout;
+      if (rl) {
+        if (rl.desktop) {
+          if (rl.desktop.flexDirection) (layoutStyles as any)['--mcp-desktop-flex-dir'] = rl.desktop.flexDirection;
+          if (rl.desktop.visualWidth) (layoutStyles as any)['--mcp-desktop-visual-width'] = rl.desktop.visualWidth;
+          if (rl.desktop.textWidth) (layoutStyles as any)['--mcp-desktop-text-width'] = rl.desktop.textWidth;
+          if (rl.desktop.textFontSize) (layoutStyles as any)['--mcp-desktop-font-size'] = rl.desktop.textFontSize;
+          if (rl.desktop.textAlignment) (layoutStyles as any)['--mcp-desktop-text-align'] = rl.desktop.textAlignment;
+        }
+        if (rl.mobile) {
+          if (rl.mobile.flexDirection) (layoutStyles as any)['--mcp-mobile-flex-dir'] = rl.mobile.flexDirection;
+          if (rl.mobile.visualHeight) (layoutStyles as any)['--mcp-mobile-visual-height'] = rl.mobile.visualHeight;
+          if (rl.mobile.textFontSize) (layoutStyles as any)['--mcp-mobile-font-size'] = rl.mobile.textFontSize;
+          if (rl.mobile.textAlignment) (layoutStyles as any)['--mcp-mobile-text-align'] = rl.mobile.textAlignment;
+        }
+      }
+    } catch(e) {}
+  }
+
   return (
     <div className={styles.playerWrapper}>
       
@@ -127,7 +150,7 @@ export default function LessonPlayer({ lesson, nextLessonId }: { lesson: Lesson,
       </header>
 
       {/* Main Content Area (Split Screen) */}
-      <main className={`container ${styles.mainContent}`}>
+      <main className={`container ${styles.mainContent}`} style={layoutStyles}>
         
         {/* Left: Theory/Markdown */}
         <div className={hasSandbox ? styles.theoryPanel : styles.theoryPanelFull}>

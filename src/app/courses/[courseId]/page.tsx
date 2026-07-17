@@ -7,8 +7,16 @@ import styles from '../page.module.css';
 import { CheckCircle, Shield, Rocket, Zap } from 'lucide-react';
 import { checkProStatus } from '@/lib/subscription';
 
-export default async function CourseLandingPage({ params }: { params: Promise<{ courseId: string }> }) {
+export default async function CourseLandingPage({ 
+  params,
+  searchParams
+}: { 
+  params: Promise<{ courseId: string }>,
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}) {
   const { courseId } = await params;
+  const search = await searchParams;
+  const previewToken = search.preview as string;
   
   const course = await prisma.course.findUnique({
     where: { id: courseId },
@@ -26,11 +34,14 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
     }
   });
 
-  if (!course || course.status !== 'PUBLISHED') {
+  const session = await getUserSession();
+  const isAdmin = session && (session.role === 'INSTRUCTOR' || session.role === 'SUPER_ADMIN');
+  const isDev = process.env.NODE_ENV === 'development';
+  const hasValidPreviewToken = previewToken === process.env.PREVIEW_TOKEN && !!previewToken;
+
+  if (!course || (course.status !== 'PUBLISHED' && !isAdmin && !isDev && !hasValidPreviewToken)) {
     notFound();
   }
-
-  const session = await getUserSession();
   
   let isEnrolled = false;
   let isPro = false;
@@ -38,7 +49,7 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
 
   let progressData: Record<string, any> = {};
 
-  if (session && session.role === 'STUDENT') {
+  if (session) {
     isPro = await checkProStatus(session.userId);
 
     const enrollment = await prisma.enrollment.findUnique({
@@ -57,6 +68,8 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
     if (course.pricingType === 'FREE') {
       isEnrolled = true;
     } else if (isPro) {
+      isEnrolled = true;
+    } else if (isAdmin) {
       isEnrolled = true;
     } else {
       const transaction = await prisma.transaction.findFirst({
@@ -95,6 +108,11 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
 
   return (
     <div className={styles.container}>
+      {course.status !== 'PUBLISHED' && (
+        <div style={{ background: '#fef08a', color: '#854d0e', padding: '0.5rem 1rem', display: 'flex', justifyContent: 'center', fontWeight: 600, width: '100%' }}>
+          ⚠️ PREVIEW MODE - This course is currently {course.status} and not visible to students.
+        </div>
+      )}
       <div className={styles.heroSplit}>
         <div className={styles.heroContent}>
           <div className={styles.mobileBanner}></div>
@@ -206,6 +224,7 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
           const chapTotal = chapLessons.length;
           const chapPercent = chapTotal === 0 ? 0 : (chapCompleted / chapTotal) * 100;
           const isLastChapter = chapIdx === course.chapters.length - 1;
+          const isChapterActive = resumeLessonId ? chapLessons.some(l => l.id === resumeLessonId) : false;
 
           return (
           <div key={chapter.id} style={{ position: 'relative', paddingBottom: isLastChapter ? '0' : '3rem' }}>
@@ -231,8 +250,9 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
               width: '20px',
               height: '20px',
               borderRadius: '50%',
-              background: chapPercent === 100 ? '#a855f7' : 'var(--bg-color)',
-              border: `3px solid ${chapPercent === 100 ? '#a855f7' : 'rgba(100, 116, 139, 0.3)'}`,
+              background: chapPercent === 100 ? '#a855f7' : isChapterActive ? '#a855f7' : 'var(--bg-color)',
+              border: `3px solid ${chapPercent === 100 ? '#a855f7' : isChapterActive ? '#a855f7' : 'rgba(100, 116, 139, 0.3)'}`,
+              boxShadow: isChapterActive && chapPercent !== 100 ? '0 0 0 4px rgba(168, 85, 247, 0.2)' : 'none',
               zIndex: 1
             }}></div>
 

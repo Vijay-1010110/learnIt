@@ -71,8 +71,25 @@ export interface SandboxConfigV1 {
 // ---------------------------------------------------------
 // VERSION 2: Added Gravity, 3D Objects, and Simplified Expressions
 // ---------------------------------------------------------
+export type SandboxLayout = {
+  mobile?: {
+    flexDirection?: 'column' | 'column-reverse' | 'row' | 'row-reverse';
+    visualHeight?: string;
+    textFontSize?: string;
+    textAlignment?: 'left' | 'center' | 'justify' | 'right';
+  };
+  desktop?: {
+    flexDirection?: 'row' | 'row-reverse' | 'column' | 'column-reverse';
+    visualWidth?: string;
+    textWidth?: string;
+    textFontSize?: string;
+    textAlignment?: 'left' | 'center' | 'justify' | 'right';
+  };
+};
+
 export interface SandboxConfigV2 extends SandboxConfigV1 {
   schemaVersion?: 2;
+  responsiveLayout?: SandboxLayout;
   expression?: string;
   gravity?: number;
   objects?: Array<{
