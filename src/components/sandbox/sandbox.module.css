@@ -60,7 +60,7 @@
   cursor: pointer;
   height: 6px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(100, 116, 139, 0.3);
   appearance: none;
   -webkit-appearance: none;
   outline: none;
@@ -83,9 +83,10 @@
 }
 
 .stepButton {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-card);
   color: var(--text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(100, 116, 139, 0.4);
+  box-shadow: var(--shadow-sm);
   border-radius: 6px;
   width: 28px;
   height: 28px;

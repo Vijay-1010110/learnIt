@@ -191,7 +191,7 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
                   <span>Progress</span>
                   <span style={{ fontWeight: 600 }}>{progressPercent}%</span>
                 </div>
-                <div style={{ width: '100%', height: '8px', background: 'var(--border-color)', borderRadius: '4px', overflow: 'hidden' }}>
+                <div style={{ width: '100%', height: '8px', background: 'rgba(100, 116, 139, 0.25)', borderRadius: '4px', overflow: 'hidden' }}>
                   <div style={{ width: `${progressPercent}%`, height: '100%', background: '#6366f1', borderRadius: '4px', transition: 'width 0.5s ease' }}></div>
                 </div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.5rem' }}>

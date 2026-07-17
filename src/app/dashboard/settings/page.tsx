@@ -3,6 +3,7 @@ import { getUserSession } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { updateStudentProfile } from '@/actions/student';
 import { User, Image as ImageIcon } from 'lucide-react';
+import DevicePreferences from './DevicePreferences';
 
 export default async function StudentSettingsPage() {
   const session = await getUserSession();
@@ -30,7 +31,7 @@ export default async function StudentSettingsPage() {
                 type="text" 
                 name="name" 
                 defaultValue={user.name || ''} 
-                style={{ width: '100%', padding: '0.75rem', background: 'transparent', border: 'none', color: '#fff', outline: 'none' }}
+                style={{ width: '100%', padding: '0.75rem', background: 'transparent', border: 'none', color: 'var(--text-primary)', outline: 'none' }}
                 placeholder="What should we call you?"
               />
             </div>
@@ -41,7 +42,7 @@ export default async function StudentSettingsPage() {
             <textarea 
               name="bio" 
               defaultValue={user.profile?.bio || ''} 
-              style={{ width: '100%', height: '120px', padding: '1rem', background: 'var(--bg-color)', border: '1px solid var(--border-color)', borderRadius: '8px', color: '#fff', outline: 'none', resize: 'vertical' }}
+              style={{ width: '100%', height: '120px', padding: '1rem', background: 'var(--bg-color)', border: '1px solid var(--border-color)', borderRadius: '8px', color: 'var(--text-primary)', outline: 'none', resize: 'vertical' }}
               placeholder="Tell us a bit about your learning goals..."
             />
           </div>
@@ -54,7 +55,7 @@ export default async function StudentSettingsPage() {
                 type="url" 
                 name="avatarUrl" 
                 defaultValue={user.profile?.avatarUrl || ''} 
-                style={{ width: '100%', padding: '0.75rem', background: 'transparent', border: 'none', color: '#fff', outline: 'none' }}
+                style={{ width: '100%', padding: '0.75rem', background: 'transparent', border: 'none', color: 'var(--text-primary)', outline: 'none' }}
                 placeholder="https://example.com/my-photo.jpg"
               />
             </div>
@@ -66,6 +67,8 @@ export default async function StudentSettingsPage() {
           </button>
         </form>
       </div>
+
+      <DevicePreferences />
 
       <h2 style={{ fontSize: '1.5rem', marginTop: '3rem', marginBottom: '1.5rem' }}>Membership</h2>
       <div className="card" style={{ padding: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderLeft: user.profile?.subscriptionStatus === 'ACTIVE' ? '4px solid #f59e0b' : '4px solid #52525b' }}>

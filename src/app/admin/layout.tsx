@@ -28,7 +28,10 @@ export default async function AdminLayout({
             <li><Link href="/admin/earnings" style={{ display: 'block', padding: '0.75rem 1rem', borderRadius: '8px', color: 'var(--text-secondary)', textDecoration: 'none', fontWeight: 500 }}>Earnings</Link></li>
             <li><Link href="/admin/analytics" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1rem', borderRadius: '8px', color: 'var(--text-secondary)', textDecoration: 'none', fontWeight: 500 }}><BarChart size={18} /> Analytics</Link></li>
             {superAdmin && (
-              <li><Link href="/admin/requests" style={{ display: 'block', padding: '0.75rem 1rem', borderRadius: '8px', color: 'var(--accent-blue)', textDecoration: 'none', fontWeight: 500, background: 'rgba(0,112,243,0.1)' }}>Review Requests &rarr;</Link></li>
+              <>
+                <li><Link href="/admin/requests" style={{ display: 'block', padding: '0.75rem 1rem', borderRadius: '8px', color: 'var(--accent-blue)', textDecoration: 'none', fontWeight: 500, background: 'rgba(0,112,243,0.1)' }}>Review Requests &rarr;</Link></li>
+                <li><Link href="/admin/payouts" style={{ display: 'block', padding: '0.75rem 1rem', borderRadius: '8px', color: 'var(--accent-blue)', textDecoration: 'none', fontWeight: 500, background: 'rgba(0,112,243,0.1)' }}>Payouts &rarr;</Link></li>
+              </>
             )}
             <li><Link href="/" style={{ display: 'block', padding: '0.75rem 1rem', borderRadius: '8px', color: 'var(--accent-blue)', textDecoration: 'none', fontWeight: 500, marginTop: '2rem' }}>&larr; User Site</Link></li>
           </ul>

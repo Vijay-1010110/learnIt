@@ -121,11 +121,11 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
 
             {/* Desktop Stats */}
             <div className={styles.statBlock}>
-              <div style={{ fontSize: '2rem', fontWeight: 700, color: '#fff' }}>{course.chapters.length}</div>
+              <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--text-primary)' }}>{course.chapters.length}</div>
               <div style={{ color: '#a1a1aa', fontSize: '0.875rem', fontWeight: 600 }}>MODULES</div>
             </div>
             <div className={styles.statBlock}>
-              <div style={{ fontSize: '2rem', fontWeight: 700, color: '#fff' }}>
+              <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                 {course.chapters.reduce((acc, c) => acc + c.lessons.length, 0)}
               </div>
               <div style={{ color: '#a1a1aa', fontSize: '0.875rem', fontWeight: 600 }}>INTERACTIVE LESSONS</div>
@@ -140,7 +140,7 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
         <div className={styles.enrollBox}>
           {!isEnrolled && (
             <>
-              <div style={{ fontSize: (isPro && course.pricingType !== 'FREE') ? '2rem' : '3rem', fontWeight: 800, color: '#fff', marginBottom: '0.5rem' }}>
+              <div style={{ fontSize: (isPro && course.pricingType !== 'FREE') ? '2rem' : '3rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
                 {course.pricingType === 'FREE' ? 'FREE' : (isPro ? 'Included with Pro' : `$${course.price}`)}
               </div>
               <div style={{ color: '#a1a1aa', marginBottom: '2rem' }}>
@@ -155,13 +155,13 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
                 <span style={{ color: '#a1a1aa' }}>Overall Progress</span>
                 <span style={{ color: '#10b981' }}>{progressPercent}%</span>
               </div>
-              <div style={{ width: '100%', height: '8px', background: 'rgba(255,255,255,0.1)', borderRadius: '4px', overflow: 'hidden', marginBottom: '1.5rem' }}>
+              <div style={{ width: '100%', height: '8px', background: 'rgba(100, 116, 139, 0.25)', borderRadius: '4px', overflow: 'hidden', marginBottom: '1.5rem' }}>
                 <div style={{ width: `${progressPercent}%`, height: '100%', background: '#10b981', transition: 'width 0.5s ease' }}></div>
               </div>
               <div style={{ fontSize: '0.875rem', color: '#a1a1aa', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
                 Up Next
               </div>
-              <div style={{ fontSize: '1rem', color: '#fff', fontWeight: 600, marginBottom: '1.5rem', lineHeight: '1.4' }}>
+              <div style={{ fontSize: '1rem', color: 'var(--text-primary)', fontWeight: 600, marginBottom: '1.5rem', lineHeight: '1.4' }}>
                 {nextUpChapter} <br/>
                 <span style={{ color: '#a1a1aa', fontWeight: 400 }}>{nextUpLesson}</span>
               </div>
@@ -218,7 +218,7 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
                 top: '32px',
                 bottom: '-8px',
                 width: '2px',
-                background: 'rgba(255,255,255,0.1)',
+                background: 'rgba(100, 116, 139, 0.25)',
                 zIndex: 0
               }}></div>
             )}
@@ -231,14 +231,14 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
               width: '20px',
               height: '20px',
               borderRadius: '50%',
-              background: chapPercent === 100 ? '#a855f7' : '#1e1e24',
-              border: `3px solid ${chapPercent === 100 ? '#a855f7' : '#a1a1aa'}`,
+              background: chapPercent === 100 ? '#a855f7' : 'var(--bg-color)',
+              border: `3px solid ${chapPercent === 100 ? '#a855f7' : 'rgba(100, 116, 139, 0.3)'}`,
               zIndex: 1
             }}></div>
 
             <div style={{ paddingLeft: '24px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
-                <div style={{ fontSize: '1.35rem', fontWeight: 700, color: '#fff', margin: 0, lineHeight: 1.3 }}>{chapter.title}</div>
+                <div style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0, lineHeight: 1.3 }}>{chapter.title}</div>
                 {isEnrolled && (
                   <div style={{ fontSize: '0.875rem', color: '#a1a1aa', fontWeight: 600, whiteSpace: 'nowrap' }}>
                     {chapCompleted}/{chapTotal} Lessons
@@ -256,7 +256,7 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
                         style={{ 
                           flex: 1, 
                           height: '100%', 
-                          background: isCompleted ? '#6366f1' : 'rgba(255,255,255,0.15)', 
+                          background: isCompleted ? '#6366f1' : 'rgba(100, 116, 139, 0.25)', 
                           borderRadius: '2px',
                           transition: 'background 0.3s ease'
                         }} 
@@ -283,7 +283,7 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
                         top: '22px',
                         bottom: '-6px',
                         width: '2px',
-                        background: isCompleted ? '#6366f1' : 'rgba(255,255,255,0.1)',
+                        background: isCompleted ? '#6366f1' : 'rgba(100, 116, 139, 0.25)',
                         zIndex: 0
                       }}></div>
                     )}
@@ -297,7 +297,7 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
                       height: '16px',
                       borderRadius: '50%',
                       background: isCompleted ? '#6366f1' : (isNextUp ? '#312e81' : 'transparent'),
-                      border: `2px solid ${isCompleted ? '#6366f1' : (isNextUp ? '#818cf8' : 'rgba(255,255,255,0.2)')}`,
+                      border: `2px solid ${isCompleted ? '#6366f1' : (isNextUp ? '#818cf8' : 'rgba(100, 116, 139, 0.3)')}`,
                       boxShadow: isNextUp ? '0 0 0 4px rgba(99,102,241,0.2)' : 'none',
                       boxSizing: 'border-box',
                       zIndex: 1
@@ -306,7 +306,7 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
                     {/* Lesson Content */}
                     <div style={{ marginLeft: '8px' }}>
                       <div style={{ 
-                        color: isCompleted ? '#a1a1aa' : '#fff', 
+                        color: isCompleted ? 'var(--text-secondary)' : 'var(--text-primary)', 
                         fontSize: '1.05rem', 
                         fontWeight: isNextUp ? 600 : 500,
                         transition: 'color 0.2s ease',
@@ -323,7 +323,7 @@ export default async function CourseLandingPage({ params }: { params: Promise<{ 
                               style={{ 
                                 flex: 1, 
                                 height: '100%', 
-                                background: isCompleted ? '#6366f1' : 'rgba(255,255,255,0.15)', 
+                                background: isCompleted ? '#6366f1' : 'rgba(100, 116, 139, 0.25)', 
                                 borderRadius: '2px'
                               }} 
                             />

@@ -5,6 +5,7 @@ import MarkdownRenderer from '@/components/sandbox/MarkdownRenderer';
 import DynamicSandboxLoader from '@/components/sandbox/DynamicSandboxLoader';
 import Link from 'next/link';
 import confetti from 'canvas-confetti';
+import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { completeLesson } from '@/actions/student';
 import styles from './LessonPlayer.module.css';
 
@@ -45,6 +46,14 @@ export default function LessonPlayer({ lesson }: { lesson: Lesson }) {
       // Last slide -> Complete lesson
       setIsCompleting(true);
       
+      try {
+        if (localStorage.getItem('learnit_haptics') !== 'false') {
+          await Haptics.impact({ style: ImpactStyle.Heavy });
+        }
+      } catch (e) {
+        // Ignored on web
+      }
+
       // Fire confetti!
       confetti({
         particleCount: 150,
@@ -104,7 +113,7 @@ export default function LessonPlayer({ lesson }: { lesson: Lesson }) {
                 height: '8px',
                 flex: 1,
                 borderRadius: '4px',
-                backgroundColor: idx <= currentIndex ? 'var(--accent-blue)' : 'var(--bg-color)',
+                backgroundColor: idx <= currentIndex ? 'var(--accent-blue)' : 'rgba(100, 116, 139, 0.25)',
                 transition: 'background-color 0.3s'
               }}
             />

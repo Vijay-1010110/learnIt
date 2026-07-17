@@ -19,6 +19,11 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
             select: { id: true, title: true, description: true }
           }
         }
+      },
+      achievements: {
+        include: {
+          achievement: true
+        }
       }
     }
   });
@@ -82,6 +87,41 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
           <div style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px' }}>Total XP</div>
         </div>
       </div>
+
+      {/* Achievements Showcase */}
+      <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <Award size={24} style={{ color: '#a855f7' }} /> Badges & Achievements
+      </h2>
+
+      {user.achievements.length === 0 ? (
+        <div className="card" style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-secondary)', marginBottom: '3rem', border: '1px dashed var(--border-color)' }}>
+          No achievements yet. Complete a lesson to earn your first badge!
+        </div>
+      ) : (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
+          {user.achievements.map((userAch) => {
+            const badge = userAch.achievement;
+            const unlockDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(userAch.unlockedAt));
+            
+            return (
+              <div key={userAch.id} className="card" style={{ position: 'relative', overflow: 'hidden', padding: '1.5rem', display: 'flex', alignItems: 'center', gap: '1.5rem', background: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>
+                {/* Glow behind icon */}
+                <div style={{ position: 'absolute', top: '50%', left: '1.5rem', transform: 'translateY(-50%)', width: '40px', height: '40px', background: 'rgba(168, 85, 247, 0.4)', filter: 'blur(20px)', borderRadius: '50%', zIndex: 0 }}></div>
+                
+                <div style={{ position: 'relative', zIndex: 1, width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(168, 85, 247, 0.1)', border: '2px solid rgba(168, 85, 247, 0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Award size={32} color="#a855f7" />
+                </div>
+                
+                <div style={{ position: 'relative', zIndex: 1 }}>
+                  <h3 style={{ margin: '0 0 0.25rem 0', fontSize: '1.1rem', fontWeight: 700 }}>{badge.title}</h3>
+                  <p style={{ margin: '0 0 0.5rem 0', fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: '1.3' }}>{badge.description}</p>
+                  <div style={{ fontSize: '0.75rem', color: '#a855f7', fontWeight: 600, letterSpacing: '0.05em' }}>UNLOCKED {unlockDate.toUpperCase()}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       {/* Enrolled Courses */}
       <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>

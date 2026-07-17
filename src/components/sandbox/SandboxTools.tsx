@@ -2,6 +2,7 @@
 import { useSandboxStore } from '@/store/sandboxStore';
 import styles from './sandbox.module.css';
 import { useState, useEffect, useRef } from 'react';
+import { Haptics, ImpactStyle } from '@capacitor/haptics';
 
 export default function SandboxTools() {
   const tools = useSandboxStore((state) => state.tools);
@@ -99,7 +100,12 @@ export default function SandboxTools() {
                 <div className={styles.sliderGroup}>
                   <button 
                     className={styles.stepButton} 
-                    onClick={() => setVariable(variable.id, Math.max(variable.min ?? -Infinity, (variable.value as number) - 0.1))}
+                    onClick={() => {
+                      setVariable(variable.id, Math.max(variable.min ?? -Infinity, (variable.value as number) - 0.1));
+                      if (localStorage.getItem('learnit_haptics') !== 'false') {
+                        Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
+                      }
+                    }}
                     disabled={(variable.value as number) <= (variable.min ?? -Infinity)}
                   >
                     -
@@ -110,12 +116,22 @@ export default function SandboxTools() {
                     max={variable.max ?? 10}
                     step={0.1}
                     value={variable.value as number}
-                    onChange={(e) => setVariable(variable.id, parseFloat(e.target.value))}
+                    onChange={(e) => {
+                      setVariable(variable.id, parseFloat(e.target.value));
+                      if (localStorage.getItem('learnit_haptics') !== 'false') {
+                        Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
+                      }
+                    }}
                     className={styles.slider}
                   />
                   <button 
                     className={styles.stepButton} 
-                    onClick={() => setVariable(variable.id, Math.min(variable.max ?? Infinity, (variable.value as number) + 0.1))}
+                    onClick={() => {
+                      setVariable(variable.id, Math.min(variable.max ?? Infinity, (variable.value as number) + 0.1));
+                      if (localStorage.getItem('learnit_haptics') !== 'false') {
+                        Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
+                      }
+                    }}
                     disabled={(variable.value as number) >= (variable.max ?? Infinity)}
                   >
                     +
