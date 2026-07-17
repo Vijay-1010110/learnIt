@@ -93,10 +93,22 @@ export default async function LessonWrapperPage({ params }: { params: Promise<{ 
     notFound();
   }
 
+  // Find the next lesson ID for the completion screen
+  const courseLessons = await prisma.lesson.findMany({
+    where: { chapter: { courseId: course.id } },
+    include: { chapter: true },
+    orderBy: [
+      { chapter: { order: 'asc' } },
+      { order: 'asc' }
+    ]
+  });
+  const currentIndex = courseLessons.findIndex(l => l.id === lessonId);
+  const nextLessonId = currentIndex !== -1 && currentIndex < courseLessons.length - 1 ? courseLessons[currentIndex + 1].id : null;
+
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-color)', display: 'flex', flexDirection: 'column' }}>
       {/* We pass the full lesson data to the Client Component Player */}
-      <LessonPlayer lesson={lesson} />
+      <LessonPlayer lesson={lesson} nextLessonId={nextLessonId} />
     </div>
   );
 }

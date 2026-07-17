@@ -203,6 +203,68 @@ function DynamicVector3D({ vectorDef, scope }: { vectorDef: any, scope: any }) {
 }
 
 /**
+ * Renders a dynamic 3D physics object (sphere or cube)
+ */
+function DynamicObject3D({ objectDef, scope, gravity = -9.8 }: { objectDef: any, scope: any, gravity?: number }) {
+  const meshRef = useRef<THREE.Mesh>(null);
+  
+  const [position, setPosition] = useState<[number, number, number]>(
+    objectDef.initialPosition ? [objectDef.initialPosition[0], objectDef.initialPosition[1], objectDef.initialPosition[2]] : [0, 5, 0]
+  );
+  
+  const velocity = useRef<[number, number, number]>(
+    objectDef.initialVelocity ? [objectDef.initialVelocity[0], objectDef.initialVelocity[1], objectDef.initialVelocity[2]] : [0, 0, 0]
+  );
+
+  const compiledYExpr = useMemo(() => {
+    if (!objectDef.yExpr) return null;
+    try { return math.compile(objectDef.yExpr); } catch(e) { return null; }
+  }, [objectDef.yExpr]);
+
+  const lastUpdate = useRef<number>(0);
+  const time = useRef<number>(0); // internal simulation time
+
+  useFrame((state) => {
+    const now = performance.now();
+    const dt = (now - lastUpdate.current) / 1000; // delta time in seconds
+    if (dt < (1 / TARGET_FPS)) return;
+    lastUpdate.current = now;
+    time.current += dt;
+
+    if (!meshRef.current) return;
+
+    if (compiledYExpr) {
+      // Expression driven
+      try {
+        const y = compiledYExpr.evaluate({ ...scope, t: time.current });
+        meshRef.current.position.setY(y);
+      } catch (e) { }
+    } else {
+      // Physics driven
+      velocity.current[1] += gravity * dt; // apply gravity
+      
+      const newY = meshRef.current.position.y + velocity.current[1] * dt;
+      if (newY < 0.5) { // simple floor collision
+        meshRef.current.position.y = 0.5;
+        velocity.current[1] = -velocity.current[1] * 0.8; // bounce with dampening
+      } else {
+        meshRef.current.position.y = newY;
+      }
+      
+      meshRef.current.position.x += velocity.current[0] * dt;
+      meshRef.current.position.z += velocity.current[2] * dt;
+    }
+  });
+
+  return (
+    <mesh ref={meshRef} position={position} castShadow receiveShadow>
+      {objectDef.type === 'cube' ? <boxGeometry args={[1, 1, 1]} /> : <sphereGeometry args={[0.5, 32, 32]} />}
+      <meshStandardMaterial color={objectDef.color || '#f59e0b'} roughness={0.4} metalness={0.2} />
+    </mesh>
+  );
+}
+
+/**
  * Main 3D Engine Component
  */
 export default function PhysicsGraph3D({ config }: { config?: any }) {
@@ -222,6 +284,8 @@ export default function PhysicsGraph3D({ config }: { config?: any }) {
   const funcs = config?.functions3d || [];
   const points = config?.points3d || [];
   const vectors = config?.vectors3d || [];
+  const objects = config?.objects || [];
+  const gravity = config?.gravity !== undefined ? config?.gravity : -9.8;
 
   return (
     <div className="card" style={{ 
@@ -258,6 +322,11 @@ export default function PhysicsGraph3D({ config }: { config?: any }) {
         {/* Dynamic Vectors */}
         {vectors.map((v: any) => (
           <DynamicVector3D key={v.id} vectorDef={v} scope={scope} />
+        ))}
+
+        {/* Physics Objects (V2 Schema) */}
+        {objects.map((obj: any, idx: number) => (
+          <DynamicObject3D key={`obj-${idx}`} objectDef={obj} scope={scope} gravity={gravity} />
         ))}
 
       </Canvas>

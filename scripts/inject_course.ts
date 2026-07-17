@@ -52,15 +52,15 @@ async function injectCourse(jsonPath: string, authorId: string) {
             await tx.slide.create({
               data: {
                 lessonId: lesson.id,
+                title: sld.title || `Slide ${sld.order}`,
                 order: sld.order,
                 content: sld.content,
-                sandboxType: sld.sandboxType || null,
                 sandboxConfigJson: sld.sandboxConfigJson ? JSON.stringify({
                   schemaVersion: 2,
                   playgroundType: sld.sandboxType === 'MathGraph2D' ? '2D_MATH' : 
                                  (sld.sandboxType === 'PhysicsGraph3D' ? '3D_PHYSICS' : 'EXPRESSION'),
                   ...sld.sandboxConfigJson
-                }) : null,
+                }) : "{}",
               },
             });
           }

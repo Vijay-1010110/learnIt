@@ -69,14 +69,30 @@ export interface SandboxConfigV1 {
 }
 
 // ---------------------------------------------------------
+// VERSION 2: Added Gravity, 3D Objects, and Simplified Expressions
+// ---------------------------------------------------------
+export interface SandboxConfigV2 extends SandboxConfigV1 {
+  schemaVersion?: 2;
+  expression?: string;
+  gravity?: number;
+  objects?: Array<{
+    type: 'sphere' | 'cube';
+    mass: number;
+    initialPosition?: [number, number, number];
+    initialVelocity?: [number, number, number];
+    yExpr?: string;
+  }>;
+}
+
+// ---------------------------------------------------------
 // LATEST: The schema that the engine currently consumes
 // ---------------------------------------------------------
 // Whenever you update the engine's requirements, update this interface.
-export type SandboxConfigLatest = SandboxConfigV1 & {
-  schemaVersion: 1; // Increment this when making breaking changes
+export type SandboxConfigLatest = SandboxConfigV2 & {
+  schemaVersion: 2; // Increment this when making breaking changes
 };
 
 // ---------------------------------------------------------
 // MIGRATION HELPER TYPES
 // ---------------------------------------------------------
-export type AnySandboxConfig = SandboxConfigV1 | SandboxConfigLatest | any;
+export type AnySandboxConfig = SandboxConfigV1 | SandboxConfigV2 | any;

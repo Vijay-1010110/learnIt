@@ -8,7 +8,7 @@ import { AnySandboxConfig, SandboxConfigLatest } from '@/types/sandbox';
  * compatibility for all legacy courses without requiring database migrations.
  */
 
-const CURRENT_SCHEMA_VERSION = 1;
+const CURRENT_SCHEMA_VERSION = 2;
 
 /**
  * Master migration function that takes any valid or legacy config
@@ -23,9 +23,9 @@ export function migrateSandboxConfig(config: AnySandboxConfig): SandboxConfigLat
   }
 
   // Future migration pipeline example:
-  // if (currentConfig.schemaVersion === 1 && CURRENT_SCHEMA_VERSION >= 2) {
-  //   currentConfig = migrateV1toV2(currentConfig);
-  // }
+  if (currentConfig.schemaVersion === 1 && CURRENT_SCHEMA_VERSION >= 2) {
+    currentConfig = migrateV1toV2(currentConfig);
+  }
   // if (currentConfig.schemaVersion === 2 && CURRENT_SCHEMA_VERSION >= 3) {
   //   currentConfig = migrateV2toV3(currentConfig);
   // }
@@ -37,18 +37,29 @@ export function migrateSandboxConfig(config: AnySandboxConfig): SandboxConfigLat
 // MIGRATION STEPS (Add new functions here as the schema evolves)
 // ---------------------------------------------------------
 
-/*
-function migrateV1toV2(v1Config: SandboxConfigV1): SandboxConfigV2 {
-  // 1. Create a deep copy or transform fields
+function migrateV1toV2(v1Config: any): SandboxConfigLatest {
+  // 1. Create a deep copy
   const v2Config = { ...v1Config };
   
   // 2. Perform transformations
-  // e.g., renaming fields, restructuring arrays, supplying new defaults
-  // v2Config.newField = v1Config.oldField;
-  // delete v2Config.oldField;
+  
+  // Map simplified { name, default } variables to V1's { id, value } requirement
+  if (v2Config.variables && Array.isArray(v2Config.variables)) {
+    v2Config.variables = v2Config.variables.map((v: any) => ({
+      ...v,
+      id: v.id || v.name,
+      value: v.value !== undefined ? v.value : (v.default !== undefined ? v.default : 0),
+    }));
+  }
+
+  // Map simplified expression to V1's functions array
+  if (v2Config.expression && !v2Config.functions) {
+    v2Config.functions = [
+      { id: 'func-1', expr: v2Config.expression, color: '#3b82f6' }
+    ];
+  }
   
   // 3. Increment version
   v2Config.schemaVersion = 2;
-  return v2Config;
+  return v2Config as SandboxConfigLatest;
 }
-*/

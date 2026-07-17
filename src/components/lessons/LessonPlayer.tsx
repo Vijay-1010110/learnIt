@@ -27,9 +27,10 @@ type Lesson = {
   slides: Slide[];
 };
 
-export default function LessonPlayer({ lesson }: { lesson: Lesson }) {
+export default function LessonPlayer({ lesson, nextLessonId }: { lesson: Lesson, nextLessonId?: string | null }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isCompleting, setIsCompleting] = useState(false);
+  const [showCompletion, setShowCompletion] = useState(false);
   const router = useRouter();
 
   const slides = lesson.slides;
@@ -66,7 +67,7 @@ export default function LessonPlayer({ lesson }: { lesson: Lesson }) {
       
       setTimeout(() => {
         setIsCompleting(false);
-        router.push(`/courses/${lesson.chapter.course.id}`);
+        setShowCompletion(true);
       }, 2000);
     }
   };
@@ -174,6 +175,54 @@ export default function LessonPlayer({ lesson }: { lesson: Lesson }) {
 
         </div>
       </div>
+
+      {/* Completion Overlay */}
+      {showCompletion && (
+        <div style={{
+          position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+          backgroundColor: 'rgba(0,0,0,0.8)', zIndex: 9999,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          backdropFilter: 'blur(5px)'
+        }}>
+          <div className="card" style={{ maxWidth: '500px', width: '90%', textAlign: 'center', padding: '3rem 2rem' }}>
+            <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>🎓</div>
+            <h2 style={{ fontSize: '2rem', marginBottom: '1rem' }}>Lesson Completed!</h2>
+            <p style={{ color: 'var(--text-secondary)', marginBottom: '2.5rem', fontSize: '1.1rem' }}>
+              Great job! You've successfully finished this lesson.
+            </p>
+            
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              {nextLessonId ? (
+                <button 
+                  onClick={() => router.push(`/lessons/${nextLessonId}`)}
+                  className="btn btn-primary"
+                  style={{ padding: '1rem', fontSize: '1.1rem', width: '100%' }}
+                >
+                  Continue to Next Lesson
+                </button>
+              ) : (
+                <button 
+                  onClick={() => router.push(`/courses/${lesson.chapter.course.id}`)}
+                  className="btn btn-primary"
+                  style={{ padding: '1rem', fontSize: '1.1rem', width: '100%' }}
+                >
+                  Return to Course
+                </button>
+              )}
+              
+              {nextLessonId && (
+                <button 
+                  onClick={() => router.push(`/courses/${lesson.chapter.course.id}`)}
+                  className="btn"
+                  style={{ padding: '1rem', fontSize: '1.1rem', width: '100%', color: 'var(--text-secondary)' }}
+                >
+                  Back to Course Syllabus
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
       
     </div>
   );
