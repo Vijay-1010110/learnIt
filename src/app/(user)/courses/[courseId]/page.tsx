@@ -300,13 +300,13 @@ export default async function CourseLandingPage({
           return (
           <div key={chapter.id} style={{ position: 'relative', paddingBottom: isLastChapter ? '0' : '3rem' }}>
             
-            {/* Chapter Vertical Line (Connects to next chapter) */}
-            {!isLastChapter && (
+            {/* Chapter Vertical Line */}
+            {(chapter.lessons.length > 0 || !isLastChapter) && (
               <div style={{
                 position: 'absolute',
                 left: '-7px',
                 top: '32px',
-                bottom: '-8px',
+                bottom: isLastChapter ? '4rem' : '-8px', // For last chapter, stop near the last lesson
                 width: '2px',
                 background: 'rgba(100, 116, 139, 0.25)',
                 zIndex: 0
@@ -393,10 +393,30 @@ export default async function CourseLandingPage({
                 const timeEstimate = Math.max(1, slideCount) * 3;
 
                 return (
-                  <Link href={`/lessons/${lesson.id}`} style={{ textDecoration: 'none', color: 'inherit', display: 'block' }} key={lesson.id}>
+                  <Link href={`/lessons/${lesson.id}`} style={{ textDecoration: 'none', color: 'inherit', display: 'block', position: 'relative' }} key={lesson.id}>
+                    
+                    {/* Horizontal connecting line from vertical bar to card */}
+                    <div style={{
+                      position: 'absolute',
+                      left: '-31px', // 24px container padding + 7px vertical line offset
+                      top: '36px', // Align with the center of the inner node circle (24px padding + 2px margin + 10px radius)
+                      width: '31px',
+                      height: '2px',
+                      background: 'rgba(100, 116, 139, 0.25)',
+                      zIndex: 0,
+                      transform: 'translateY(-50%)'
+                    }}>
+                      <div style={{
+                        width: isCompleted ? '100%' : '0%',
+                        height: '100%',
+                        background: '#10b981',
+                        transition: 'width 0.5s ease'
+                      }}></div>
+                    </div>
+
                     <div 
                       className={`${styles.lessonCard} ${isFirstUncompleted ? styles.lessonCardActive : ''}`}
-                      style={lesTheme !== 'GRAY' ? { borderColor: lesCardBorder, background: lesCardBg } : {}}
+                      style={lesTheme !== 'GRAY' ? { borderColor: lesCardBorder, background: lesCardBg, position: 'relative', zIndex: 1 } : { position: 'relative', zIndex: 1 }}
                     >
                       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
                         
