@@ -14,3 +14,12 @@ You MUST follow the **Adapter Pattern** pipeline:
 
 NEVER write database migration scripts to mutate historical `sandboxConfigJson` records unless explicitly asked by the user. Always handle migrations dynamically on the frontend via `migrations.ts`.
 <!-- END:sandbox-versioning-rules -->
+
+<!-- BEGIN:handoff-context -->
+## Current State & Handoff Context (Read Before Coding)
+- **Database/Auth:** Fully functional. Free courses require explicit enrollment (via UI button) before progress is saved. Pro/Admins have auto-enroll flows.
+- **Frontend UI:** Next.js Server Components extensively cache UI. Use `export const dynamic = 'force-dynamic'` if dealing with dynamic enrollment/progress states.
+- **MCP Server:** (`scripts/mcp_server.ts`) is fully active. It includes a `initialize_learnit_context` tool that connected AI clients MUST run. This tool serves `docs/mcp_system_prompt.md` to the AI, feeding it the Feature Request Framework.
+- **Visual Engines:** The V2 schema supports `responsiveLayout`. If an AI asks for a feature that doesn't exist, build it as a React component and update the V2 schema, DO NOT break V1 fallback.
+- **Action Items:** Review `progress_journal.md` and `project_summary.md` in the brain artifacts directory before undertaking new epics.
+<!-- END:handoff-context -->

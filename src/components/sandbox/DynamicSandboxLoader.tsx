@@ -23,8 +23,10 @@ const EngineLoader = () => (
 
 const MathGraph2D = dynamic(() => import('@/components/sandbox/playgrounds/MathGraph2D'), { ssr: false, loading: EngineLoader });
 const PhysicsGraph3D = dynamic(() => import('@/components/sandbox/playgrounds/PhysicsGraph3D'), { ssr: false, loading: EngineLoader });
+const SVGSandbox2D = dynamic(() => import('@/components/sandbox/playgrounds/SVGSandbox2D'), { ssr: false, loading: EngineLoader });
 const QuizEngine = dynamic(() => import('@/components/sandbox/playgrounds/QuizEngine'), { ssr: false, loading: EngineLoader });
 const ExpressionSandbox = dynamic(() => import('@/components/sandbox/playgrounds/ExpressionSandbox'), { ssr: false, loading: EngineLoader });
+const BakedAnimationSandbox = dynamic(() => import('@/components/sandbox/playgrounds/BakedAnimationSandbox'), { ssr: false, loading: EngineLoader });
 const SandboxTools = dynamic(() => import('@/components/sandbox/SandboxTools'), { ssr: false });
 
 export default function DynamicSandboxLoader({ configJson }: { configJson: string }) {
@@ -101,11 +103,10 @@ export default function DynamicSandboxLoader({ configJson }: { configJson: strin
       </div>
       
       {/* Conditionally render the correct engine based on the database config */}
-      {engineType === '3D_PHYSICS' ? (
-        <PhysicsGraph3D />
-      ) : (
-        <MathGraph2D />
-      )}
+      {engineType === '2D_MATH' && <MathGraph2D />}
+      {engineType === '3D_PHYSICS' && <PhysicsGraph3D />}
+      {engineType === 'SVG_SCENE' && <SVGSandbox2D config={config} />}
+      {engineType === 'BAKED_ANIMATION' && <BakedAnimationSandbox config={config} />}
       
       <SandboxTools />
     </div>

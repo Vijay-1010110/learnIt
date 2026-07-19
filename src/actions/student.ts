@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { getUserSession } from '@/lib/auth';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { checkProStatus } from '@/lib/subscription';
 
 export async function enrollInFreeCourse(courseId: string) {
   const session = await getUserSession();
@@ -18,7 +19,9 @@ export async function enrollInFreeCourse(courseId: string) {
   });
 
   if (!course) throw new Error('Course not found');
-  if (course.pricingType !== 'FREE') {
+  const isPro = await checkProStatus(session.userId);
+
+  if (course.pricingType !== 'FREE' && !isPro) {
     throw new Error('This course requires payment. Please use checkout.');
   }
 

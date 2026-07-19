@@ -6,6 +6,31 @@ import Link from 'next/link';
 import styles from '../page.module.css';
 import { CheckCircle, Shield, Rocket, Zap } from 'lucide-react';
 import { checkProStatus } from '@/lib/subscription';
+import type { Metadata } from 'next';
+
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({ params }: { params: Promise<{ courseId: string }> }): Promise<Metadata> {
+  const { courseId } = await params;
+  const course = await prisma.course.findUnique({
+    where: { id: courseId },
+    select: { title: true, description: true }
+  });
+
+  if (!course) {
+    return { title: 'Course Not Found | LearnIt' };
+  }
+
+  return {
+    title: `${course.title} | LearnIt`,
+    description: course.description,
+    openGraph: {
+      title: course.title,
+      description: course.description,
+      type: 'website',
+    },
+  };
+}
 
 export default async function CourseLandingPage({ 
   params,
@@ -57,19 +82,15 @@ export default async function CourseLandingPage({
     });
     
     if (enrollment) {
+      isEnrolled = true;
       resumeLessonId = enrollment.lastAccessedLessonId;
       if (enrollment.progress) {
         try {
           progressData = typeof enrollment.progress === 'string' ? JSON.parse(enrollment.progress) : enrollment.progress;
         } catch(e) {}
       }
-    }
-
-    if (course.pricingType === 'FREE') {
-      isEnrolled = true;
-    } else if (isPro) {
-      isEnrolled = true;
     } else if (isAdmin) {
+      // Admins auto-enroll on first lesson completion
       isEnrolled = true;
     } else {
       const transaction = await prisma.transaction.findFirst({
@@ -91,12 +112,39 @@ export default async function CourseLandingPage({
     let targetChapter = course.chapters[0];
 
     if (resumeLessonId) {
-      for (const chap of course.chapters) {
-        const found = chap.lessons.find(l => l.id === resumeLessonId);
-        if (found) {
-          targetLesson = found;
-          targetChapter = chap;
+      let foundIndex = -1;
+      let foundChapIndex = -1;
+      
+      for (let i = 0; i < course.chapters.length; i++) {
+        const chap = course.chapters[i];
+        const lIndex = chap.lessons.findIndex(l => l.id === resumeLessonId);
+        if (lIndex !== -1) {
+          foundIndex = lIndex;
+          foundChapIndex = i;
           break;
+        }
+      }
+
+      if (foundChapIndex !== -1 && foundIndex !== -1) {
+        // If the lesson is completed, advance to next
+        const isResumeCompleted = progressData[resumeLessonId] === true || progressData[resumeLessonId]?.completed === true;
+        if (isResumeCompleted) {
+          const chap = course.chapters[foundChapIndex];
+          if (foundIndex + 1 < chap.lessons.length) {
+            targetLesson = chap.lessons[foundIndex + 1];
+            targetChapter = chap;
+          } else if (foundChapIndex + 1 < course.chapters.length) {
+            const nextChap = course.chapters[foundChapIndex + 1];
+            targetLesson = nextChap.lessons[0];
+            targetChapter = nextChap;
+          } else {
+            // Course is completely finished, just point to the last lesson
+            targetLesson = chap.lessons[foundIndex];
+            targetChapter = chap;
+          }
+        } else {
+          targetLesson = course.chapters[foundChapIndex].lessons[foundIndex];
+          targetChapter = course.chapters[foundChapIndex];
         }
       }
     }
@@ -196,6 +244,13 @@ export default async function CourseLandingPage({
               <button type="submit" className={styles.enrollBtn}>
                 <Rocket size={18} style={{ marginRight: '0.5rem', verticalAlign: 'middle' }} /> 
                 Enroll Now
+              </button>
+            </form>
+          ) : isPro ? (
+            <form action={async () => { 'use server'; await enrollInFreeCourse(course.id); }}>
+              <button type="submit" className={styles.enrollBtn}>
+                <Rocket size={18} style={{ marginRight: '0.5rem', verticalAlign: 'middle' }} /> 
+                Start Course (Pro)
               </button>
             </form>
           ) : (

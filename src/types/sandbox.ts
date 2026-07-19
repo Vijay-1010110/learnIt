@@ -69,6 +69,47 @@ export interface SandboxConfigV1 {
 }
 
 // ---------------------------------------------------------
+// VERSION 2: SVGSandboxConfig
+// ---------------------------------------------------------
+export interface SVGSandboxConfig {
+  schemaVersion?: 2;
+  playgroundType?: 'SVG_SCENE';
+  viewBox: string; // e.g., "0 0 500 500"
+  objects: Array<{
+    id: string;
+    assetType: 'gear' | 'cannon' | 'rocket' | 'ball';
+    baseX: number;
+    baseY: number;
+    baseScale: number;
+    baseColor: string;
+    customProps?: Record<string, any>;
+    bindings: Array<{
+      property: 'rotation' | 'x' | 'y' | 'scale' | 'color';
+      expression: string; // mathematical expression tied to state variables
+    }>;
+  }>;
+  // It also needs the standard UI configuration (tools, layout)
+  variables?: Array<{
+    id: string;
+    value: number | string | boolean;
+    min?: number;
+    max?: number;
+  }>;
+  tools?: Array<{
+    id: string;
+    type: 'SLIDER' | 'BUTTON' | 'PLAYBACK';
+    label: string;
+    targetVariableId?: string;
+    actionExpr?: string;
+    speed?: number;
+  }>;
+  layout?: {
+    width?: string;
+    float?: 'left' | 'right' | 'none';
+  };
+}
+
+// ---------------------------------------------------------
 // VERSION 2: Added Gravity, 3D Objects, and Simplified Expressions
 // ---------------------------------------------------------
 export type SandboxLayout = {
@@ -102,14 +143,39 @@ export interface SandboxConfigV2 extends SandboxConfigV1 {
 }
 
 // ---------------------------------------------------------
+// VERSION 3: Baked Animation Config
+// ---------------------------------------------------------
+export interface BakedAnimationConfig {
+  schemaVersion?: 3;
+  playgroundType: 'BAKED_ANIMATION';
+  assetUrl: string;
+  assetType: 'video' | 'lottie';
+  scrubVariableId: string;
+  duration: number;
+  variables?: Array<{
+    id: string;
+    value: number | string | boolean;
+    min?: number;
+    max?: number;
+  }>;
+  tools?: Array<{
+    id: string;
+    type: 'SLIDER' | 'BUTTON' | 'PLAYBACK';
+    label: string;
+    targetVariableId?: string;
+    actionExpr?: string;
+    speed?: number;
+  }>;
+  responsiveLayout?: SandboxLayout;
+}
+
+// ---------------------------------------------------------
 // LATEST: The schema that the engine currently consumes
 // ---------------------------------------------------------
 // Whenever you update the engine's requirements, update this interface.
-export type SandboxConfigLatest = SandboxConfigV2 & {
-  schemaVersion: 2; // Increment this when making breaking changes
-};
+export type SandboxConfigLatest = SandboxConfigV1 | SVGSandboxConfig | (SandboxConfigV2 & { schemaVersion: 2 }) | (BakedAnimationConfig & { schemaVersion: 3 });
 
 // ---------------------------------------------------------
 // MIGRATION HELPER TYPES
 // ---------------------------------------------------------
-export type AnySandboxConfig = SandboxConfigV1 | SandboxConfigV2 | any;
+export type AnySandboxConfig = SandboxConfigV1 | SandboxConfigV2 | BakedAnimationConfig | any;

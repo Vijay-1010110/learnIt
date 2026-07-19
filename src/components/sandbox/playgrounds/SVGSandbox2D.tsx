@@ -1,0 +1,82 @@
+'use client';
+import React, { useMemo } from 'react';
+import * as math from 'mathjs';
+import { useSandboxStore } from '@/store/sandboxStore';
+import { SVGSandboxConfig } from '@/types/sandbox';
+
+import { GearSVG } from '../assets/GearSVG';
+import { CannonSVG } from '../assets/CannonSVG';
+import { BallSVG } from '../assets/BallSVG';
+import { RocketSVG } from '../assets/RocketSVG';
+import { RawSVGAsset } from '../assets/RawSVGAsset';
+
+const AssetMap: Record<string, React.FC<any>> = {
+  gear: GearSVG,
+  cannon: CannonSVG,
+  ball: BallSVG,
+  rocket: RocketSVG,
+  raw_svg: RawSVGAsset,
+  custom: RawSVGAsset,
+};
+
+export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
+  // Read state from the store
+  const variables = useSandboxStore((state) => state.variables);
+
+  // Compile math expressions for bindings based on variables
+  const getBindingValue = (expr: string, fallback: number = 0) => {
+    try {
+      const scope: any = {};
+      Object.values(variables).forEach(v => scope[v.id] = Number(v.value));
+      return math.evaluate(expr, scope);
+    } catch (e) {
+      return fallback;
+    }
+  };
+
+  const viewBox = config.viewBox || "0 0 500 500";
+  
+  // Destructure for responsive layout if available
+  const flexStr = config.layout?.width === '100%' ? '1 1 100%' : '1 1 50%';
+
+  return (
+    <div className="svg-sandbox-container" style={{ flex: flexStr, minHeight: '300px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+      <svg width="100%" height="100%" viewBox={viewBox} style={{ overflow: 'visible' }}>
+        {config.objects?.map((obj) => {
+          const AssetComponent = AssetMap[obj.assetType];
+          if (!AssetComponent) return null;
+
+          // Calculate dynamic bound properties
+          let x = obj.baseX ?? 0;
+          let y = obj.baseY ?? 0;
+          let scale = obj.baseScale ?? 1;
+          let rotation = 0;
+          let color = obj.baseColor ?? '#000';
+
+          obj.bindings?.forEach((binding) => {
+            const val = getBindingValue(binding.expression);
+            switch (binding.property) {
+              case 'x': x += val; break;
+              case 'y': y += val; break;
+              case 'scale': scale *= val; break;
+              case 'rotation': rotation += val; break;
+              case 'color': 
+                // Advanced color math could go here, but for now we'll stick to transforms
+                break;
+            }
+          });
+
+          return (
+            <g 
+              key={obj.id} 
+              transform={`translate(${x}, ${y}) rotate(${rotation}) scale(${scale})`}
+              style={{ transition: 'transform 0.05s linear' }}
+            >
+              <AssetComponent color={color} {...(obj.customProps || {})} />
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}

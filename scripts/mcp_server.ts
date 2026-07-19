@@ -8,6 +8,8 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 import { PrismaClient } from '@prisma/client';
 import puppeteer from 'puppeteer';
+import * as fs from 'fs';
+import * as path from 'path';
 
 const prisma = new PrismaClient();
 const ADMIN_UUID = process.argv[2];
@@ -40,12 +42,23 @@ const server = new Server(
   {
     capabilities: {
       tools: {},
+      prompts: {},
     },
   }
 );
 
 // Advanced Tools Definition
 const TOOLS = [
+  // --- SYSTEM INITIALIZATION ---
+  {
+    name: 'initialize_learnit_context',
+    description: 'CRITICAL: You MUST call this tool immediately upon connecting to this MCP server to retrieve your System Instructions, Visual Verification Protocols, and Feature Request Frameworks. Do not perform any edits or rendering until you read this.',
+    inputSchema: {
+      type: 'object',
+      properties: {},
+      required: []
+    }
+  },
   // --- PERMISSION CONTROL ---
   {
     name: 'update_permissions',
@@ -61,7 +74,7 @@ const TOOLS = [
   // --- VISUALIZATION & OFFSCREEN RENDER ---
   {
     name: 'render_offscreen_view',
-    description: 'Renders the local Next.js app in a headless browser to get raw HTML and take a screenshot of a specific route.',
+    description: '(Requires initialize_learnit_context first) Renders the local Next.js app in a headless browser to get raw HTML and take a screenshot of a specific route.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -156,7 +169,7 @@ const TOOLS = [
   },
   {
     name: 'create_slide',
-    description: 'Create a slide.',
+    description: '(Requires initialize_learnit_context first) Create a slide.',
     inputSchema: {
       type: 'object',
       properties: { lessonId: { type: 'string' }, title: { type: 'string' }, content: { type: 'string' }, order: { type: 'number' }, sandboxConfigJson: { type: 'string' } },
@@ -179,6 +192,36 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: TOOLS,
 }));
 
+import { ListPromptsRequestSchema, GetPromptRequestSchema } from '@modelcontextprotocol/sdk/types.js';
+
+server.setRequestHandler(ListPromptsRequestSchema, async () => {
+  return {
+    prompts: [
+      {
+        name: 'learnit_system_prompt',
+        description: 'The mandatory system prompt containing visual verification and engine limitation protocols.',
+      }
+    ]
+  };
+});
+
+server.setRequestHandler(GetPromptRequestSchema, async (request) => {
+  if (request.params.name === 'learnit_system_prompt') {
+    const promptPath = path.join(process.cwd(), 'docs', 'mcp_system_prompt.md');
+    const content = fs.existsSync(promptPath) ? fs.readFileSync(promptPath, 'utf-8') : 'System prompt file not found.';
+    return {
+      description: 'LearnIt MCP System Instructions',
+      messages: [
+        {
+          role: 'user',
+          content: { type: 'text', text: content }
+        }
+      ]
+    };
+  }
+  throw new McpError(ErrorCode.MethodNotFound, `Unknown prompt: ${request.params.name}`);
+});
+
 async function verifyCourseOwnership(courseId: string) {
   const course = await prisma.course.findUnique({ where: { id: courseId } });
   if (!course) throw new McpError(ErrorCode.InvalidParams, `Course ${courseId} not found`);
@@ -191,6 +234,12 @@ async function verifyCourseOwnership(courseId: string) {
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
   try {
     switch (request.params.name) {
+      // SYSTEM INIT
+      case 'initialize_learnit_context': {
+        const promptPath = path.join(process.cwd(), 'docs', 'mcp_system_prompt.md');
+        const content = fs.existsSync(promptPath) ? fs.readFileSync(promptPath, 'utf-8') : 'System prompt file not found.';
+        return { content: [{ type: 'text', text: content }] };
+      }
       
       // PERMISSIONS
       case 'update_permissions': {
