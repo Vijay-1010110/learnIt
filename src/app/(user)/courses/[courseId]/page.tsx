@@ -104,54 +104,40 @@ export default async function CourseLandingPage({
   const completedLessons = Object.values(progressData).filter(v => v === true || v?.completed === true).length;
   const progressPercent = totalLessons === 0 ? 0 : Math.round((completedLessons / totalLessons) * 100);
 
+  let firstUncompletedLessonId: string | null = null;
+  const lastVisitedLessonId = resumeLessonId; // Saved from initial enrollment load
   let nextUpChapter = '';
   let nextUpLesson = '';
 
   if (isEnrolled && course.chapters.length > 0) {
-    let targetLesson = course.chapters[0]?.lessons[0];
-    let targetChapter = course.chapters[0];
-
-    if (resumeLessonId) {
-      let foundIndex = -1;
-      let foundChapIndex = -1;
-      
-      for (let i = 0; i < course.chapters.length; i++) {
-        const chap = course.chapters[i];
-        const lIndex = chap.lessons.findIndex(l => l.id === resumeLessonId);
-        if (lIndex !== -1) {
-          foundIndex = lIndex;
-          foundChapIndex = i;
+    for (const chap of course.chapters) {
+      for (const les of chap.lessons) {
+        const isComp = progressData[les.id] === true || progressData[les.id]?.completed === true;
+        if (!isComp && !firstUncompletedLessonId) {
+          firstUncompletedLessonId = les.id;
           break;
         }
       }
+      if (firstUncompletedLessonId) break;
+    }
 
-      if (foundChapIndex !== -1 && foundIndex !== -1) {
-        // If the lesson is completed, advance to next
-        const isResumeCompleted = progressData[resumeLessonId] === true || progressData[resumeLessonId]?.completed === true;
-        if (isResumeCompleted) {
-          const chap = course.chapters[foundChapIndex];
-          if (foundIndex + 1 < chap.lessons.length) {
-            targetLesson = chap.lessons[foundIndex + 1];
-            targetChapter = chap;
-          } else if (foundChapIndex + 1 < course.chapters.length) {
-            const nextChap = course.chapters[foundChapIndex + 1];
-            targetLesson = nextChap.lessons[0];
-            targetChapter = nextChap;
-          } else {
-            // Course is completely finished, just point to the last lesson
-            targetLesson = chap.lessons[foundIndex];
-            targetChapter = chap;
-          }
-        } else {
-          targetLesson = course.chapters[foundChapIndex].lessons[foundIndex];
-          targetChapter = course.chapters[foundChapIndex];
-        }
+    let targetLessonId = lastVisitedLessonId || firstUncompletedLessonId;
+    if (!targetLessonId) {
+       const lastChap = course.chapters[course.chapters.length - 1];
+       targetLessonId = lastChap?.lessons[lastChap.lessons.length - 1]?.id || null;
+    }
+    resumeLessonId = targetLessonId;
+
+    if (targetLessonId) {
+      for (const chap of course.chapters) {
+         const les = chap.lessons.find(l => l.id === targetLessonId);
+         if (les) {
+            nextUpChapter = chap.title;
+            nextUpLesson = les.title;
+            break;
+         }
       }
     }
-    
-    nextUpChapter = targetChapter?.title || '';
-    nextUpLesson = targetLesson?.title || '';
-    resumeLessonId = targetLesson?.id || null;
   }
 
   return (
@@ -281,7 +267,35 @@ export default async function CourseLandingPage({
           const chapTotal = chapLessons.length;
           const chapPercent = chapTotal === 0 ? 0 : (chapCompleted / chapTotal) * 100;
           const isLastChapter = chapIdx === course.chapters.length - 1;
-          const isChapterActive = resumeLessonId ? chapLessons.some(l => l.id === resumeLessonId) : false;
+
+          const hasFirstUncompleted = chapLessons.some(l => l.id === firstUncompletedLessonId);
+          const hasLastVisited = lastVisitedLessonId ? chapLessons.some(l => l.id === lastVisitedLessonId) : false;
+
+          let chapTheme = 'GRAY';
+          if (hasFirstUncompleted) {
+            chapTheme = 'YELLOW';
+          } else if (hasLastVisited) {
+            chapTheme = 'PURPLE';
+          } else if (chapPercent === 100 && chapTotal > 0) {
+            chapTheme = 'GREEN';
+          }
+
+          let chapColor = 'var(--bg-color)';
+          let chapBorder = 'rgba(100, 116, 139, 0.3)';
+          let chapShadow = 'none';
+
+          if (chapTheme === 'YELLOW') {
+            chapColor = '#f59e0b';
+            chapBorder = '#f59e0b';
+            chapShadow = '0 0 0 4px rgba(245, 158, 11, 0.2)';
+          } else if (chapTheme === 'PURPLE') {
+            chapColor = '#a855f7';
+            chapBorder = '#a855f7';
+            chapShadow = '0 0 0 4px rgba(168, 85, 247, 0.2)';
+          } else if (chapTheme === 'GREEN') {
+            chapColor = '#10b981';
+            chapBorder = '#10b981';
+          }
 
           return (
           <div key={chapter.id} style={{ position: 'relative', paddingBottom: isLastChapter ? '0' : '3rem' }}>
@@ -296,7 +310,14 @@ export default async function CourseLandingPage({
                 width: '2px',
                 background: 'rgba(100, 116, 139, 0.25)',
                 zIndex: 0
-              }}></div>
+              }}>
+                <div style={{
+                  width: '100%',
+                  height: chapPercent === 100 ? '100%' : '0%',
+                  background: '#10b981',
+                  transition: 'height 0.5s ease'
+                }}></div>
+              </div>
             )}
 
             {/* Chapter Node Circle */}
@@ -307,9 +328,9 @@ export default async function CourseLandingPage({
               width: '20px',
               height: '20px',
               borderRadius: '50%',
-              background: chapPercent === 100 ? '#a855f7' : isChapterActive ? '#a855f7' : 'var(--bg-color)',
-              border: `3px solid ${chapPercent === 100 ? '#a855f7' : isChapterActive ? '#a855f7' : 'rgba(100, 116, 139, 0.3)'}`,
-              boxShadow: isChapterActive && chapPercent !== 100 ? '0 0 0 4px rgba(168, 85, 247, 0.2)' : 'none',
+              background: chapColor,
+              border: `3px solid ${chapBorder}`,
+              boxShadow: chapShadow,
               zIndex: 1
             }}></div>
 
@@ -326,13 +347,57 @@ export default async function CourseLandingPage({
               <div style={{ position: 'relative', marginTop: '1.5rem' }}>
               {chapter.lessons.map((lesson, index) => {
                 const isCompleted = isEnrolled && (progressData[lesson.id] === true || progressData[lesson.id]?.completed === true);
-                const isNextUp = isEnrolled && lesson.id === resumeLessonId;
+                const isFirstUncompleted = isEnrolled && lesson.id === firstUncompletedLessonId;
+                const isLastVisited = isEnrolled && lesson.id === lastVisitedLessonId;
+
+                let lesTheme = 'GRAY';
+                if (isFirstUncompleted) {
+                  lesTheme = 'YELLOW';
+                } else if (isLastVisited) {
+                  lesTheme = 'PURPLE';
+                } else if (isCompleted) {
+                  lesTheme = 'GREEN';
+                }
+
+                let lesNodeBg = 'transparent';
+                let lesNodeBorder = 'rgba(100, 116, 139, 0.3)';
+                let lesNodeShadow = 'none';
+                let lesCardBorder = 'rgba(100, 116, 139, 0.2)';
+                let lesCardBg = 'var(--bg-card)';
+                let titleColor = 'var(--text-primary)';
+                let titleWeight = 600;
+
+                if (lesTheme === 'YELLOW') {
+                  lesNodeBg = 'rgba(245, 158, 11, 0.2)';
+                  lesNodeBorder = '#f59e0b';
+                  lesNodeShadow = '0 0 0 4px rgba(245, 158, 11, 0.15)';
+                  lesCardBorder = 'rgba(245, 158, 11, 0.4)';
+                  lesCardBg = 'rgba(245, 158, 11, 0.05)';
+                  titleWeight = 700;
+                } else if (lesTheme === 'PURPLE') {
+                  lesNodeBg = 'rgba(168, 85, 247, 0.2)';
+                  lesNodeBorder = '#a855f7';
+                  lesNodeShadow = '0 0 0 4px rgba(168, 85, 247, 0.15)';
+                  lesCardBorder = 'rgba(168, 85, 247, 0.4)';
+                  lesCardBg = 'rgba(168, 85, 247, 0.05)';
+                  titleColor = '#d8b4fe';
+                } else if (lesTheme === 'GREEN') {
+                  lesNodeBg = '#10b981';
+                  lesNodeBorder = '#10b981';
+                  lesCardBorder = 'rgba(16, 185, 129, 0.3)';
+                  lesCardBg = 'rgba(16, 185, 129, 0.05)';
+                  titleColor = '#6ee7b7';
+                }
+
                 const slideCount = lesson._count?.slides || 0;
                 const timeEstimate = Math.max(1, slideCount) * 3;
 
                 return (
                   <Link href={`/lessons/${lesson.id}`} style={{ textDecoration: 'none', color: 'inherit', display: 'block' }} key={lesson.id}>
-                    <div className={`${styles.lessonCard} ${isNextUp ? styles.lessonCardActive : ''}`}>
+                    <div 
+                      className={`${styles.lessonCard} ${isFirstUncompleted ? styles.lessonCardActive : ''}`}
+                      style={lesTheme !== 'GRAY' ? { borderColor: lesCardBorder, background: lesCardBg } : {}}
+                    >
                       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
                         
                         <div style={{ display: 'flex', gap: '1rem', flex: 1 }}>
@@ -341,18 +406,18 @@ export default async function CourseLandingPage({
                             width: '20px',
                             height: '20px',
                             borderRadius: '50%',
-                            background: isCompleted ? '#6366f1' : (isNextUp ? '#312e81' : 'transparent'),
-                            border: `2px solid ${isCompleted ? '#6366f1' : (isNextUp ? '#818cf8' : 'rgba(100, 116, 139, 0.3)')}`,
-                            boxShadow: isNextUp ? '0 0 0 4px rgba(99,102,241,0.2)' : 'none',
+                            background: lesNodeBg,
+                            border: `2px solid ${lesNodeBorder}`,
+                            boxShadow: lesNodeShadow,
                             flexShrink: 0,
                             marginTop: '2px'
                           }}></div>
                           
                           <div>
                             <div style={{ 
-                              color: isCompleted ? 'var(--text-secondary)' : 'var(--text-primary)', 
+                              color: titleColor,
                               fontSize: '1.05rem', 
-                              fontWeight: isNextUp ? 700 : 600,
+                              fontWeight: titleWeight,
                               lineHeight: '1.4'
                             }}>
                               {lesson.title}
@@ -366,13 +431,13 @@ export default async function CourseLandingPage({
                                     style={{ 
                                       flex: 1, 
                                       height: '100%', 
-                                      background: isCompleted ? '#6366f1' : 'rgba(100, 116, 139, 0.25)', 
+                                      background: isCompleted ? '#10b981' : 'rgba(100, 116, 139, 0.25)', 
                                       borderRadius: '2px'
                                     }} 
                                   />
                                 ))}
                               </div>
-                              <span style={{ fontSize: '0.75rem', color: '#52525b', fontWeight: 700, letterSpacing: '0.05em' }}>
+                              <span style={{ fontSize: '0.75rem', color: '#a1a1aa', fontWeight: 700, letterSpacing: '0.05em' }}>
                                 {slideCount} SLIDES
                               </span>
                             </div>
