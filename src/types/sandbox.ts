@@ -143,15 +143,15 @@ export interface SandboxConfigV2 extends Omit<SandboxConfigV1, 'schemaVersion'> 
 }
 
 // ---------------------------------------------------------
-// VERSION 3: Baked Animation Config
+// VERSION 3: Baked Animation Config (Upgraded for Interactive Scenes)
 // ---------------------------------------------------------
 export interface BakedAnimationConfig {
   schemaVersion?: 3;
   playgroundType: 'BAKED_ANIMATION';
   assetUrl: string;
-  assetType: 'video' | 'lottie';
-  scrubVariableId: string;
-  duration: number;
+  assetType: 'video' | 'lottie' | 'svg' | 'gif' | 'webm';
+  scrubVariableId?: string; // Made optional since observation challenges might not use a scrubber
+  duration?: number;
   variables?: Array<{
     id: string;
     value: number | string | boolean;
@@ -167,6 +167,25 @@ export interface BakedAnimationConfig {
     speed?: number;
   }>;
   responsiveLayout?: SandboxLayout;
+  
+  // Interactive Scene Additions
+  playbackOptions?: {
+    loop: boolean;
+    showControls: boolean;
+  };
+  clickZones?: Array<{
+    id: string;
+    x: number; // Percentage (0-100)
+    y: number; // Percentage (0-100)
+    width: number; // Percentage (0-100)
+    height: number; // Percentage (0-100)
+    isCorrect: boolean;
+    feedbackText: string;
+  }>;
+  challengeLogic?: {
+    requiredCorrectClicks: number;
+    completionMessage: string;
+  };
 }
 
 // ---------------------------------------------------------

@@ -20,7 +20,7 @@ async function injectCourse(jsonPath: string, authorId: string) {
           description: blueprint.description,
           price: blueprint.price || 0,
           pricingType: blueprint.pricingType || 'FREE',
-          status: 'PUBLISHED',
+          status: 'DRAFT',
           authorId: authorId,
         },
       });

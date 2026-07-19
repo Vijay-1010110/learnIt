@@ -204,3 +204,26 @@ export async function updateStudentProfile(formData: FormData) {
   revalidatePath('/dashboard/settings');
   revalidatePath(`/profile/${session.userId}`);
 }
+
+export async function resetProgress(courseId: string) {
+  const session = await getUserSession();
+  if (!session) {
+    return { error: 'Unauthorized' };
+  }
+  const enrollment = await prisma.enrollment.findUnique({
+    where: { userId_courseId: { userId: session.userId, courseId: courseId } }
+  });
+  if (!enrollment) {
+    return { error: 'Not enrolled' };
+  }
+  await prisma.enrollment.update({
+    where: { id: enrollment.id },
+    data: { 
+      progress: '{}',
+      lastAccessedLessonId: null
+    }
+  });
+  revalidatePath('/dashboard');
+  revalidatePath(`/courses/${courseId}`);
+  return { success: true };
+}

@@ -1,0 +1,57 @@
+{
+  "course": {
+    "title": "The Language of Mathematics",
+    "description": "Discover mathematics not as a collection of formulas, but as a language humans created to describe the world with precision. Answer the deepest question: Why does mathematics exist at all?",
+    "price": 0,
+    "pricingType": "FREE",
+    "chapters": [
+      {
+        "title": "Why Mathematics Exists",
+        "order": 1,
+        "lessons": [
+          {
+            "title": "Observation Comes First",
+            "order": 1,
+            "slides": [
+              {
+                "order": 1,
+                "title": "The Purpose of Mathematics",
+                "content": "Every subject begins with a purpose. Before learning numbers, equations, graphs, or calculus, we must answer a much deeper question:\n\n**Why does mathematics exist at all?**\n\nInstead of treating mathematics as a collection of formulas, you'll discover it as a language—a language humans created to describe the world with precision."
+              },
+              {
+                "order": 2,
+                "title": "The Big Question",
+                "content": "### If mathematics disappeared tomorrow, what would humanity lose?\n\nNot calculators. Not exams. What would we *truly* lose?\n\nKeep this question in your mind. Every concept in this chapter contributes one piece of the answer."
+              },
+              {
+                "order": 3,
+                "title": "Motivation",
+                "content": "Imagine trying to build a bridge. Someone asks, *\"How long should it be?\"* You answer, *\"Quite long.\"*\nHow long is \"quite long\"?\n\nOur everyday language is excellent for expressing ideas and emotions, but it becomes vague when precision matters. Whenever humans needed to measure, compare, build, predict, or communicate accurately, ordinary language wasn't enough. Mathematics was born to solve that problem."
+              },
+              {
+                "order": 4,
+                "title": "Mental Model",
+                "content": "Imagine reality as an enormous book. Every tree, river, and heartbeat. Nature is constantly writing information into this book.\n\n**Mathematics is the language humans invented to read it.**\n\nThe symbols are simply the alphabet. The real goal is understanding the story."
+              },
+              {
+                "order": 5,
+                "title": "Observation Comes First",
+                "content": "Long before anyone invented numbers, people watched the world. The Sun rose. Rain fell. Animals moved. Observation always came first.\n\nMathematics doesn't create reality. It describes what we observe.\n\n*Waiting for INTERACTIVE_SCENE engine to load CH1_VIS001 (Observation Challenge)...*"
+              },
+              {
+                "order": 6,
+                "title": "Examples & Insights",
+                "content": "### Examples of Observation\n- **Easy:** A candle melts.\n- **Medium:** A car changes position.\n- **Real World:** Earth revolves around the Sun.\n\n### Counter Example\n- A photograph does not change over time.\n\n**Key Insight:** Observation is the beginning of mathematics.\n\n**Reflection:** What changes around you while you are reading this sentence?"
+              },
+              {
+                "order": 7,
+                "title": "Quick Check",
+                "content": "### Knowledge Check\n1. Does mathematics begin with equations?\n2. Which came first: observation or mathematics?\n3. Why is observation important?"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

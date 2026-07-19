@@ -7,6 +7,7 @@ import styles from '../page.module.css';
 import { CheckCircle, Shield, Rocket, Zap } from 'lucide-react';
 import { checkProStatus } from '@/lib/subscription';
 import type { Metadata } from 'next';
+import ResetProgressButton from '@/components/course/ResetProgressButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -224,6 +225,7 @@ export default async function CourseLandingPage({
                   Resume Learning &rarr;
                 </button>
               </Link>
+              <ResetProgressButton courseId={course.id} />
             </div>
           ) : course.pricingType === 'FREE' ? (
             <form action={async () => { 'use server'; await enrollInFreeCourse(course.id); }}>
@@ -274,8 +276,6 @@ export default async function CourseLandingPage({
           let chapTheme = 'GRAY';
           if (hasFirstUncompleted) {
             chapTheme = 'YELLOW';
-          } else if (hasLastVisited) {
-            chapTheme = 'PURPLE';
           } else if (chapPercent === 100 && chapTotal > 0) {
             chapTheme = 'GREEN';
           }
@@ -464,9 +464,16 @@ export default async function CourseLandingPage({
                           </div>
                         </div>
 
-                        {/* Time Estimate */}
-                        <div style={{ fontSize: '0.875rem', color: '#a1a1aa', fontWeight: 600, whiteSpace: 'nowrap', marginLeft: '1rem' }}>
-                          {timeEstimate} min
+                        {/* Right Side Info */}
+                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.35rem', marginLeft: '1rem' }}>
+                          {isCompleted && (
+                            <div style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', padding: '0.15rem 0.5rem', borderRadius: '4px', fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+                              Completed
+                            </div>
+                          )}
+                          <div style={{ fontSize: '0.875rem', color: '#a1a1aa', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                            {timeEstimate} min
+                          </div>
                         </div>
 
                       </div>
