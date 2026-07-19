@@ -1,12 +1,12 @@
 'use server';
 
 import { prisma } from '@/lib/prisma';
-import { isSuperAdmin } from '@/lib/auth';
+import { getUserSession } from '@/lib/auth';
 import { revalidatePath } from 'next/cache';
 
 export async function toggleUserBlock(userId: string, currentStatus: boolean, isInstructor: boolean = false) {
-  const superAdmin = await isSuperAdmin();
-  if (!superAdmin) {
+  const session = await getUserSession();
+  if (!session || session.role !== 'SUPER_ADMIN') {
     throw new Error('Unauthorized');
   }
 
@@ -27,7 +27,7 @@ export async function toggleUserBlock(userId: string, currentStatus: boolean, is
   // Immutable Audit Log
   await prisma.securityAuditLog.create({
     data: {
-      superAdminId: superAdmin.id,
+      superAdminId: session.userId,
       action: newStatus ? (isInstructor ? 'BLOCK_INSTRUCTOR' : 'BLOCK_USER') : (isInstructor ? 'UNBLOCK_INSTRUCTOR' : 'UNBLOCK_USER'),
       targetId: userId,
       details: JSON.stringify({ previousStatus: currentStatus, newStatus })
@@ -39,15 +39,15 @@ export async function toggleUserBlock(userId: string, currentStatus: boolean, is
 }
 
 export async function approveCoursePublish(requestId: string, courseId: string) {
-  const superAdmin = await isSuperAdmin();
-  if (!superAdmin) throw new Error('Unauthorized');
+  const session = await getUserSession();
+  if (!session || session.role !== 'SUPER_ADMIN') throw new Error('Unauthorized');
 
   await prisma.$transaction([
     prisma.publishRequest.update({ where: { id: requestId }, data: { status: 'APPROVED' } }),
     prisma.course.update({ where: { id: courseId }, data: { status: 'PUBLISHED' } }),
     prisma.securityAuditLog.create({
       data: {
-        superAdminId: superAdmin.id,
+        superAdminId: session.userId,
         action: 'APPROVE_COURSE',
         targetId: courseId
       }
@@ -58,14 +58,14 @@ export async function approveCoursePublish(requestId: string, courseId: string) 
 }
 
 export async function rejectCoursePublish(requestId: string, courseId: string) {
-  const superAdmin = await isSuperAdmin();
-  if (!superAdmin) throw new Error('Unauthorized');
+  const session = await getUserSession();
+  if (!session || session.role !== 'SUPER_ADMIN') throw new Error('Unauthorized');
 
   await prisma.$transaction([
     prisma.publishRequest.update({ where: { id: requestId }, data: { status: 'REJECTED' } }),
     prisma.securityAuditLog.create({
       data: {
-        superAdminId: superAdmin.id,
+        superAdminId: session.userId,
         action: 'REJECT_COURSE',
         targetId: courseId
       }
@@ -76,8 +76,8 @@ export async function rejectCoursePublish(requestId: string, courseId: string) {
 }
 
 export async function createAdminTask(formData: FormData) {
-  const superAdmin = await isSuperAdmin();
-  if (!superAdmin) throw new Error('Unauthorized');
+  const session = await getUserSession();
+  if (!session || session.role !== 'SUPER_ADMIN') throw new Error('Unauthorized');
 
   const title = formData.get('title') as string;
   const description = formData.get('description') as string;
@@ -95,8 +95,8 @@ export async function createAdminTask(formData: FormData) {
 }
 
 export async function updateAdminTaskStatus(taskId: string, newStatus: string) {
-  const superAdmin = await isSuperAdmin();
-  if (!superAdmin) throw new Error('Unauthorized');
+  const session = await getUserSession();
+  if (!session || session.role !== 'SUPER_ADMIN') throw new Error('Unauthorized');
 
   await prisma.adminTask.update({
     where: { id: taskId },
@@ -107,15 +107,15 @@ export async function updateAdminTaskStatus(taskId: string, newStatus: string) {
 }
 
 export async function refundTransaction(transactionId: string) {
-  const superAdmin = await isSuperAdmin();
-  if (!superAdmin) throw new Error('Unauthorized');
+  const session = await getUserSession();
+  if (!session || session.role !== 'SUPER_ADMIN') throw new Error('Unauthorized');
 
   await prisma.$transaction([
     prisma.transaction.update({ where: { id: transactionId }, data: { status: 'REFUNDED' } }),
     prisma.ledger.updateMany({ where: { transactionId }, data: { status: 'REFUNDED' } }),
     prisma.securityAuditLog.create({
       data: {
-        superAdminId: superAdmin.id,
+        superAdminId: session.userId,
         action: 'ISSUE_REFUND',
         targetId: transactionId
       }
@@ -126,14 +126,14 @@ export async function refundTransaction(transactionId: string) {
 }
 
 export async function settleLedger(ledgerId: string) {
-  const superAdmin = await isSuperAdmin();
-  if (!superAdmin) throw new Error('Unauthorized');
+  const session = await getUserSession();
+  if (!session || session.role !== 'SUPER_ADMIN') throw new Error('Unauthorized');
 
   await prisma.$transaction([
     prisma.ledger.update({ where: { id: ledgerId }, data: { status: 'PAID' } }),
     prisma.securityAuditLog.create({
       data: {
-        superAdminId: superAdmin.id,
+        superAdminId: session.userId,
         action: 'SETTLE_PAYOUT',
         targetId: ledgerId
       }

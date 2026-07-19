@@ -70,7 +70,7 @@ export default async function CourseLandingPage({
   
   let isEnrolled = false;
   let isPro = false;
-  let resumeLessonId = null;
+  let resumeLessonId: string | null = null;
 
   let progressData: Record<string, any> = {};
 

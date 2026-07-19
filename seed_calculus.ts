@@ -13,7 +13,18 @@ async function main() {
         id: 'admin_user_id',
         email: 'admin@learnit.com',
         name: 'Admin',
-        role: 'ADMIN',
+        passwordHash: 'dummy_hash'
+      }
+    });
+  }
+
+  let instructor = await prisma.instructor.findFirst({ where: { email: 'admin@learnit.com' } });
+  if (!instructor) {
+    instructor = await prisma.instructor.create({
+      data: {
+        id: 'admin_user_id',
+        email: 'admin@learnit.com',
+        name: 'Admin Instructor',
         passwordHash: 'dummy_hash'
       }
     });

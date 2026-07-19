@@ -1,9 +1,14 @@
+'use client';
+
 import { applyInstructor } from '@/actions/auth';
 import Link from 'next/link';
 import styles from '../login/page.module.css';
 import { Presentation } from 'lucide-react';
+import { useActionState } from 'react';
 
 export default function BecomeInstructorPage() {
+  const [state, action, isPending] = useActionState(applyInstructor, undefined);
+
   return (
     <div className={styles.container}>
       <div className={styles.card} style={{ maxWidth: '600px' }}>
@@ -22,7 +27,17 @@ export default function BecomeInstructorPage() {
           </ul>
         </div>
 
-        <form action={applyInstructor} className={styles.form}>
+        {state?.success && (
+          <div style={{ background: 'rgba(34, 197, 94, 0.1)', color: '#22c55e', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', border: '1px solid #22c55e', textAlign: 'center' }}>
+            Application submitted successfully! We will review it shortly.
+          </div>
+        )}
+
+        {state?.error && (
+          <div className={styles.errorBanner}>{state.error}</div>
+        )}
+
+        <form action={action} className={styles.form}>
           <div className={styles.inputGroup}>
             <label htmlFor="email">Your Student Email</label>
             <input type="email" id="email" name="email" placeholder="student@learnit.com" required />
@@ -48,8 +63,8 @@ export default function BecomeInstructorPage() {
             />
           </div>
 
-          <button type="submit" className={styles.submitBtn} style={{ background: '#8b5cf6' }}>
-            Submit Application
+          <button type="submit" className={styles.submitBtn} style={{ background: '#8b5cf6' }} disabled={isPending}>
+            {isPending ? 'Submitting...' : 'Submit Application'}
           </button>
         </form>
 

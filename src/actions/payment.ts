@@ -3,7 +3,7 @@
 import { prisma } from '@/lib/prisma';
 import { getUserSession } from '@/lib/auth';
 import { redirect } from 'next/navigation';
-import { stripe } from '@/lib/stripe';
+import { getPaymentGateway } from '@/services/payment';
 import { revalidatePath } from 'next/cache';
 
 export async function createCheckoutSession(courseId: string) {
@@ -21,46 +21,15 @@ export async function createCheckoutSession(courseId: string) {
   }
 
   // Fallback to mock checkout if Stripe is not configured
-  if (!stripe) {
+  if (!process.env.STRIPE_SECRET_KEY) {
     // Just simulate a successful purchase directly
     await processPaymentSuccess(courseId, session.userId, course.price, course.authorId);
     redirect(`/checkout/${courseId}/success`);
   }
 
-  // Real Stripe Checkout logic
-  // (In a real app, you would pass success_url and cancel_url pointing to your live domain)
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-  
-  const checkoutSession = await stripe.checkout.sessions.create({
-    payment_method_types: ['card'],
-    line_items: [
-      {
-        price_data: {
-          currency: 'usd',
-          product_data: {
-            name: course.title,
-            description: course.description,
-          },
-          unit_amount: Math.round(course.price * 100), // Stripe expects cents
-        },
-        quantity: 1,
-      },
-    ],
-    mode: 'payment',
-    success_url: `${appUrl}/checkout/${course.id}/success`,
-    cancel_url: `${appUrl}/checkout/${course.id}`,
-    metadata: {
-      courseId: course.id,
-      userId: session.userId,
-      authorId: course.authorId,
-    },
-  });
-
-  if (checkoutSession.url) {
-    redirect(checkoutSession.url);
-  } else {
-    throw new Error('Failed to create Stripe session');
-  }
+  const gateway = getPaymentGateway();
+  const url = await gateway.createCourseCheckout(session.userId, course.id, course.price, course.authorId);
+  redirect(url);
 }
 
 // Internal function to handle database logic for a successful purchase

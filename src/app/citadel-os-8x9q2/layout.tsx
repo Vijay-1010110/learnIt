@@ -47,7 +47,7 @@ export default async function SuperAdminLayout({
         <nav style={{ flex: 1, padding: '1.5rem 1rem' }}>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             <li>
-              <Link href="/citadel-os-8x9q2" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', color: '#e4e4e7', textDecoration: 'none', borderRadius: '8px', transition: 'all 0.2s ease', hover: { background: 'rgba(255,255,255,0.1)' } }}>
+              <Link href="/citadel-os-8x9q2" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', color: '#e4e4e7', textDecoration: 'none', borderRadius: '8px', transition: 'all 0.2s ease' }}>
                 <Activity size={18} /> Overview
               </Link>
             </li>

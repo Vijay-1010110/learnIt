@@ -8,16 +8,14 @@ import PayoutTable from './PayoutTable';
 export default async function PayoutsDashboard() {
   const session = await getUserSession();
   
-  if (!session || session.role !== 'SUPERADMIN') {
+  if (!session || session.role !== 'SUPER_ADMIN') {
     redirect('/admin/login');
   }
 
   // Fetch all ledgers to compute platform revenue and instructor payouts
   const allLedgers = await prisma.ledger.findMany({
     include: {
-      instructor: {
-        include: { user: true }
-      },
+      instructor: true,
       transaction: {
         include: { course: true }
       }

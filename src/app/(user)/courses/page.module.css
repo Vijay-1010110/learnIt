@@ -239,13 +239,29 @@
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 1rem;
-  transition: border-color 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
+  overflow: hidden;
+}
+
+.lessonCard:hover {
+  transform: translateX(8px);
+  border-color: rgba(99, 102, 241, 0.5);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2), 0 0 15px rgba(99, 102, 241, 0.1);
 }
 
 .lessonCardActive {
   border-color: rgba(99, 102, 241, 0.5);
-  background: rgba(99, 102, 241, 0.02);
+  background: rgba(99, 102, 241, 0.04);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+  animation: pulseActive 2s infinite ease-in-out;
+}
+
+@keyframes pulseActive {
+  0% { box-shadow: 0 0 15px rgba(99, 102, 241, 0.1); }
+  50% { box-shadow: 0 0 25px rgba(99, 102, 241, 0.25); }
+  100% { box-shadow: 0 0 15px rgba(99, 102, 241, 0.1); }
 }
 
 .featureCardsRow {

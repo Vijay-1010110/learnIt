@@ -28,7 +28,7 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
     }
   });
 
-  if (!user || user.role !== 'USER' && !user.profile) {
+  if (!user) {
     notFound();
   }
 

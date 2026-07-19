@@ -128,7 +128,7 @@ export type SandboxLayout = {
   };
 };
 
-export interface SandboxConfigV2 extends SandboxConfigV1 {
+export interface SandboxConfigV2 extends Omit<SandboxConfigV1, 'schemaVersion'> {
   schemaVersion?: 2;
   responsiveLayout?: SandboxLayout;
   expression?: string;

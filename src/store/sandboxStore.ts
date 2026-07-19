@@ -62,6 +62,7 @@ export type SandboxLayout = {
   height?: string;
   float?: string;
   align?: string;
+  enableZoom?: boolean;
 };
 
 export type SandboxState = {

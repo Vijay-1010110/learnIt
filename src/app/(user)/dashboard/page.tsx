@@ -15,43 +15,19 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
     redirect('/login');
   }
 
-  let shouldRedirect = false;
-  if (params.session_id && stripe) {
-    try {
-      const checkoutSession = await stripe.checkout.sessions.retrieve(params.session_id);
-      console.log('Stripe verification:', checkoutSession.status, checkoutSession.metadata);
-      
-      if (checkoutSession.status === 'complete' && checkoutSession.metadata?.type === 'PRO_SUBSCRIPTION') {
-        const currentPeriodEnd = new Date();
-        currentPeriodEnd.setDate(currentPeriodEnd.getDate() + 30);
-        
-        await prisma.userProfile.upsert({
-          where: { userId: session.userId },
-          update: {
-            subscriptionStatus: 'ACTIVE',
-            stripeSubscriptionId: (checkoutSession.subscription as string) || 'manual_sync',
-            currentPeriodEnd
-          },
-          create: {
-            userId: session.userId,
-            subscriptionStatus: 'ACTIVE',
-            stripeSubscriptionId: (checkoutSession.subscription as string) || 'manual_sync',
-            currentPeriodEnd
-          }
-        });
-        
-        shouldRedirect = true;
-      }
-    } catch(e) {
-      console.error('Stripe sync error:', e);
-    }
-  }
-
-  if (shouldRedirect) {
+  // The Stripe session_id logic has been completely removed to patch the Session Sharing vulnerability.
+  // All subscriptions and upgrades are now securely handled 100% via the /api/webhooks/payment endpoint.
+  
+  if (params.session_id) {
+    // Just clean up the URL for the user without doing any processing
     redirect('/dashboard');
   }
   
   const user = await prisma.user.findUnique({ where: { id: session.userId } });
+  
+  if (!user) {
+    redirect('/login');
+  }
   
   const profile = await prisma.userProfile.upsert({
     where: { userId: session.userId },
