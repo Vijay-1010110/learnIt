@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <style>
+    /* Sky Gradient */
+    .sky { fill: #1e1e2f; }
+    /* Table */
+    .table-top { fill: #4a3b32; }
+    .table-leg { fill: #332720; }
+    /* Candle */
+    .candle-body {
+      fill: #fdf6e3;
+      transform-origin: bottom center;
+      animation: melt 20s linear infinite alternate;
+    }
+    .flame {
+      fill: #ff9d00;
+      transform-origin: bottom center;
+      animation: flicker 0.2s ease-in-out infinite alternate;
+    }
+    .wick { fill: #222; }
+    /* Clock */
+    .clock-face { fill: #fdf6e3; stroke: #333; stroke-width: 8; }
+    .hand-hour { stroke: #333; stroke-width: 6; stroke-linecap: round; transform-origin: 400px 150px; animation: spin 43200s linear infinite; }
+    .hand-minute { stroke: #333; stroke-width: 4; stroke-linecap: round; transform-origin: 400px 150px; animation: spin 3600s linear infinite; }
+    .hand-second { stroke: #ef4444; stroke-width: 2; stroke-linecap: round; transform-origin: 400px 150px; animation: spin 60s linear infinite; }
+    .clock-center { fill: #333; }
+
+    @keyframes melt {
+      0% { transform: scaleY(1) translateY(0); }
+      100% { transform: scaleY(0.4) translateY(100px); }
+    }
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.9; }
+      100% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+    }
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+
+  <!-- Background -->
+  <rect class="sky" width="800" height="600" />
+  
+  <!-- Table -->
+  <rect class="table-top" x="0" y="450" width="800" height="150" />
+  <rect class="table-leg" x="100" y="450" width="40" height="150" />
+  <rect class="table-leg" x="660" y="450" width="40" height="150" />
+
+  <!-- Clock (Top Right) -->
+  <g id="clock" transform="translate(250, 0)">
+    <circle class="clock-face" cx="400" cy="150" r="80" />
+    <line class="hand-hour" x1="400" y1="150" x2="400" y2="100" />
+    <line class="hand-minute" x1="400" y1="150" x2="450" y2="150" />
+    <line class="hand-second" x1="400" y1="150" x2="380" y2="80" />
+    <circle class="clock-center" cx="400" cy="150" r="5" />
+    <!-- Clock marks -->
+    <line x1="400" y1="80" x2="400" y2="90" stroke="#333" stroke-width="4" />
+    <line x1="400" y1="210" x2="400" y2="220" stroke="#333" stroke-width="4" />
+    <line x1="330" y1="150" x2="340" y2="150" stroke="#333" stroke-width="4" />
+    <line x1="460" y1="150" x2="470" y2="150" stroke="#333" stroke-width="4" />
+  </g>
+
+  <!-- Candle (Center Left) -->
+  <g id="candle" transform="translate(-100, 100)">
+    <!-- Base / Plate -->
+    <ellipse cx="400" cy="350" rx="60" ry="15" fill="#a1a1aa" />
+    <ellipse cx="400" cy="345" rx="55" ry="12" fill="#d4d4d8" />
+    <!-- Candle Body -->
+    <g class="candle-body">
+      <rect x="365" y="150" width="70" height="195" rx="5" />
+      <path d="M 365 150 Q 400 135 435 150" fill="#fdf6e3" />
+    </g>
+    <!-- Wick -->
+    <line class="wick" x1="400" y1="135" x2="400" y2="150" stroke-width="3" />
+    <!-- Flame -->
+    <path class="flame" d="M 400 80 Q 420 120 400 135 Q 380 120 400 80" />
+    <!-- Glow -->
+    <circle cx="400" cy="110" r="80" fill="#ff9d00" opacity="0.15" />
+    <circle cx="400" cy="110" r="40" fill="#ff9d00" opacity="0.25" />
+  </g>
+</svg>

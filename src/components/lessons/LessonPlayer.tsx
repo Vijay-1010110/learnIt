@@ -120,7 +120,7 @@ export default function LessonPlayer({ lesson, nextLessonId }: { lesson: Lesson,
             href={`/courses/${lesson.chapter.course.id}`}
             className={styles.closeButton}
           >
-            &times;
+            &larr; <span className={styles.hideMobile}>Back to Course</span>
           </Link>
           <div className={styles.headerTitle}>
             <h2 style={{ fontSize: '1rem', margin: 0 }}>{lesson.chapter.title}</h2>

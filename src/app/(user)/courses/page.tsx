@@ -11,8 +11,9 @@ export default async function PublicCourseCatalog() {
   if (session && session.role === 'STUDENT') {
     isPro = await checkProStatus(session.userId);
   }
+  const isDev = process.env.NODE_ENV === 'development';
   const courses = await prisma.course.findMany({
-    where: { status: 'PUBLISHED' },
+    where: isDev ? {} : { status: 'PUBLISHED' },
     include: {
       author: true,
       chapters: { include: { lessons: true } }
@@ -22,6 +23,11 @@ export default async function PublicCourseCatalog() {
 
   return (
     <div className={styles.container}>
+      {isDev && (
+        <div style={{ background: '#ef4444', color: 'white', padding: '0.75rem', textAlign: 'center', fontWeight: 'bold', letterSpacing: '0.05em', borderRadius: '0 0 8px 8px', marginBottom: '1rem' }}>
+          ⚠️ DEVELOPER MODE BYPASS ACTIVE - VIEWING DRAFTED & PUBLISHED COURSES
+        </div>
+      )}
       <header className={styles.hero}>
         <h1 className={styles.title}>Master the Universe</h1>
         <p className={styles.subtitle}>
@@ -41,6 +47,25 @@ export default async function PublicCourseCatalog() {
               
               <h2 className={styles.courseTitle}>{course.title}</h2>
               <div className={styles.author}>by {course.author?.name || course.author?.email}</div>
+
+              {isDev && (
+                <div style={{ display: 'flex', gap: '0.5rem', margin: '0.5rem 0', flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: '0.7rem', padding: '0.2rem 0.5rem', borderRadius: '4px', background: course.status === 'PUBLISHED' ? '#10b981' : '#f59e0b', color: 'white', fontWeight: 'bold' }}>
+                    STATUS: {course.status}
+                  </span>
+                  {course.status === 'DRAFT' && (
+                    <span style={{ fontSize: '0.7rem', padding: '0.2rem 0.5rem', borderRadius: '4px', background: '#ec4899', color: 'white', fontWeight: 'bold' }}>
+                      PROGRESS: {JSON.parse(course.metadata || '{}').draftStatus || 'IN PROGRESS'}
+                    </span>
+                  )}
+                  <span style={{ fontSize: '0.7rem', padding: '0.2rem 0.5rem', borderRadius: '4px', background: '#3b82f6', color: 'white', fontWeight: 'bold' }}>
+                    ADMIN: {course.author?.name || course.author?.email}
+                  </span>
+                  <span style={{ fontSize: '0.7rem', padding: '0.2rem 0.5rem', borderRadius: '4px', background: '#8b5cf6', color: 'white', fontWeight: 'bold' }}>
+                    MODIFIED: {new Date(course.updatedAt).toLocaleString()}
+                  </span>
+                </div>
+              )}
               
               <p className={styles.courseDesc}>{course.description}</p>
               
