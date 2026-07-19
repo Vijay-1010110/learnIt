@@ -36,54 +36,7 @@
               {
                 "order": 5,
                 "title": "Observation Comes First",
-                "content": "Long before anyone invented numbers, people watched the world. The Sun rose. Rain fell. Animals moved. Observation always came first.\n\nMathematics doesn't create reality. It describes what we observe.\n\n**",
-                "sandboxConfigJson": {
-                  "schemaVersion": 3,
-                  "playgroundType": "BAKED_ANIMATION",
-                  "assetUrl": "/assets/videos/candle_melting.webm",
-                  "assetType": "webm",
-                  "playbackOptions": {
-                    "loop": true,
-                    "showControls": false
-                  },
-                  "clickZones": [
-                    {
-                      "id": "zone-candle",
-                      "x": 45,
-                      "y": 60,
-                      "width": 10,
-                      "height": 20,
-                      "isCorrect": true,
-                      "feedbackText": "Correct! The candle melts over time, proving change."
-                    },
-                    {
-                      "id": "zone-clock",
-                      "x": 80,
-                      "y": 10,
-                      "width": 15,
-                      "height": 15,
-                      "isCorrect": true,
-                      "feedbackText": "Exactly. The clock hands are moving."
-                    },
-                    {
-                      "id": "zone-table",
-                      "x": 10,
-                      "y": 80,
-                      "width": 80,
-                      "height": 20,
-                      "isCorrect": false,
-                      "feedbackText": "The table isn't changing. Look for movement!"
-                    }
-                  ],
-                  "challengeLogic": {
-                    "requiredCorrectClicks": 2,
-                    "completionMessage": "Excellent observation! You've identified the variables that change over time in this environment."
-                  },
-                  "layout": {
-                    "width": "100%",
-                    "float": "none"
-                  }
-                }
+                "content": "Long before anyone invented numbers, people watched the world. The Sun rose. Rain fell. Animals moved. Observation always came first.\n\nMathematics doesn't create reality. It describes what we observe.\n\n**\n\nWaiting for INTERACTIVE_SCENE engine to load CH1_VIS001 (Observation Challenge)..."
               },
               {
                 "order": 6,
