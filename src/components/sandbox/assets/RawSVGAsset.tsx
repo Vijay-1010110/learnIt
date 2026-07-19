@@ -1,19 +1,31 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 interface AssetProps {
   color?: string;
   svgContent?: string;
+  url?: string;
   [key: string]: any;
 }
 
-export function RawSVGAsset({ color = '#cccccc', svgContent, ...props }: AssetProps) {
-  if (!svgContent) {
+export function RawSVGAsset({ color = '#cccccc', svgContent, url, ...props }: AssetProps) {
+  const [fetchedContent, setFetchedContent] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (url && !svgContent) {
+      fetch(url)
+        .then(res => res.text())
+        .then(text => setFetchedContent(text))
+        .catch(err => console.error("Failed to load SVG from URL", err));
+    }
+  }, [url, svgContent]);
+
+  const finalContent = svgContent || fetchedContent;
+
+  if (!finalContent) {
     return <rect x="-10" y="-10" width="20" height="20" fill={color} />;
   }
   
-  // Replace {{color}} or similar placeholders if we want to be fancy,
-  // but usually users can just use 'currentColor' in their raw SVG and we set it on the <g>
   return (
-    <g fill={color} dangerouslySetInnerHTML={{ __html: svgContent }} />
+    <g fill={color} dangerouslySetInnerHTML={{ __html: finalContent }} />
   );
 }
