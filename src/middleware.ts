@@ -5,13 +5,26 @@ import { verifyAuth } from './lib/auth';
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Prevent logged-in users from accessing login/signup pages
+  if (pathname === '/login' || pathname === '/signup' || pathname === '/admin/login') {
+    const token = request.cookies.get('auth_token')?.value;
+    if (token) {
+      try {
+        const payload = await verifyAuth(token);
+        if (payload.role === 'INSTRUCTOR' || payload.role === 'SUPER_ADMIN') {
+           return NextResponse.redirect(new URL('/admin/analytics', request.url));
+        } else {
+           return NextResponse.redirect(new URL('/dashboard', request.url));
+        }
+      } catch (err) {
+        // invalid token, let them access the auth page
+      }
+    }
+    return NextResponse.next();
+  }
+
   // Protect /admin routes
   if (pathname.startsWith('/admin')) {
-    // Exclude the login page itself to prevent redirect loops
-    if (pathname === '/admin/login') {
-      return NextResponse.next();
-    }
-
     const token = request.cookies.get('auth_token')?.value;
 
     if (!token) {
@@ -58,5 +71,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/citadel-os-8x9q2/:path*'],
+  matcher: ['/admin/:path*', '/citadel-os-8x9q2/:path*', '/login', '/signup', '/admin/login'],
 };
