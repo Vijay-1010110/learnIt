@@ -23,3 +23,9 @@ NEVER write database migration scripts to mutate historical `sandboxConfigJson` 
 - **Visual Engines:** The V2 schema supports `responsiveLayout`. If an AI asks for a feature that doesn't exist, build it as a React component and update the V2 schema, DO NOT break V1 fallback.
 - **Action Items:** Review `progress_journal.md` and `project_summary.md` in the brain artifacts directory before undertaking new epics.
 <!-- END:handoff-context -->
+
+<!-- BEGIN:sandbox-catalog-rules -->
+## Sandbox Catalog Maintenance
+CRITICAL RULE: We maintain a centralized catalog of all visual engines, SVG objects, and media assets in `docs/sandbox_catalog.md`. 
+Whenever you build a new Playground Engine, add a new SVG component to `src/components/sandbox/assets`, or upload a new media asset (WebM/SVG/GIF) to `public/assets/interactives`, you **MUST** update `docs/sandbox_catalog.md` to document the new capability so other AI agents (like the Deep Research AI) know it exists.
+<!-- END:sandbox-catalog-rules -->
