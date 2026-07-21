@@ -29,3 +29,12 @@ NEVER write database migration scripts to mutate historical `sandboxConfigJson` 
 CRITICAL RULE: We maintain a centralized catalog of all visual engines, SVG objects, and media assets in `docs/sandbox_catalog.md`. 
 Whenever you build a new Playground Engine, add a new SVG component to `src/components/sandbox/assets`, or upload a new media asset (WebM/SVG/GIF) to `public/assets/interactives`, you **MUST** update `docs/sandbox_catalog.md` to document the new capability so other AI agents (like the Deep Research AI) know it exists.
 <!-- END:sandbox-catalog-rules -->
+
+<!-- BEGIN:course-creation-rules -->
+## Course Creation & Localization Rules
+CRITICAL RULE: When writing scripts, creating courses, or generating slide markdown, you MUST obey the localization and translation guidelines defined in `docs/translation_rules.md`.
+Key points include:
+1. Always generate localized versions (e.g. Hindi) simultaneously with English content and link them using `translationGroupId`.
+2. Use modern, conversational vocabulary (Hinglish) instead of archaic words (e.g., use "interactive" directly).
+3. Introduce complex scientific/mathematical terms with their English equivalent in parentheses exactly once per chapter (e.g. `अवकलन (Derivative)`).
+<!-- END:course-creation-rules -->

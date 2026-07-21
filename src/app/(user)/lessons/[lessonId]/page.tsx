@@ -5,6 +5,8 @@ import { getUserSession } from '@/lib/auth';
 import Link from 'next/link';
 import { checkProStatus } from '@/lib/subscription';
 
+export const dynamic = 'force-dynamic';
+
 export default async function LessonWrapperPage({ params }: { params: Promise<{ lessonId: string }> }) {
   const { lessonId } = await params;
 
@@ -105,10 +107,47 @@ export default async function LessonWrapperPage({ params }: { params: Promise<{ 
   const currentIndex = courseLessons.findIndex(l => l.id === lessonId);
   const nextLessonId = currentIndex !== -1 && currentIndex < courseLessons.length - 1 ? courseLessons[currentIndex + 1].id : null;
 
+  // Find Alternative Translations for this Lesson
+  let alternateLessons: Record<string, string> = {};
+  try {
+    const courseMeta = JSON.parse(lesson.chapter.course.metadata || '{}');
+    if (courseMeta.translationGroupId) {
+      const allCourses = await prisma.course.findMany();
+      const peerCourses = allCourses.filter(c => {
+        try {
+          const meta = JSON.parse(c.metadata || '{}');
+          return meta.translationGroupId === courseMeta.translationGroupId;
+        } catch(e) { return false; }
+      });
+      
+      for (const peer of peerCourses) {
+        if (peer.id === lesson.chapter.courseId) continue;
+        
+        const peerLesson = await prisma.lesson.findFirst({
+          where: {
+            order: lesson.order,
+            chapter: {
+              courseId: peer.id,
+              order: lesson.chapter.order
+            }
+          }
+        });
+        
+        if (peerLesson) {
+          alternateLessons[peer.language] = peerLesson.id;
+        }
+      }
+    }
+  } catch(e) {}
+
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-color)', display: 'flex', flexDirection: 'column' }}>
       {/* We pass the full lesson data to the Client Component Player */}
-      <LessonPlayer lesson={lesson} nextLessonId={nextLessonId} />
+      <LessonPlayer 
+        lesson={lesson} 
+        nextLessonId={nextLessonId} 
+        alternateLessons={alternateLessons} 
+      />
     </div>
   );
 }

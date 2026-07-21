@@ -1,0 +1,49 @@
+{
+  "frameWidth": 256,
+  "frameHeight": 576,
+  "columns": 5,
+  "rows": 2,
+  "frameCount": 10,
+  "frames": [
+    {
+      "id": 0,
+      "baseAnchor": { "x": 128, "y": 450 }
+    },
+    {
+      "id": 1,
+      "baseAnchor": { "x": 384, "y": 450 }
+    },
+    {
+      "id": 2,
+      "baseAnchor": { "x": 640, "y": 450 }
+    },
+    {
+      "id": 3,
+      "baseAnchor": { "x": 896, "y": 450 }
+    },
+    {
+      "id": 4,
+      "baseAnchor": { "x": 1152, "y": 450 }
+    },
+    {
+      "id": 5,
+      "baseAnchor": { "x": 128, "y": 1026 }
+    },
+    {
+      "id": 6,
+      "baseAnchor": { "x": 384, "y": 1026 }
+    },
+    {
+      "id": 7,
+      "baseAnchor": { "x": 640, "y": 1026 }
+    },
+    {
+      "id": 8,
+      "baseAnchor": { "x": 896, "y": 1026 }
+    },
+    {
+      "id": 9,
+      "baseAnchor": { "x": 1152, "y": 1026 }
+    }
+  ]
+}

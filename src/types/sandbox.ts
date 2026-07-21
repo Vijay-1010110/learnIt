@@ -77,14 +77,16 @@ export interface SVGSandboxConfig {
   viewBox: string; // e.g., "0 0 500 500"
   objects: Array<{
     id: string;
-    assetType: 'gear' | 'cannon' | 'rocket' | 'ball';
+    assetType: 'gear' | 'cannon' | 'rocket' | 'ball' | 'custom_svg' | 'sprite_sequence';
+    assetUrl?: string; // e.g., '/assets/svg_animation/candle.svg'
+    metaDataUrl?: string; // e.g., '/assets/svg_animation/candle.json'
     baseX: number;
     baseY: number;
     baseScale: number;
     baseColor: string;
     customProps?: Record<string, any>;
     bindings: Array<{
-      property: 'rotation' | 'x' | 'y' | 'scale' | 'color';
+      property: 'rotation' | 'x' | 'y' | 'scale' | 'color' | 'frame' | 'opacity';
       expression: string; // mathematical expression tied to state variables
     }>;
   }>;
@@ -160,11 +162,13 @@ export interface BakedAnimationConfig {
   }>;
   tools?: Array<{
     id: string;
-    type: 'SLIDER' | 'BUTTON' | 'PLAYBACK';
+    type: 'SLIDER' | 'BUTTON' | 'PLAYBACK' | 'TOGGLE';
     label: string;
     targetVariableId?: string;
     actionExpr?: string;
     speed?: number;
+    autoPlay?: boolean;
+    hidden?: boolean;
   }>;
   responsiveLayout?: SandboxLayout;
   

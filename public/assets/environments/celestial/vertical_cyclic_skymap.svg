@@ -1,0 +1,162 @@
+<svg viewBox="0 0 1024 4096" width="1024" height="4096" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- ========================================== -->
+    <!-- 1. SKY GRADIENT (The Seamless Loop Engine) -->
+    <!-- ========================================== -->
+    <!-- 
+      This gradient drives the entire 24-hour cycle. 
+      y=0    : Dusk / Sunset (The Seam)
+      y=1024 : Deep Midnight (Moon peak)
+      y=2048 : Dawn / Sunrise
+      y=3072 : High Noon (Sun peak)
+      y=4096 : Dusk / Sunset (The Seam matches 0%)
+    -->
+    <linearGradient id="sky-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0.0%"   stop-color="#4e2e6b" /> <!-- Dusk Purple (SEAM) -->
+      <stop offset="6.25%"  stop-color="#20124d" />
+      <stop offset="12.5%"  stop-color="#0a173b" />
+      <stop offset="25.0%"  stop-color="#040814" /> <!-- Midnight -->
+      <stop offset="37.5%"  stop-color="#0a173b" />
+      <stop offset="43.75%" stop-color="#20124d" />
+      <stop offset="50.0%"  stop-color="#4e2e6b" /> <!-- Dawn Purple -->
+      <stop offset="53.0%"  stop-color="#a44d67" /> <!-- Sunrise Pink -->
+      <stop offset="56.0%"  stop-color="#e1975e" /> <!-- Morning Gold -->
+      <stop offset="62.5%"  stop-color="#6cb5e3" />
+      <stop offset="75.0%"  stop-color="#3b90ce" /> <!-- High Noon -->
+      <stop offset="87.5%"  stop-color="#6cb5e3" />
+      <stop offset="94.0%"  stop-color="#e1975e" /> <!-- Sunset Gold -->
+      <stop offset="97.0%"  stop-color="#a44d67" /> <!-- Sunset Pink -->
+      <stop offset="100.0%" stop-color="#4e2e6b" /> <!-- Dusk Purple (SEAM) -->
+    </linearGradient>
+
+    <!-- ========================================== -->
+    <!-- 2. GLOW FILTERS & PREMIUM EFFECTS          -->
+    <!-- ========================================== -->
+    <filter id="massive-glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="60" result="blur" />
+    </filter>
+    
+    <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+    </filter>
+
+    <filter id="core-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+    </filter>
+
+    <!-- Shooting star gradient fade -->
+    <linearGradient id="shooting-star" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Stylized Fluffy Vector Cloud Definition -->
+    <g id="cloud">
+      <!-- Shadow/Base Layer -->
+      <path d="M 40,80 A 40,40 0 0,1 110,50 A 60,60 0 0,1 230,50 A 50,50 0 0,1 300,90 A 30,30 0 0,1 270,140 L 40,140 A 30,30 0 0,1 40,80 Z" 
+            fill="#ffffff" opacity="0.4" transform="translate(10, 10)"/>
+      <!-- Highlight/Top Layer -->
+      <path d="M 40,80 A 40,40 0 0,1 110,50 A 60,60 0 0,1 230,50 A 50,50 0 0,1 300,90 A 30,30 0 0,1 270,140 L 40,140 A 30,30 0 0,1 40,80 Z" 
+            fill="#ffffff" opacity="0.85"/>
+    </g>
+  </defs>
+
+  <!-- ========================================== -->
+  <!-- 3. BASE BACKGROUND                         -->
+  <!-- ========================================== -->
+  <rect width="1024" height="4096" fill="url(#sky-gradient)" />
+
+  <!-- ========================================== -->
+  <!-- 4. NIGHT SKY (y: 200 to 1800)              -->
+  <!-- ========================================== -->
+  <g id="night-cycle">
+    
+    <!-- Deep Background Stars (Low Opacity) -->
+    <g fill="#ffffff" opacity="0.3">
+      <circle cx="150" cy="300" r="1.5" />
+      <circle cx="850" cy="400" r="1" />
+      <circle cx="320" cy="550" r="2" />
+      <circle cx="700" cy="650" r="1.5" />
+      <circle cx="120" cy="800" r="1" />
+      <circle cx="920" cy="850" r="2" />
+      <circle cx="250" cy="1100" r="1" />
+      <circle cx="800" cy="1150" r="1.5" />
+      <circle cx="450" cy="1300" r="1" />
+      <circle cx="880" cy="1400" r="1" />
+      <circle cx="180" cy="1550" r="2" />
+      <circle cx="750" cy="1650" r="1.5" />
+    </g>
+
+    <!-- Foreground Stars (High Opacity) -->
+    <g fill="#ffffff" opacity="0.8">
+      <circle cx="400" cy="350" r="2" filter="url(#core-glow)" />
+      <circle cx="800" cy="500" r="2.5" filter="url(#core-glow)" />
+      <circle cx="200" cy="600" r="1.5" />
+      <circle cx="650" cy="750" r="2" />
+      <circle cx="300" cy="900" r="2.5" filter="url(#core-glow)" />
+      <circle cx="850" cy="1000" r="1.5" />
+      <circle cx="150" cy="1200" r="2" />
+      <circle cx="720" cy="1250" r="2.5" filter="url(#core-glow)" />
+      <circle cx="380" cy="1450" r="1.5" />
+      <circle cx="900" cy="1500" r="2" />
+    </g>
+
+    <!-- Shooting Star -->
+    <g transform="translate(600, 700)">
+      <line x1="0" y1="0" x2="-150" y2="150" stroke="url(#shooting-star)" stroke-width="2" stroke-linecap="round" />
+      <circle cx="0" cy="0" r="2" fill="#ffffff" filter="url(#core-glow)" />
+    </g>
+
+    <!-- The Moon (Centered exactly at y=1024 for Midnight) -->
+    <g id="the-moon" transform="translate(512, 1024)">
+      <!-- Massive Atmospheric Ambient Glow -->
+      <circle cx="0" cy="0" r="180" fill="#aaccff" opacity="0.12" filter="url(#massive-glow)" />
+      <!-- Soft Inner Halo -->
+      <circle cx="0" cy="0" r="90" fill="#cce0ff" opacity="0.4" filter="url(#soft-glow)" />
+      <!-- Sharp Moon Core -->
+      <circle cx="0" cy="0" r="60" fill="#eef4ff" filter="url(#core-glow)"/>
+      <!-- Premium Moon Craters & Texture -->
+      <g fill="#c2d1e8" opacity="0.6">
+        <circle cx="-15" cy="-20" r="12" />
+        <circle cx="25" cy="-10" r="18" />
+        <circle cx="10" cy="25" r="14" />
+        <circle cx="-25" cy="15" r="8" />
+        <circle cx="35" cy="20" r="6" />
+      </g>
+    </g>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- 5. DAY SKY (y: 2200 to 3900)               -->
+  <!-- ========================================== -->
+  <g id="day-cycle">
+    
+    <!-- The Sun (Centered exactly at y=3072 for High Noon) -->
+    <g id="the-sun" transform="translate(512, 3072)">
+      <!-- Massive Atmospheric Sun Flare -->
+      <circle cx="0" cy="0" r="280" fill="#ffaa00" opacity="0.15" filter="url(#massive-glow)" />
+      <!-- Mid-tier Warmth Glow -->
+      <circle cx="0" cy="0" r="140" fill="#ffdd00" opacity="0.35" filter="url(#soft-glow)" />
+      <!-- Intense Bright Corona -->
+      <circle cx="0" cy="0" r="70" fill="#ffffff" opacity="0.9" filter="url(#core-glow)" />
+      <!-- Pure White Solid Core -->
+      <circle cx="0" cy="0" r="50" fill="#ffffff" />
+    </g>
+
+    <!-- Cloud Layer: Placed strictly within the day section to avoid seams -->
+    <!-- Morning Clouds (y: 2300 - 2700) -->
+    <use href="#cloud" transform="translate(150, 2300) scale(0.8)" />
+    <use href="#cloud" transform="translate(680, 2450) scale(0.6)" opacity="0.8"/>
+    <use href="#cloud" transform="translate(50, 2650) scale(1.1)" />
+
+    <!-- Noon Clouds (y: 2800 - 3300) -->
+    <use href="#cloud" transform="translate(750, 2850) scale(0.9)" />
+    <use href="#cloud" transform="translate(220, 3150) scale(0.7)" opacity="0.7"/>
+    
+    <!-- Afternoon/Evening Clouds (y: 3400 - 3800) -->
+    <use href="#cloud" transform="translate(600, 3450) scale(1.2)" />
+    <use href="#cloud" transform="translate(100, 3600) scale(0.85)" opacity="0.9"/>
+    <use href="#cloud" transform="translate(720, 3750) scale(0.6)" opacity="0.6"/>
+  </g>
+
+</svg>

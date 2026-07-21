@@ -96,11 +96,6 @@ export default function DynamicSandboxLoader({ configJson }: { configJson: strin
       margin: layout.float ? '1rem' : '0 auto',
       float: layout.float || 'none'
     }}>
-      <div style={{ textAlign: 'right', marginBottom: '-1rem', paddingRight: '1rem' }}>
-        <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '1px' }}>
-          Interactive Workspace
-        </span>
-      </div>
       
       {/* Conditionally render the correct engine based on the database config */}
       {engineType === '2D_MATH' && <MathGraph2D />}

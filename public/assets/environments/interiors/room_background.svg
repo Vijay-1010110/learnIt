@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600">
+  <defs>
+    <!-- Wall background: deep navy blue to dark slate, with a warm center where the candle sits -->
+    <radialGradient id="wallGlow" cx="45%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#2a2f42" />
+      <stop offset="60%" stop-color="#161824" />
+      <stop offset="100%" stop-color="#07080b" />
+    </radialGradient>
+
+    <!-- Night sky gradient for the window -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#060c18" />
+      <stop offset="70%" stop-color="#141e3a" />
+      <stop offset="100%" stop-color="#243355" />
+    </linearGradient>
+
+    <!-- Glow filters -->
+    <filter id="moonGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    
+    <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="25" />
+    </filter>
+
+    <!-- Wood table top gradient -->
+    <linearGradient id="woodTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3d2212" />
+      <stop offset="40%" stop-color="#2a160b" />
+      <stop offset="100%" stop-color="#120904" />
+    </linearGradient>
+    
+    <!-- Table Edge -->
+    <linearGradient id="woodEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f1008" />
+      <stop offset="100%" stop-color="#0d0603" />
+    </linearGradient>
+    
+    <!-- Procedural Wood Grain Pattern -->
+    <pattern id="woodGrain" width="300" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-2)">
+      <path d="M 0 5 Q 75 12 150 5 T 300 5" fill="none" stroke="#1f1008" stroke-width="2" opacity="0.6"/>
+      <path d="M 0 15 Q 85 10 170 18 T 300 15" fill="none" stroke="#170c06" stroke-width="1.5" opacity="0.5"/>
+      <path d="M 0 30 Q 90 35 160 25 T 300 30" fill="none" stroke="#1f1008" stroke-width="1" opacity="0.4"/>
+    </pattern>
+
+    <!-- Bookshelf wood -->
+    <linearGradient id="shelfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#140d08" />
+      <stop offset="15%" stop-color="#2a1a10" />
+      <stop offset="85%" stop-color="#2a1a10" />
+      <stop offset="100%" stop-color="#140d08" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main Wall -->
+  <rect width="1000" height="600" fill="url(#wallGlow)" />
+
+  <!-- Background elements: A dark vintage bookshelf on the right -->
+  <g transform="translate(720, 30)" opacity="0.75">
+    <!-- Bookshelf Backing -->
+    <rect width="220" height="420" fill="url(#shelfGrad)" />
+    
+    <!-- Shelf 1 -->
+    <rect y="120" width="220" height="15" fill="#1c1109" />
+    <rect y="135" width="220" height="5" fill="#0f0904" />
+    
+    <!-- Books on Shelf 1 -->
+    <rect x="25" y="30" width="25" height="90" fill="#4a2e2b" rx="2" />
+    <rect x="52" y="45" width="22" height="75" fill="#2b3b4a" rx="1" />
+    <rect x="76" y="25" width="35" height="95" fill="#4a422b" rx="3" />
+    <rect x="113" y="35" width="20" height="85" fill="#3a2323" rx="1.5" />
+    <!-- Leaning book -->
+    <path d="M 135 120 L 150 40 L 175 44 L 160 120 Z" fill="#2b4a3c" />
+    
+    <!-- Shelf 2 -->
+    <rect y="280" width="220" height="15" fill="#1c1109" />
+    <rect y="295" width="220" height="5" fill="#0f0904" />
+    
+    <!-- Books on Shelf 2 -->
+    <rect x="35" y="200" width="28" height="80" fill="#52393d" rx="2" />
+    <rect x="65" y="180" width="35" height="100" fill="#273240" rx="3" />
+    
+    <!-- Shelf Inner Shadows for Depth -->
+    <rect width="25" height="420" fill="#000" opacity="0.6" />
+    <rect x="195" width="25" height="420" fill="#000" opacity="0.6" />
+    <rect width="220" height="20" fill="#000" opacity="0.4" />
+  </g>
+
+  <!-- The Window (Left Side) -->
+  <g transform="translate(80, 60)">
+    <!-- Window Hole -->
+    <rect width="240" height="340" fill="url(#skyGrad)" rx="12" />
+    
+    <!-- Stars -->
+    <circle cx="50" cy="80" r="1.5" fill="#fff" opacity="0.9" />
+    <circle cx="170" cy="40" r="1" fill="#fff" opacity="0.6" />
+    <circle cx="90" cy="200" r="1.5" fill="#fff" opacity="0.7" />
+    <circle cx="210" cy="140" r="2" fill="#fff" opacity="0.8" />
+    <circle cx="40" cy="260" r="1" fill="#fff" opacity="0.5" />
+    <circle cx="130" cy="110" r="1" fill="#fff" opacity="0.4" />
+    <circle cx="200" cy="280" r="1.5" fill="#fff" opacity="0.6" />
+
+    <!-- Moon -->
+    <g transform="translate(160, 90)">
+      <!-- Outer Glow -->
+      <circle r="40" fill="#fde047" opacity="0.15" filter="url(#moonGlow)" />
+      <!-- Moon body -->
+      <circle r="28" fill="#fef08a" filter="url(#moonGlow)" />
+      <!-- Craters -->
+      <circle cx="-12" cy="-8" r="7" fill="#ca8a04" opacity="0.25" />
+      <circle cx="10" cy="12" r="5" fill="#ca8a04" opacity="0.2" />
+      <circle cx="-6" cy="14" r="4" fill="#ca8a04" opacity="0.3" />
+      <circle cx="14" cy="-5" r="6" fill="#ca8a04" opacity="0.2" />
+      <circle cx="2" cy="2" r="3" fill="#ca8a04" opacity="0.15" />
+    </g>
+    
+    <!-- Window Panes (Mullions) -->
+    <!-- Vertical -->
+    <rect x="115" y="0" width="10" height="340" fill="#151b29" />
+    <!-- Horizontal 1 -->
+    <rect x="0" y="110" width="240" height="10" fill="#151b29" />
+    <!-- Horizontal 2 -->
+    <rect x="0" y="220" width="240" height="10" fill="#151b29" />
+    
+    <!-- Window Frame -->
+    <path d="M -12 -12 L 252 -12 L 252 352 L -12 352 Z M 0 0 L 0 340 L 240 340 L 240 0 Z" fill="#2a3447" />
+    <rect x="-12" y="-12" width="264" height="364" fill="none" stroke="#161b24" stroke-width="2" />
+    
+    <!-- Window Sill -->
+    <path d="M -25 352 L 265 352 L 280 375 L -40 375 Z" fill="#3c4a63" />
+    <rect x="-40" y="375" width="320" height="15" fill="#1a2233" />
+    
+    <!-- Window Sill Highlights/Shadows -->
+    <path d="M -25 352 L 265 352 L 270 358 L -30 358 Z" fill="#526482" opacity="0.5" />
+    <rect x="-40" y="375" width="320" height="2" fill="#0d111a" />
+  </g>
+
+  <!-- The Wooden Table -->
+  <g transform="translate(0, 460)">
+    <!-- Top Surface with deep perspective -->
+    <path d="M -150 0 L 1150 0 L 1300 140 L -300 140 Z" fill="url(#woodTop)" />
+    <!-- Wood grain overlay -->
+    <path d="M -150 0 L 1150 0 L 1300 140 L -300 140 Z" fill="url(#woodGrain)" />
+    
+    <!-- Table Front Edge -->
+    <rect x="-300" y="140" width="1600" height="40" fill="url(#woodEdge)" />
+    
+    <!-- Perspective Planks (carved grooves) -->
+    <!-- Left plank -->
+    <line x1="180" y1="0" x2="60" y2="140" stroke="#120904" stroke-width="4" opacity="0.8" />
+    <line x1="182" y1="0" x2="62" y2="140" stroke="#3d2212" stroke-width="1.5" opacity="0.4" />
+    
+    <!-- Center-left plank -->
+    <line x1="420" y1="0" x2="380" y2="140" stroke="#120904" stroke-width="4" opacity="0.8" />
+    <line x1="422" y1="0" x2="382" y2="140" stroke="#3d2212" stroke-width="1.5" opacity="0.4" />
+    
+    <!-- Center-right plank -->
+    <line x1="680" y1="0" x2="720" y2="140" stroke="#120904" stroke-width="4" opacity="0.8" />
+    <line x1="682" y1="0" x2="722" y2="140" stroke="#3d2212" stroke-width="1.5" opacity="0.4" />
+    
+    <!-- Right plank -->
+    <line x1="920" y1="0" x2="1040" y2="140" stroke="#120904" stroke-width="4" opacity="0.8" />
+    <line x1="922" y1="0" x2="1042" y2="140" stroke="#3d2212" stroke-width="1.5" opacity="0.4" />
+    
+    <!-- Highlight on the front edge corner -->
+    <rect x="-300" y="140" width="1600" height="2" fill="#5a301a" opacity="0.7" />
+  </g>
+  
+  <!-- Global Ambient Lighting overlay (a soft warm glow coming from where the candle sits) -->
+  <circle cx="450" cy="350" r="400" fill="#fde047" opacity="0.04" filter="url(#strongGlow)" pointer-events="none" />
+</svg>

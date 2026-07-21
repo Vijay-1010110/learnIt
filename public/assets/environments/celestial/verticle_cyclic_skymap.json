@@ -1,0 +1,39 @@
+{
+  "textureWidth": 1024,
+  "textureHeight": 4096,
+  "isSeamlessVertical": true,
+  "loopStartY": 0,
+  "loopEndY": 4096,
+  "timeMarkers": [
+    {
+      "timeOfDay": "18:00",
+      "phase": "Dusk",
+      "y": 0,
+      "description": "Top seam. Transition into night."
+    },
+    {
+      "timeOfDay": "00:00",
+      "phase": "Midnight",
+      "y": 1024,
+      "description": "Deepest night. Moon is dead center."
+    },
+    {
+      "timeOfDay": "06:00",
+      "phase": "Dawn",
+      "y": 2048,
+      "description": "Sunrise transition."
+    },
+    {
+      "timeOfDay": "12:00",
+      "phase": "Noon",
+      "y": 3072,
+      "description": "High noon. Sun is dead center."
+    },
+    {
+      "timeOfDay": "18:00",
+      "phase": "Dusk",
+      "y": 4096,
+      "description": "Bottom seam. Perfectly matches y: 0 to loop."
+    }
+  ]
+}

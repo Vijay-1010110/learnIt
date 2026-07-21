@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" x="-50" y="-50">
+  <defs>
+    <!-- Metallic rim gradient -->
+    <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    
+    <!-- Inner shadow -->
+    <radialGradient id="inner-shadow" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="85%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </radialGradient>
+    
+    <!-- Drop shadow -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#020617" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Outer metallic rim -->
+  <circle cx="50" cy="50" r="48" fill="url(#metal)" filter="url(#shadow)" />
+  
+  <!-- Inner face -->
+  <circle cx="50" cy="50" r="44" fill="url(#inner-shadow)" />
+  
+  <!-- Ticks -->
+  <line x1="50" y1="8" x2="50" y2="14" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+  <line x1="50" y1="86" x2="50" y2="92" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+  <line x1="8" y1="50" x2="14" y2="50" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+  <line x1="86" y1="50" x2="92" y2="50" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+  
+  <!-- Numbers -->
+  <text x="50" y="24" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">12</text>
+  <text x="50" y="85" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">6</text>
+  <text x="18" y="54" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">9</text>
+  <text x="82" y="54" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">3</text>
+</svg>

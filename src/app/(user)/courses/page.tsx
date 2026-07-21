@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { cookies } from 'next/headers';
 import Link from 'next/link';
 import styles from './page.module.css';
 import { BookOpen, Layers } from 'lucide-react';
@@ -12,13 +13,45 @@ export default async function PublicCourseCatalog() {
     isPro = await checkProStatus(session.userId);
   }
   const isDev = process.env.NODE_ENV === 'development';
-  const courses = await prisma.course.findMany({
+  const allCourses = await prisma.course.findMany({
     where: isDev ? {} : { status: 'PUBLISHED' },
     include: {
       author: true,
       chapters: { include: { lessons: true } }
     },
     orderBy: { createdAt: 'desc' }
+  });
+
+  const cookieStore = await cookies();
+  const preferredLocale = cookieStore.get('NEXT_LOCALE')?.value || 'en';
+
+  const groupedCourses = new Map<string, any[]>();
+  for (const course of allCourses) {
+    let groupId = course.id;
+    try {
+      const meta = JSON.parse(course.metadata || '{}');
+      if (meta.translationGroupId) {
+        groupId = meta.translationGroupId;
+      }
+    } catch (e) {}
+
+    if (!groupedCourses.has(groupId)) {
+      groupedCourses.set(groupId, []);
+    }
+    groupedCourses.get(groupId)!.push(course);
+  }
+
+  const courses = Array.from(groupedCourses.values()).map(group => {
+    // Try to find the exact preferred locale
+    const preferredCourse = group.find(c => c.language === preferredLocale);
+    if (preferredCourse) return preferredCourse;
+    
+    // Fallback to English
+    const englishCourse = group.find(c => c.language === 'en');
+    if (englishCourse) return englishCourse;
+
+    // Fallback to whatever is available
+    return group[0];
   });
 
   return (

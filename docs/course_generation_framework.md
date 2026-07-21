@@ -110,11 +110,36 @@ Generate curiosity. Never simply announce the next chapter. Lead into it with a 
 
 ---
 
-## Concept DNA (The LearnIt Signature)
-Attached to every concept. Every generated section must answer these six questions before moving on:
-1. What problem does this concept solve?
-2. Why was it invented?
-3. What intuition should the student build?
-4. How can the student see or interact with it?
-5. What are the most common misconceptions?
-6. How does this connect to previous and future concepts?
+## Teaching DNA
+Attached to every concept. Every generated section must answer these questions before moving on:
+
+**Purpose:**
+Why does this concept exist?
+
+**Problem:**
+What limitation or question does it solve?
+
+**Mental Model:**
+What intuition should the student build?
+
+**Visualization:**
+How should the learner see it?
+
+**Interaction:**
+Should the learner manipulate anything?
+
+**Examples:**
+Easy → Medium → Real World
+
+**Counterexample:**
+Where does this idea fail?
+
+**Misconceptions:**
+What do students commonly misunderstand?
+
+**Connections:**
+- What prior knowledge does it rely on?
+- What future concepts does it enable?
+
+**Takeaway:**
+One sentence the learner should remember.

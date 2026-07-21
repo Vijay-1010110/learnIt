@@ -9,6 +9,8 @@ import { CannonSVG } from '../assets/CannonSVG';
 import { BallSVG } from '../assets/BallSVG';
 import { RocketSVG } from '../assets/RocketSVG';
 import { RawSVGAsset } from '../assets/RawSVGAsset';
+import { CustomSVGAsset } from '../assets/CustomSVGAsset';
+import { SpriteSequenceAsset } from '../assets/SpriteSequenceAsset';
 
 const AssetMap: Record<string, React.FC<any>> = {
   gear: GearSVG,
@@ -17,6 +19,8 @@ const AssetMap: Record<string, React.FC<any>> = {
   rocket: RocketSVG,
   raw_svg: RawSVGAsset,
   custom: RawSVGAsset,
+  custom_svg: CustomSVGAsset,
+  sprite_sequence: SpriteSequenceAsset,
 };
 
 export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
@@ -52,6 +56,8 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
           let scale = obj.baseScale ?? 1;
           let rotation = 0;
           let color = obj.baseColor ?? '#000';
+          let frame = 0;
+          let opacity = 1;
 
           obj.bindings?.forEach((binding) => {
             const val = getBindingValue(binding.expression);
@@ -60,6 +66,8 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
               case 'y': y += val; break;
               case 'scale': scale *= val; break;
               case 'rotation': rotation += val; break;
+              case 'frame': frame += val; break;
+              case 'opacity': opacity = val; break;
               case 'color': 
                 // Advanced color math could go here, but for now we'll stick to transforms
                 break;
@@ -72,7 +80,14 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
               transform={`translate(${x}, ${y}) rotate(${rotation}) scale(${scale})`}
               style={{ transition: 'transform 0.05s linear' }}
             >
-              <AssetComponent color={color} {...(obj.customProps || {})} />
+              <AssetComponent 
+                color={color} 
+                frame={frame} 
+                opacity={opacity}
+                assetUrl={obj.assetUrl}
+                metaDataUrl={obj.metaDataUrl}
+                {...(obj.customProps || {})} 
+              />
             </g>
           );
         })}
@@ -80,3 +95,4 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
     </div>
   );
 }
+

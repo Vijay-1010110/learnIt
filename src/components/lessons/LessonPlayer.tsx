@@ -22,12 +22,12 @@ type Lesson = {
   title: string;
   chapter: {
     title: string;
-    course: { id: string; title: string };
+    course: { id: string; title: string; language?: string };
   };
   slides: Slide[];
 };
 
-export default function LessonPlayer({ lesson, nextLessonId }: { lesson: Lesson, nextLessonId?: string | null }) {
+export default function LessonPlayer({ lesson, nextLessonId, alternateLessons = {} }: { lesson: Lesson, nextLessonId?: string | null, alternateLessons?: Record<string, string> }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isCompleting, setIsCompleting] = useState(false);
   const [showCompletion, setShowCompletion] = useState(false);
@@ -144,8 +144,44 @@ export default function LessonPlayer({ lesson, nextLessonId }: { lesson: Lesson,
           ))}
         </div>
 
-        <div style={{ flex: 1, textAlign: 'right', fontWeight: 500, color: 'var(--text-secondary)' }}>
-          {currentIndex + 1} / {slides.length}
+        <div style={{ flex: 1, textAlign: 'right', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '1rem' }}>
+          {Object.keys(alternateLessons).length > 0 && (
+            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Language:</span>
+              <select 
+                value="current"
+                onChange={(e) => {
+                  const val = e.target.value;
+                  if (val && val !== 'current') {
+                    window.location.href = `/lessons/${val}`;
+                  }
+                }}
+                style={{
+                  padding: '0.2rem 0.5rem', 
+                  border: '1px solid var(--border-color)', 
+                  borderRadius: '4px', 
+                  fontSize: '0.75rem', 
+                  textTransform: 'uppercase', 
+                  color: 'var(--text-primary)',
+                  background: 'var(--bg-card)',
+                  fontWeight: 'bold',
+                  cursor: 'pointer'
+                }}
+              >
+                <option value="current">
+                  {lesson.chapter.course.language || 'EN'}
+                </option>
+                {Object.entries(alternateLessons).map(([lang, altLessonId]) => (
+                  <option key={lang} value={altLessonId}>
+                    {lang}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+          <div style={{ fontWeight: 500, color: 'var(--text-secondary)' }}>
+            {currentIndex + 1} / {slides.length}
+          </div>
         </div>
       </header>
 
@@ -155,7 +191,7 @@ export default function LessonPlayer({ lesson, nextLessonId }: { lesson: Lesson,
         {/* Left: Theory/Markdown */}
         <div className={hasSandbox ? styles.theoryPanel : styles.theoryPanelFull}>
           <div style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
-            <MarkdownRenderer content={currentSlide.content} />
+            <MarkdownRenderer content={currentSlide.content} language={lesson.chapter.course.language} />
           </div>
         </div>
 

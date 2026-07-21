@@ -1,0 +1,108 @@
+<svg viewBox="0 0 1280 1152" width="1280" height="1152" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Realistic progressive glowing filters -->
+    <filter id="flame-halo" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="20" />
+    </filter>
+    <filter id="flame-outer" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+    <filter id="flame-mid" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+    <filter id="flame-core" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.5" />
+    </filter>
+  </defs>
+  
+  <!-- Transparent Background -->
+  <rect x="0" y="0" width="1280" height="1152" fill="none" pointer-events="all"/>
+
+  <!-- ======================== ROW 1 (Frames 0-4) ======================== -->
+
+  <!-- Frame 0: Standard Plump Teardrop (Neutral) -->
+  <g transform="translate(0, 0)">
+    <!-- Halo -->
+    <path d="M 128 450 C 178 440, 168 300, 128 220 C 88 300, 78 440, 128 450 Z" fill="#ff4400" opacity="0.4" filter="url(#flame-halo)" transform="translate(128, 450) scale(1.4) translate(-128, -450)"/>
+    <!-- Outer Orange -->
+    <path d="M 128 450 C 178 440, 168 300, 128 220 C 88 300, 78 440, 128 450 Z" fill="#ff6600" opacity="0.85" filter="url(#flame-outer)"/>
+    <!-- Middle Yellow -->
+    <path d="M 128 450 C 178 440, 168 300, 128 220 C 88 300, 78 440, 128 450 Z" fill="#ffcc00" opacity="0.95" filter="url(#flame-mid)" transform="translate(128, 450) scale(0.65) translate(-128, -450)"/>
+    <!-- Core White -->
+    <path d="M 128 450 C 178 440, 168 300, 128 220 C 88 300, 78 440, 128 450 Z" fill="#ffffff" opacity="1.0" filter="url(#flame-core)" transform="translate(128, 450) scale(0.35) translate(-128, -450)"/>
+  </g>
+
+  <!-- Frame 1: Inhaling (Slightly taller, very smooth) -->
+  <g transform="translate(256, 0)">
+    <path d="M 128 450 C 173 440, 163 290, 128 200 C 93 290, 83 440, 128 450 Z" fill="#ff4400" opacity="0.4" filter="url(#flame-halo)" transform="translate(128, 450) scale(1.4) translate(-128, -450)"/>
+    <path d="M 128 450 C 173 440, 163 290, 128 200 C 93 290, 83 440, 128 450 Z" fill="#ff6600" opacity="0.85" filter="url(#flame-outer)"/>
+    <path d="M 128 450 C 173 440, 163 290, 128 200 C 93 290, 83 440, 128 450 Z" fill="#ffcc00" opacity="0.95" filter="url(#flame-mid)" transform="translate(128, 450) scale(0.65) translate(-128, -450)"/>
+    <path d="M 128 450 C 173 440, 163 290, 128 200 C 93 290, 83 440, 128 450 Z" fill="#ffffff" opacity="1.0" filter="url(#flame-core)" transform="translate(128, 450) scale(0.35) translate(-128, -450)"/>
+  </g>
+
+  <!-- Frame 2: Exhaling (Slightly squat, broad base) -->
+  <g transform="translate(512, 0)">
+    <path d="M 128 450 C 183 440, 173 310, 128 240 C 73 310, 73 440, 128 450 Z" fill="#ff4400" opacity="0.4" filter="url(#flame-halo)" transform="translate(128, 450) scale(1.4) translate(-128, -450)"/>
+    <path d="M 128 450 C 183 440, 173 310, 128 240 C 73 310, 73 440, 128 450 Z" fill="#ff6600" opacity="0.85" filter="url(#flame-outer)"/>
+    <path d="M 128 450 C 183 440, 173 310, 128 240 C 73 310, 73 440, 128 450 Z" fill="#ffcc00" opacity="0.95" filter="url(#flame-mid)" transform="translate(128, 450) scale(0.65) translate(-128, -450)"/>
+    <path d="M 128 450 C 183 440, 173 310, 128 240 C 73 310, 73 440, 128 450 Z" fill="#ffffff" opacity="1.0" filter="url(#flame-core)" transform="translate(128, 450) scale(0.35) translate(-128, -450)"/>
+  </g>
+
+  <!-- Frame 3: Subtle Tip Ripple Right (Body stays upright) -->
+  <g transform="translate(768, 0)">
+    <path d="M 128 450 C 178 440, 173 300, 133 215 C 88 300, 78 440, 128 450 Z" fill="#ff4400" opacity="0.4" filter="url(#flame-halo)" transform="translate(128, 450) scale(1.4) translate(-128, -450)"/>
+    <path d="M 128 450 C 178 440, 173 300, 133 215 C 88 300, 78 440, 128 450 Z" fill="#ff6600" opacity="0.85" filter="url(#flame-outer)"/>
+    <path d="M 128 450 C 178 440, 173 300, 133 215 C 88 300, 78 440, 128 450 Z" fill="#ffcc00" opacity="0.95" filter="url(#flame-mid)" transform="translate(128, 450) scale(0.65) translate(-128, -450)"/>
+    <path d="M 128 450 C 178 440, 173 300, 133 215 C 88 300, 78 440, 128 450 Z" fill="#ffffff" opacity="1.0" filter="url(#flame-core)" transform="translate(128, 450) scale(0.35) translate(-128, -450)"/>
+  </g>
+
+  <!-- Frame 4: Subtle Tip Ripple Left (Body stays upright) -->
+  <g transform="translate(1024, 0)">
+    <path d="M 128 450 C 178 440, 168 300, 123 215 C 83 300, 78 440, 128 450 Z" fill="#ff4400" opacity="0.4" filter="url(#flame-halo)" transform="translate(128, 450) scale(1.4) translate(-128, -450)"/>
+    <path d="M 128 450 C 178 440, 168 300, 123 215 C 83 300, 78 440, 128 450 Z" fill="#ff6600" opacity="0.85" filter="url(#flame-outer)"/>
+    <path d="M 128 450 C 178 440, 168 300, 123 215 C 83 300, 78 440, 128 450 Z" fill="#ffcc00" opacity="0.95" filter="url(#flame-mid)" transform="translate(128, 450) scale(0.65) translate(-128, -450)"/>
+    <path d="M 128 450 C 178 440, 168 300, 123 215 C 83 300, 78 440, 128 450 Z" fill="#ffffff" opacity="1.0" filter="url(#flame-core)" transform="translate(128, 450) scale(0.35) translate(-128, -450)"/>
+  </g>
+
+  <!-- ======================== ROW 2 (Frames 5-9) ======================== -->
+
+  <!-- Frame 5: Soft Upward Surge (Maintains width) -->
+  <g transform="translate(0, 576)">
+    <path d="M 128 450 C 176 440, 160 290, 130 190 C 90 290, 80 440, 128 450 Z" fill="#ff4400" opacity="0.4" filter="url(#flame-halo)" transform="translate(128, 450) scale(1.4) translate(-128, -450)"/>
+    <path d="M 128 450 C 176 440, 160 290, 130 190 C 90 290, 80 440, 128 450 Z" fill="#ff6600" opacity="0.85" filter="url(#flame-outer)"/>
+    <path d="M 128 450 C 176 440, 160 290, 130 190 C 90 290, 80 440, 128 450 Z" fill="#ffcc00" opacity="0.95" filter="url(#flame-mid)" transform="translate(128, 450) scale(0.65) translate(-128, -450)"/>
+    <path d="M 128 450 C 176 440, 160 290, 130 190 C 90 290, 80 440, 128 450 Z" fill="#ffffff" opacity="1.0" filter="url(#flame-core)" transform="translate(128, 450) scale(0.35) translate(-128, -450)"/>
+  </g>
+
+  <!-- Frame 6: Settling / Rounding Base -->
+  <g transform="translate(256, 576)">
+    <path d="M 128 450 C 185 435, 175 320, 128 250 C 71 320, 71 435, 128 450 Z" fill="#ff4400" opacity="0.4" filter="url(#flame-halo)" transform="translate(128, 450) scale(1.4) translate(-128, -450)"/>
+    <path d="M 128 450 C 185 435, 175 320, 128 250 C 71 320, 71 435, 128 450 Z" fill="#ff6600" opacity="0.85" filter="url(#flame-outer)"/>
+    <path d="M 128 450 C 185 435, 175 320, 128 250 C 71 320, 71 435, 128 450 Z" fill="#ffcc00" opacity="0.95" filter="url(#flame-mid)" transform="translate(128, 450) scale(0.65) translate(-128, -450)"/>
+    <path d="M 128 450 C 185 435, 175 320, 128 250 C 71 320, 71 435, 128 450 Z" fill="#ffffff" opacity="1.0" filter="url(#flame-core)" transform="translate(128, 450) scale(0.35) translate(-128, -450)"/>
+  </g>
+
+  <!-- Frame 7: Perfect Calm (Slightly narrower core) -->
+  <g transform="translate(512, 576)">
+    <path d="M 128 450 C 175 440, 165 305, 128 225 C 91 305, 81 440, 128 450 Z" fill="#ff4400" opacity="0.4" filter="url(#flame-halo)" transform="translate(128, 450) scale(1.4) translate(-128, -450)"/>
+    <path d="M 128 450 C 175 440, 165 305, 128 225 C 91 305, 81 440, 128 450 Z" fill="#ff6600" opacity="0.85" filter="url(#flame-outer)"/>
+    <path d="M 128 450 C 175 440, 165 305, 128 225 C 91 305, 81 440, 128 450 Z" fill="#ffcc00" opacity="0.95" filter="url(#flame-mid)" transform="translate(128, 450) scale(0.65) translate(-128, -450)"/>
+    <path d="M 128 450 C 175 440, 165 305, 128 225 C 91 305, 81 440, 128 450 Z" fill="#ffffff" opacity="1.0" filter="url(#flame-core)" transform="translate(128, 450) scale(0.35) translate(-128, -450)"/>
+  </g>
+
+  <!-- Frame 8: Micro-Pulse (Tense, slightly taller) -->
+  <g transform="translate(768, 576)">
+    <path d="M 128 450 C 170 440, 160 280, 128 185 C 86 280, 86 440, 128 450 Z" fill="#ff4400" opacity="0.4" filter="url(#flame-halo)" transform="translate(128, 450) scale(1.4) translate(-128, -450)"/>
+    <path d="M 128 450 C 170 440, 160 280, 128 185 C 86 280, 86 440, 128 450 Z" fill="#ff6600" opacity="0.85" filter="url(#flame-outer)"/>
+    <path d="M 128 450 C 170 440, 160 280, 128 185 C 86 280, 86 440, 128 450 Z" fill="#ffcc00" opacity="0.95" filter="url(#flame-mid)" transform="translate(128, 450) scale(0.65) translate(-128, -450)"/>
+    <path d="M 128 450 C 170 440, 160 280, 128 185 C 86 280, 86 440, 128 450 Z" fill="#ffffff" opacity="1.0" filter="url(#flame-core)" transform="translate(128, 450) scale(0.35) translate(-128, -450)"/>
+  </g>
+
+  <!-- Frame 9: Relaxing Recovery -->
+  <g transform="translate(1024, 576)">
+    <path d="M 128 450 C 178 440, 168 295, 128 210 C 88 295, 78 440, 128 450 Z" fill="#ff4400" opacity="0.4" filter="url(#flame-halo)" transform="translate(128, 450) scale(1.4) translate(-128, -450)"/>
+    <path d="M 128 450 C 178 440, 168 295, 128 210 C 88 295, 78 440, 128 450 Z" fill="#ff6600" opacity="0.85" filter="url(#flame-outer)"/>
+    <path d="M 128 450 C 178 440, 168 295, 128 210 C 88 295, 78 440, 128 450 Z" fill="#ffcc00" opacity="0.95" filter="url(#flame-mid)" transform="translate(128, 450) scale(0.65) translate(-128, -450)"/>
+    <path d="M 128 450 C 178 440, 168 295, 128 210 C 88 295, 78 440, 128 450 Z" fill="#ffffff" opacity="1.0" filter="url(#flame-core)" transform="translate(128, 450) scale(0.35) translate(-128, -450)"/>
+  </g>
+</svg>

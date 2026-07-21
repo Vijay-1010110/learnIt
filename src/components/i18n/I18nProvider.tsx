@@ -2,9 +2,10 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import en from '@/locales/en.json';
 import es from '@/locales/es.json';
+import hi from '@/locales/hi.json';
 
-type Locale = 'en' | 'es';
-const dictionaries: Record<Locale, any> = { en, es };
+type Locale = 'en' | 'es' | 'hi';
+const dictionaries: Record<Locale, any> = { en, es, hi };
 
 interface I18nContextProps {
   locale: Locale;
@@ -14,8 +15,8 @@ interface I18nContextProps {
 
 const I18nContext = createContext<I18nContextProps | undefined>(undefined);
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState<Locale>('en');
+export function I18nProvider({ children, initialLocale = 'en' }: { children: ReactNode, initialLocale?: Locale }) {
+  const [locale, setLocale] = useState<Locale>(initialLocale);
 
   // Simple nested key resolver (e.g., 'home.welcome')
   const t = (key: string): string => {

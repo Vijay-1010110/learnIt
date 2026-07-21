@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   description: "Interactive playgrounds for learning concepts.",
 };
 
+import { cookies } from "next/headers";
+
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -27,9 +29,12 @@ export default async function RootLayout({
   if (session?.role === 'STUDENT') {
     isPro = await checkProStatus(session.userId);
   }
+  
+  const cookieStore = await cookies();
+  const localeCookie = cookieStore.get('NEXT_LOCALE')?.value || 'en';
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={localeCookie} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -49,7 +54,7 @@ export default async function RootLayout({
         />
       </head>
       <body className={inter.className}>
-        <I18nProvider>
+        <I18nProvider initialLocale={localeCookie as 'en' | 'es' | 'hi'}>
           <GlobalShell session={session} isPro={isPro}>
             {children}
           </GlobalShell>

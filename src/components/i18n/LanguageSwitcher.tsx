@@ -7,19 +7,26 @@ export default function LanguageSwitcher() {
   return (
     <select 
       value={locale} 
-      onChange={(e) => setLocale(e.target.value as 'en' | 'es')}
+      onChange={(e) => {
+        const newLocale = e.target.value as 'en' | 'es' | 'hi';
+        setLocale(newLocale);
+        document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000`;
+        // Hard refresh to ensure server components re-fetch translated data
+        window.location.reload();
+      }}
       style={{
         padding: '0.5rem',
         borderRadius: '6px',
-        border: '1px solid var(--primary)',
-        background: 'var(--background)',
-        color: 'var(--foreground)',
+        border: '1px solid var(--border-color)',
+        background: 'var(--bg-card)',
+        color: 'var(--text-primary)',
         cursor: 'pointer',
         fontWeight: 500
       }}
     >
       <option value="en">English</option>
       <option value="es">Español</option>
+      <option value="hi">Hindi</option>
     </select>
   );
 }

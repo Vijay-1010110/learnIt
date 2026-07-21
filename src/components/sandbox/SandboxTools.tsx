@@ -11,7 +11,15 @@ export default function SandboxTools() {
   const evaluateAction = useSandboxStore((state) => state.evaluateAction);
 
   // Animation Loop State
-  const [playing, setPlaying] = useState<Record<string, boolean>>({});
+  const [playing, setPlaying] = useState<Record<string, boolean>>(() => {
+    const initialState: Record<string, boolean> = {};
+    tools.forEach(t => {
+      if (t.type === 'PLAYBACK' && (t as any).autoPlay) {
+        initialState[t.id] = true;
+      }
+    });
+    return initialState;
+  });
   const requestRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number>(0);
 
@@ -24,8 +32,8 @@ export default function SandboxTools() {
     }
 
     const animate = (time: number) => {
-      // Throttle to 30 FPS (approx 33.3ms per frame)
-      if (time - lastTimeRef.current >= 33.3) {
+      // Throttle to 20 FPS (50ms per frame) to save client rendering power
+      if (time - lastTimeRef.current >= 50) {
         lastTimeRef.current = time;
         
         const currentVariables = useSandboxStore.getState().variables;
@@ -58,13 +66,14 @@ export default function SandboxTools() {
     setPlaying(prev => ({ ...prev, [toolId]: !prev[toolId] }));
   };
 
-  if (tools.length === 0) return null;
+  const visibleTools = tools.filter((t: any) => !t.hidden);
+  if (visibleTools.length === 0) return null;
 
   return (
     <div className={styles.toolsContainer}>
       <h3 className={styles.toolsTitle}>Sandbox Tools</h3>
       <div className={styles.toolsList}>
-        {tools.map((tool) => {
+        {visibleTools.map((tool) => {
           if (tool.type === 'BUTTON') {
             return (
               <div key={tool.id} className={styles.toolItem} style={{ display: 'flex', justifyContent: 'center' }}>

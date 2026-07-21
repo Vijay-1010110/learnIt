@@ -185,7 +185,7 @@ export default async function CourseLandingPage({
             </div>
           </div>
 
-          <p className={`${styles.subtitle} ${styles.courseDesc}`} style={{ margin: '0', textAlign: 'left', fontSize: '1.25rem', lineHeight: '1.6' }}>
+          <p className={`${styles.subtitle} ${styles.courseDesc}`} style={{ margin: '2rem 0 0 0', textAlign: 'left', fontSize: '1.25rem', lineHeight: '1.6' }}>
             {course.description}
           </p>
         </div>
