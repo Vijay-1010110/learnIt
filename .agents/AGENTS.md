@@ -38,3 +38,10 @@ Key points include:
 2. Use modern, conversational vocabulary (Hinglish) instead of archaic words (e.g., use "interactive" directly).
 3. Introduce complex scientific/mathematical terms with their English equivalent in parentheses exactly once per chapter (e.g. `अवकलन (Derivative)`).
 <!-- END:course-creation-rules -->
+
+<!-- BEGIN:learning-philosophy-rules -->
+## Learning Philosophy & Course Design Specification
+CRITICAL RULE: This platform is built upon a very specific teaching philosophy. Before you create, edit, or propose any educational content (courses, chapters, lessons, slides, interactive sandboxes, quizzes, or scripts), you MUST first read `docs/learning_philosophy.md`.
+1. You must apply these core principles (e.g. Curiosity Before Information, Reality Before Mathematics, Visual Thinking) in every piece of content.
+2. If you are generating a slide or lesson, verify that it adheres to the "LearnIt Explanation Framework" and the "Slide Design Principles" before presenting it to the user.
+<!-- END:learning-philosophy-rules -->

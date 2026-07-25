@@ -26,7 +26,7 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
   const user = await prisma.user.findUnique({ where: { id: session.userId } });
   
   if (!user) {
-    redirect('/login');
+    redirect('/api/auth/logout');
   }
   
   const profile = await prisma.userProfile.upsert({

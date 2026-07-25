@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { updateStudentProfile } from '@/actions/student';
 import { User, Image as ImageIcon } from 'lucide-react';
 import DevicePreferences from './DevicePreferences';
+import SoundPreferences from './SoundPreferences';
 
 export default async function StudentSettingsPage() {
   const session = await getUserSession();
@@ -14,7 +15,7 @@ export default async function StudentSettingsPage() {
     include: { profile: true }
   });
 
-  if (!user) redirect('/login');
+  if (!user) redirect('/api/auth/logout');
 
   return (
     <div style={{ maxWidth: '800px' }}>
@@ -69,6 +70,7 @@ export default async function StudentSettingsPage() {
       </div>
 
       <DevicePreferences />
+      <SoundPreferences />
 
       <h2 style={{ fontSize: '1.5rem', marginTop: '3rem', marginBottom: '1.5rem' }}>Membership</h2>
       <div className="card" style={{ padding: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderLeft: user.profile?.subscriptionStatus === 'ACTIVE' ? '4px solid #f59e0b' : '4px solid #52525b' }}>

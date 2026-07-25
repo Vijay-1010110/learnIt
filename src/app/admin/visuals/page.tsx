@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/db';
+import { prisma } from '@/lib/prisma';
 import styles from '../admin.module.css';
 
 export const dynamic = 'force-dynamic';

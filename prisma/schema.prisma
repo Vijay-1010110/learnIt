@@ -22,33 +22,34 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
   isBlocked    Boolean  @default(false)
-  
-  profile                 UserProfile?
-  enrollments             Enrollment[]
-  instructorApplications  InstructorApplication[]
-  transactions            Transaction[]
-  achievements            UserAchievement[]
+
+  profile                UserProfile?
+  enrollments            Enrollment[]
+  instructorApplications InstructorApplication[]
+  transactions           Transaction[]
+  achievements           UserAchievement[]
 }
 
 model UserProfile {
-  id                  String   @id @default(uuid())
-  userId              String   @unique
-  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  
-  avatarUrl           String?
-  bio                 String?
-  timezone            String?
-  
-  globalLearningScore Int      @default(0)
-  streakDays          Int      @default(0)
+  id     String @id @default(uuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  avatarUrl String?
+  bio       String?
+  timezone  String?
+
+  globalLearningScore Int       @default(0)
+  streakDays          Int       @default(0)
+  knowledgeLevel      Int       @default(0) // Ranges 0-10, determines if content can be skipped
   lastActivityDate    DateTime?
 
-  subscriptionStatus  String   @default("NONE") // NONE, ACTIVE, CANCELED
+  subscriptionStatus   String    @default("NONE") // NONE, ACTIVE, CANCELED
   stripeSubscriptionId String?
-  currentPeriodEnd    DateTime?
+  currentPeriodEnd     DateTime?
 
-  createdAt           DateTime @default(now())
-  updatedAt           DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Instructor {
@@ -59,8 +60,8 @@ model Instructor {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
   isBlocked    Boolean  @default(false)
-  
-  profile                 InstructorProfile?
+
+  profile         InstructorProfile?
   authoredCourses Course[]             @relation("CourseAuthor")
   publishRequests PublishRequest[]
   courseLogs      CourseLog[]
@@ -70,19 +71,19 @@ model Instructor {
 }
 
 model InstructorProfile {
-  id                    String   @id @default(uuid())
-  instructorId          String   @unique
-  instructor            Instructor @relation(fields: [instructorId], references: [id], onDelete: Cascade)
-  
-  avatarUrl             String?
-  bio                   String?
-  expertiseArea         String?
-  
-  localRepoAccessPoint  String?
-  permissionsJson       String   @default("{}") // Store granular permissions
+  id           String     @id @default(uuid())
+  instructorId String     @unique
+  instructor   Instructor @relation(fields: [instructorId], references: [id], onDelete: Cascade)
 
-  createdAt             DateTime @default(now())
-  updatedAt             DateTime @updatedAt
+  avatarUrl     String?
+  bio           String?
+  expertiseArea String?
+
+  localRepoAccessPoint String?
+  permissionsJson      String  @default("{}") // Store granular permissions
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model SuperAdmin {
@@ -92,8 +93,8 @@ model SuperAdmin {
   name         String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
-  
-  auditLogs    SecurityAuditLog[]
+
+  auditLogs SecurityAuditLog[]
 }
 
 model InstructorApplication {
@@ -104,7 +105,7 @@ model InstructorApplication {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 // ---------------------------------------------------------
@@ -112,49 +113,77 @@ model InstructorApplication {
 // ---------------------------------------------------------
 
 model Roadmap {
-  id              String    @id @default(uuid())
-  title           String
-  description     String
-  order           Int       @default(0)
-  createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @updatedAt
-  
-  courses         Course[]
+  id                 String         @id @default(uuid())
+  title              String
+  description        String
+  order              Int            @default(0)
+  language           String         @default("en")
+  translationGroupId String?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  levels             RoadmapLevel[]
+}
+
+model RoadmapLevel {
+  id                 String @id @default(uuid())
+  roadmapId          String
+  title              String
+  order              Int    @default(0)
+  language           String @default("en")
+  translationGroupId String?
+
+  roadmap Roadmap         @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  courses RoadmapCourse[]
+}
+
+model RoadmapCourse {
+  levelId  String
+  courseId String
+  order    Int    @default(0)
+
+  level  RoadmapLevel @relation(fields: [levelId], references: [id], onDelete: Cascade)
+  course Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@id([levelId, courseId])
 }
 
 model Course {
-  id              String    @id @default(uuid())
-  title           String
-  description     String
-  language        String    @default("en")
-  order           Int       @default(0)
-  
-  roadmapId       String?
-  roadmap         Roadmap?  @relation(fields: [roadmapId], references: [id])
-  
-  // Repository Mechanics
-  status          String    @default("DRAFT") // DRAFT, IN_REVIEW, PUBLISHED, TRASHED
-  authorId        String
-  author          Instructor @relation("CourseAuthor", fields: [authorId], references: [id])
-  parentCourseId  String?   // Used when an admin "pulls" a public course
-  
-  // Monetization
-  pricingType     String    @default("FREE") // FREE, PAID
-  price           Float     @default(0.00)
-  hasFreeTrial    Boolean   @default(false)
-  
-  // Admin Metadata & Tracking
-  adminNotes      String?   // Private scratchpad
-  todoList        String    @default("[]") // Stored as JSON string array
-  totalChapters   Int       @default(0) // Cached for UI
-  totalLessons    Int       @default(0) // Cached for UI
-  views           Int       @default(0) // Analytics: Total course views
-  completions     Int       @default(0) // Analytics: Total lessons completed
-  metadata        String    @default("{}") // Scalable JSON for custom attributes
+  id          String @id @default(uuid())
+  title       String
+  description String
+  language    String @default("en")
+  translationGroupId String?
+  order       Int    @default(0)
 
-  createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @updatedAt
-  deletedAt       DateTime? // Recycle Bin
+  roadmapCourses RoadmapCourse[]
+
+  // Repository Mechanics
+  status         String     @default("DRAFT") // DRAFT, IN_REVIEW, PUBLISHED, TRASHED
+  authorId       String
+  author         Instructor @relation("CourseAuthor", fields: [authorId], references: [id])
+  parentCourseId String? // Used when an admin "pulls" a public course
+
+  // Monetization
+  pricingType  String  @default("FREE") // FREE, PAID
+  price        Float   @default(0.00)
+  hasFreeTrial Boolean @default(false)
+
+  // Smart Content Skipping
+  isSkippable     Boolean @default(false)
+  difficultyLevel Int     @default(0)
+
+  // Admin Metadata & Tracking
+  adminNotes    String? // Private scratchpad
+  todoList      String  @default("[]") // Stored as JSON string array
+  totalChapters Int     @default(0) // Cached for UI
+  totalLessons  Int     @default(0) // Cached for UI
+  views         Int     @default(0) // Analytics: Total course views
+  completions   Int     @default(0) // Analytics: Total lessons completed
+  metadata      String  @default("{}") // Scalable JSON for custom attributes
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime? // Recycle Bin
 
   chapters        Chapter[]
   enrollments     Enrollment[]
@@ -164,56 +193,70 @@ model Course {
 }
 
 model Chapter {
-  id          String    @id @default(uuid())
-  title       String
-  order       Int       @default(0)
-  courseId    String
-  course      Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  
-  lessons     Lesson[]
+  id       String @id @default(uuid())
+  title    String
+  order    Int    @default(0)
+  courseId String
+  translationGroupId String?
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  // Smart Content Skipping
+  isSkippable     Boolean @default(false)
+  difficultyLevel Int     @default(0)
+
+  lessons Lesson[]
 }
 
 model Lesson {
-  id          String    @id @default(uuid())
-  title       String
-  order       Int       @default(0)
-  chapterId   String
-  chapter     Chapter   @relation(fields: [chapterId], references: [id], onDelete: Cascade)
-  
-  slides      Slide[]
+  id        String  @id @default(uuid())
+  title     String
+  order     Int     @default(0)
+  chapterId String
+  translationGroupId String?
+  chapter   Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  // Smart Content Skipping
+  isSkippable     Boolean @default(false)
+  difficultyLevel Int     @default(0)
+
+  slides Slide[]
 }
 
 model Slide {
-  id                String   @id @default(uuid())
-  title             String
-  content           String   @default("")
-  order             Int      @default(0)
-  
-  // Free Trial Gate
-  isPreview         Boolean  @default(false) 
+  id      String @id @default(uuid())
+  title   String
+  content String @default("")
+  order   Int    @default(0)
 
-  lessonId          String
-  lesson            Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
-  
+  // Free Trial Gate
+  isPreview Boolean @default(false)
+
+  // Smart Content Skipping
+  isSkippable     Boolean @default(false)
+  difficultyLevel Int     @default(0)
+
+  lessonId String
+  lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
   // This JSON field powers the Sandbox Game Engine
   // It stores playgroundType, variables[], tools[]
-  sandboxConfigJson String   
-  
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+  sandboxConfigJson String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Enrollment {
-  id        String   @id @default(uuid())
-  userId    String
-  courseId  String
-  status                String   @default("ACTIVE") // ACTIVE, EXPIRED, REFUNDED
-  progress              String   @default("{}") // Store lesson completion data as JSON string
-  lastAccessedLessonId  String?  // Track where the student left off
-  
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  
+  id                   String  @id @default(uuid())
+  userId               String
+  courseId             String
+  status               String  @default("ACTIVE") // ACTIVE, EXPIRED, REFUNDED
+  progress             String  @default("{}") // Store lesson completion data as JSON string
+  lastAccessedLessonId String? // Track where the student left off
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -221,29 +264,29 @@ model Enrollment {
 }
 
 model PublishRequest {
-  id            String   @id @default(uuid())
+  id            String  @id @default(uuid())
   courseId      String
   requestedById String
-  status        String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  status        String  @default("PENDING") // PENDING, APPROVED, REJECTED
   comments      String?
-  
-  course        Course     @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  requestedBy   Instructor @relation(fields: [requestedById], references: [id], onDelete: Cascade)
 
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  course      Course     @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  requestedBy Instructor @relation(fields: [requestedById], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model CourseLog {
   id        String   @id @default(uuid())
   courseId  String
   userId    String
-  action    String   // e.g., PUSH, PULL, UPDATE_LESSON, CREATE_CHAPTER
-  details   String?  // Optional extra context or JSON payload
+  action    String // e.g., PUSH, PULL, UPDATE_LESSON, CREATE_CHAPTER
+  details   String? // Optional extra context or JSON payload
   createdAt DateTime @default(now())
 
-  course    Course     @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  user      Instructor @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course     @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  user   Instructor @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model AdminSupportTicket {
@@ -255,20 +298,20 @@ model AdminSupportTicket {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  admin     Instructor @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  admin Instructor @relation(fields: [adminId], references: [id], onDelete: Cascade)
 }
 
 model AdminTask {
-  id           String   @id @default(uuid())
-  title        String
-  description  String
-  status       String   @default("PENDING") // PENDING, IN_PROGRESS, COMPLETED
-  
+  id          String @id @default(uuid())
+  title       String
+  description String
+  status      String @default("PENDING") // PENDING, IN_PROGRESS, COMPLETED
+
   assignedToId String
   assignedTo   Instructor @relation(fields: [assignedToId], references: [id], onDelete: Cascade)
-  
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 // ---------------------------------------------------------
@@ -276,55 +319,55 @@ model AdminTask {
 // ---------------------------------------------------------
 
 model Transaction {
-  id          String   @id @default(uuid())
-  userId      String
-  courseId    String
-  amount      Float
-  currency    String   @default("USD")
-  status      String   @default("COMPLETED") // COMPLETED, REFUNDED
-  
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  id       String @id @default(uuid())
+  userId   String
+  courseId String
+  amount   Float
+  currency String @default("USD")
+  status   String @default("COMPLETED") // COMPLETED, REFUNDED
 
-  ledgers     Ledger[]
-  
-  createdAt   DateTime @default(now())
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  ledgers Ledger[]
+
+  createdAt DateTime @default(now())
 }
 
 model Affiliate {
-  id              String   @id @default(uuid())
-  name            String
-  email           String   @unique
-  referralCode    String   @unique
-  commissionRate  Float    @default(0.15) // 15% default
-  
-  ledgers         Ledger[]
+  id             String @id @default(uuid())
+  name           String
+  email          String @unique
+  referralCode   String @unique
+  commissionRate Float  @default(0.15) // 15% default
 
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  ledgers Ledger[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Ledger {
-  id              String   @id @default(uuid())
-  transactionId   String
-  
+  id            String @id @default(uuid())
+  transactionId String
+
   // Who is getting this cut? 
   // e.g. "PLATFORM", "INSTRUCTOR", "AFFILIATE"
-  recipientType   String   
-  
-  // Nullable IDs depending on recipientType
-  instructorId    String?
-  affiliateId     String?
-  
-  amount          Float
-  status          String   @default("PENDING") // PENDING, PAID, REFUNDED
-  
-  transaction     Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
-  instructor      Instructor? @relation(fields: [instructorId], references: [id], onDelete: Cascade)
-  affiliate       Affiliate?  @relation(fields: [affiliateId], references: [id], onDelete: Cascade)
+  recipientType String
 
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  // Nullable IDs depending on recipientType
+  instructorId String?
+  affiliateId  String?
+
+  amount Float
+  status String @default("PENDING") // PENDING, PAID, REFUNDED
+
+  transaction Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  instructor  Instructor? @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+  affiliate   Affiliate?  @relation(fields: [affiliateId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 // ---------------------------------------------------------
@@ -332,16 +375,16 @@ model Ledger {
 // ---------------------------------------------------------
 
 model SecurityAuditLog {
-  id            String   @id @default(uuid())
-  superAdminId  String
-  action        String
-  targetId      String?  // The ID of the User, Instructor, or Ledger being affected
-  details       String?  // JSON payload of changes
-  ipAddress     String?
-  
-  superAdmin    SuperAdmin @relation(fields: [superAdminId], references: [id])
-  
-  createdAt     DateTime @default(now())
+  id           String  @id @default(uuid())
+  superAdminId String
+  action       String
+  targetId     String? // The ID of the User, Instructor, or Ledger being affected
+  details      String? // JSON payload of changes
+  ipAddress    String?
+
+  superAdmin SuperAdmin @relation(fields: [superAdminId], references: [id])
+
+  createdAt DateTime @default(now())
 }
 
 // ---------------------------------------------------------
@@ -349,27 +392,27 @@ model SecurityAuditLog {
 // ---------------------------------------------------------
 
 model Achievement {
-  id          String   @id @default(uuid())
+  id          String  @id @default(uuid())
   title       String
   description String
-  iconUrl     String?  // URL or Lucide icon name
-  criteria    String   // JSON or string identifier for unlock logic
-  
-  users       UserAchievement[]
-  
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  iconUrl     String? // URL or Lucide icon name
+  criteria    String // JSON or string identifier for unlock logic
+
+  users UserAchievement[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model UserAchievement {
-  id            String   @id @default(uuid())
+  id            String @id @default(uuid())
   userId        String
   achievementId String
-  
-  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
-  
-  unlockedAt    DateTime @default(now())
-  
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  unlockedAt DateTime @default(now())
+
   @@unique([userId, achievementId])
 }

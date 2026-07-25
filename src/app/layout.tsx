@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { I18nProvider } from "@/components/i18n/I18nProvider";
@@ -8,6 +9,7 @@ import Link from "next/link";
 import { getUserSession } from "@/lib/auth";
 import GlobalShell from "@/components/GlobalShell";
 import { checkProStatus } from "@/lib/subscription";
+import GlobalAudioPlayer from "@/components/audio/GlobalAudioPlayer";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -36,7 +38,11 @@ export default async function RootLayout({
   return (
     <html lang={localeCookie} suppressHydrationWarning>
       <head>
-        <script
+      </head>
+      <body className={inter.className}>
+        <Script
+          id="theme-initializer"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
@@ -52,10 +58,9 @@ export default async function RootLayout({
             `,
           }}
         />
-      </head>
-      <body className={inter.className}>
         <I18nProvider initialLocale={localeCookie as 'en' | 'es' | 'hi'}>
           <GlobalShell session={session} isPro={isPro}>
+            <GlobalAudioPlayer />
             {children}
           </GlobalShell>
         </I18nProvider>

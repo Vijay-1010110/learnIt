@@ -61,7 +61,11 @@ This is what mathematics does every day. It helps us describe the world precisel
       title: 'Examples in Reality',
       order: 2,
       isPreview: true,
-      sandboxConfigJson: '{"playgroundType": "SVG_SCENE", "variables": [], "objects": [], "message": "Pending DIAGRAM_REVEAL engine upgrade (See request_prompt_CH1_L2.md)"}',
+      sandboxConfigJson: JSON.stringify({
+        playgroundType: "BAKED_ANIMATION",
+        mediaUrl: "/assets/interactives/real_world_examples.jpg",
+        playbackOptions: { loop: false, showControls: false }
+      }),
       content: `### Example 1 — Easy
 A pencil.
 - **Property:** Length
@@ -117,38 +121,64 @@ Which property do you think is the most useful, and why?`
       title: 'Quick Check',
       order: 5,
       isPreview: true,
-      sandboxConfigJson: '{"playgroundType": "QUIZ"}', // Placeholder until QUIZ or CLASSIFICATION is ready
-      content: `### Question 1
-Which of the following is an object?
-- [ ] Speed
-- [x] Bicycle
-- [ ] 30 km/h
-- [ ] Height
-
-### Question 2
-Which of the following is a property?
-- [ ] 5 kg
-- [x] Temperature
-- [ ] Tree
-- [ ] 15 m
-
-### Question 3
-Which of the following is a quantity?
-- [ ] Distance
-- [ ] Apple
-- [x] 250 m
-- [ ] Bottle
-
-### Question 4
-Complete the sequence: Object ↓ \_\_\_\_\_\_\_\_ ↓ Quantity
-- [x] Property
-- [ ] Concept
-- [ ] Measurement
-
-### Question 5
-True or False: A number always has meaning, even without describing something.
-- [ ] True
-- [x] False`
+      sandboxConfigJson: JSON.stringify({
+        playgroundType: "QUIZ",
+        quizzes: [
+          {
+            id: "q1",
+            type: "MULTIPLE_CHOICE",
+            question: "Which of the following is an **object**?",
+            options: [
+              { id: "o1", text: "Speed", isCorrect: false, explanation: "Speed is a property, not a physical object." },
+              { id: "o2", text: "Bicycle", isCorrect: true, explanation: "Correct! A bicycle is a physical object that exists." },
+              { id: "o3", text: "30 km/h", isCorrect: false, explanation: "30 km/h is a quantity describing speed." },
+              { id: "o4", text: "Height", isCorrect: false, explanation: "Height is a property you measure, not the object itself." }
+            ]
+          },
+          {
+            id: "q2",
+            type: "MULTIPLE_CHOICE",
+            question: "Which of the following is a **property**?",
+            options: [
+              { id: "o1", text: "5 kg", isCorrect: false, explanation: "This is a quantity (a number and a unit)." },
+              { id: "o2", text: "Temperature", isCorrect: true, explanation: "Correct! Temperature is a measurable characteristic of an object." },
+              { id: "o3", text: "Tree", isCorrect: false, explanation: "A tree is a physical object." },
+              { id: "o4", text: "15 m", isCorrect: false, explanation: "This is a quantity (a number and a unit)." }
+            ]
+          },
+          {
+            id: "q3",
+            type: "MULTIPLE_CHOICE",
+            question: "Which of the following is a **quantity**?",
+            options: [
+              { id: "o1", text: "Distance", isCorrect: false, explanation: "Distance is a property, not a specific amount." },
+              { id: "o2", text: "Apple", isCorrect: false, explanation: "An apple is an object." },
+              { id: "o3", text: "250 m", isCorrect: true, explanation: "Correct! 250 m gives a specific measurable value." },
+              { id: "o4", text: "Bottle", isCorrect: false, explanation: "A bottle is an object." }
+            ]
+          },
+          {
+            id: "q4",
+            type: "MULTIPLE_CHOICE",
+            question: "Complete the sequence: `Object ➔ ________ ➔ Quantity`",
+            options: [
+              { id: "o1", text: "Property", isCorrect: true, explanation: "Correct! We measure a property of an object to get a quantity." },
+              { id: "o2", text: "Concept", isCorrect: false, explanation: "We need a measurable characteristic." },
+              { id: "o3", text: "Measurement", isCorrect: false, explanation: "Measurement is the action, Property is the characteristic." }
+            ]
+          },
+          {
+            id: "q5",
+            type: "MULTIPLE_CHOICE",
+            question: "True or False: A number always has physical meaning, even without describing a property of an object.",
+            options: [
+              { id: "o1", text: "True", isCorrect: false, explanation: "A naked number (like '5') doesn't mean anything in physics until you attach it to a property (like '5 meters')." },
+              { id: "o2", text: "False", isCorrect: true, explanation: "Correct! In the real world, a quantity only makes sense when attached to a property of an object." }
+            ]
+          }
+        ]
+      }),
+      content: `Answer the questions on the interactive panel to check your understanding.`
     },
     {
       title: 'The Takeaway',
@@ -169,7 +199,24 @@ Variables, equations, graphs, functions, and even calculus are all ways of worki
       title: 'Interactive Activity',
       order: 7,
       isPreview: false,
-      sandboxConfigJson: '{"playgroundType": "CLASSIFICATION", "message": "Pending CLASSIFICATION engine upgrade (See request_prompt_CH1_L2.md)"}',
+      sandboxConfigJson: JSON.stringify({
+        playgroundType: "CLASSIFICATION",
+        categories: ["Object", "Property", "Quantity"],
+        items: [
+          { id: "c1", text: "Apple", targetCategory: "Object" },
+          { id: "c2", text: "Temperature", targetCategory: "Property" },
+          { id: "c3", text: "25°C", targetCategory: "Quantity" },
+          { id: "c4", text: "Car", targetCategory: "Object" },
+          { id: "c5", text: "Speed", targetCategory: "Property" },
+          { id: "c6", text: "80 km/h", targetCategory: "Quantity" },
+          { id: "c7", text: "Book", targetCategory: "Object" },
+          { id: "c8", text: "Mass", targetCategory: "Property" },
+          { id: "c9", text: "500 g", targetCategory: "Quantity" },
+          { id: "c10", text: "Tree", targetCategory: "Object" },
+          { id: "c11", text: "Height", targetCategory: "Property" },
+          { id: "c12", text: "12 m", targetCategory: "Quantity" }
+        ]
+      }),
       content: `*A drag-and-drop interactive activity will appear here once the core sandbox engine is upgraded.*
 
 **Categories:**
@@ -250,7 +297,11 @@ const lesson2Hi = {
       title: 'उदाहरण (Examples)',
       order: 2,
       isPreview: true,
-      sandboxConfigJson: '{"playgroundType": "SVG_SCENE", "variables": [], "objects": [], "message": "Pending DIAGRAM_REVEAL engine upgrade (See request_prompt_CH1_L2.md)"}',
+      sandboxConfigJson: JSON.stringify({
+        playgroundType: "BAKED_ANIMATION",
+        mediaUrl: "/assets/interactives/real_world_examples.jpg",
+        playbackOptions: { loop: false, showControls: false }
+      }),
       content: `### आसान उदाहरण (Easy)
 एक पेंसिल।
 - **गुण:** लंबाई
@@ -306,38 +357,64 @@ const lesson2Hi = {
       title: 'ज्ञान की जांच (Quick Check)',
       order: 5,
       isPreview: true,
-      sandboxConfigJson: '{"playgroundType": "QUIZ"}', // Placeholder until QUIZ or CLASSIFICATION is ready
-      content: `### प्रश्न 1
-निम्नलिखित में से कौन एक वस्तु है?
-- [ ] गति
-- [x] साइकिल
-- [ ] 30 km/h
-- [ ] ऊंचाई
-
-### प्रश्न 2
-निम्नलिखित में से कौन सा एक गुण है?
-- [ ] 5 kg
-- [x] तापमान
-- [ ] पेड़
-- [ ] 15 m
-
-### प्रश्न 3
-निम्नलिखित में से कौन एक मात्रा है?
-- [ ] दूरी
-- [ ] सेब
-- [x] 250 m
-- [ ] बोतल
-
-### प्रश्न 4
-क्रम को पूरा करें: वस्तु ↓ \_\_\_\_\_\_\_\_ ↓ मात्रा
-- [x] गुण
-- [ ] विचार
-- [ ] मापन
-
-### प्रश्न 5
-सही या गलत: किसी चीज का वर्णन किए बिना भी नंबर का हमेशा एक अर्थ होता है।
-- [ ] सही
-- [x] गलत`
+      sandboxConfigJson: JSON.stringify({
+        playgroundType: "QUIZ",
+        quizzes: [
+          {
+            id: "q1",
+            type: "MULTIPLE_CHOICE",
+            question: "निम्नलिखित में से कौन एक **वस्तु (object)** है?",
+            options: [
+              { id: "o1", text: "गति", isCorrect: false, explanation: "गति एक गुण है, कोई भौतिक वस्तु नहीं।" },
+              { id: "o2", text: "साइकिल", isCorrect: true, explanation: "बिल्कुल सही! साइकिल एक भौतिक वस्तु है।" },
+              { id: "o3", text: "30 km/h", isCorrect: false, explanation: "यह गति को दर्शाने वाली एक मात्रा है।" },
+              { id: "o4", text: "ऊंचाई", isCorrect: false, explanation: "ऊंचाई एक गुण है जिसे आप मापते हैं।" }
+            ]
+          },
+          {
+            id: "q2",
+            type: "MULTIPLE_CHOICE",
+            question: "निम्नलिखित में से कौन सा एक **गुण (property)** है?",
+            options: [
+              { id: "o1", text: "5 kg", isCorrect: false, explanation: "यह एक मात्रा है (एक संख्या और एक इकाई)।" },
+              { id: "o2", text: "तापमान", isCorrect: true, explanation: "बिल्कुल सही! तापमान किसी वस्तु का एक मापने योग्य गुण है।" },
+              { id: "o3", text: "पेड़", isCorrect: false, explanation: "पेड़ एक भौतिक वस्तु है।" },
+              { id: "o4", text: "15 m", isCorrect: false, explanation: "यह एक मात्रा है (एक संख्या और एक इकाई)।" }
+            ]
+          },
+          {
+            id: "q3",
+            type: "MULTIPLE_CHOICE",
+            question: "निम्नलिखित में से कौन एक **मात्रा (quantity)** है?",
+            options: [
+              { id: "o1", text: "दूरी", isCorrect: false, explanation: "दूरी एक गुण है, कोई विशिष्ट मात्रा नहीं।" },
+              { id: "o2", text: "सेब", isCorrect: false, explanation: "सेब एक वस्तु है।" },
+              { id: "o3", text: "250 m", isCorrect: true, explanation: "बिल्कुल सही! 250 m एक विशिष्ट मापने योग्य मूल्य देता है।" },
+              { id: "o4", text: "बोतल", isCorrect: false, explanation: "बोतल एक वस्तु है।" }
+            ]
+          },
+          {
+            id: "q4",
+            type: "MULTIPLE_CHOICE",
+            question: "क्रम को पूरा करें: `वस्तु ➔ ________ ➔ मात्रा`",
+            options: [
+              { id: "o1", text: "गुण (Property)", isCorrect: true, explanation: "बिल्कुल सही! हम मात्रा प्राप्त करने के लिए किसी वस्तु के गुण को मापते हैं।" },
+              { id: "o2", text: "विचार (Concept)", isCorrect: false, explanation: "हमें एक मापने योग्य विशेषता की आवश्यकता है।" },
+              { id: "o3", text: "मापन (Measurement)", isCorrect: false, explanation: "मापन क्रिया है, गुण विशेषता है।" }
+            ]
+          },
+          {
+            id: "q5",
+            type: "MULTIPLE_CHOICE",
+            question: "सही या गलत: किसी चीज़ का वर्णन किए बिना भी नंबर का हमेशा एक भौतिक अर्थ होता है।",
+            options: [
+              { id: "o1", text: "सही (True)", isCorrect: false, explanation: "एक अकेला नंबर (जैसे '5') का भौतिक विज्ञान में तब तक कोई मतलब नहीं है जब तक कि आप इसे किसी गुण (जैसे '5 मीटर') से नहीं जोड़ते।" },
+              { id: "o2", text: "गलत (False)", isCorrect: true, explanation: "बिल्कुल सही! वास्तविक दुनिया में, एक मात्रा का अर्थ तभी होता है जब वह किसी वस्तु के गुण से जुड़ी हो।" }
+            ]
+          }
+        ]
+      }),
+      content: `अपनी समझ जांचने के लिए इंटरेक्टिव पैनल पर दिए गए प्रश्नों के उत्तर दें।`
     },
     {
       title: 'निष्कर्ष (Takeaway)',
@@ -358,7 +435,24 @@ const lesson2Hi = {
       title: 'इंटरैक्टिव गतिविधि (Interactive Activity)',
       order: 7,
       isPreview: false,
-      sandboxConfigJson: '{"playgroundType": "CLASSIFICATION", "message": "Pending CLASSIFICATION engine upgrade (See request_prompt_CH1_L2.md)"}',
+      sandboxConfigJson: JSON.stringify({
+        playgroundType: "CLASSIFICATION",
+        categories: ["वस्तु (Object)", "गुण (Property)", "मात्रा (Quantity)"],
+        items: [
+          { id: "c1", text: "सेब (Apple)", targetCategory: "वस्तु (Object)" },
+          { id: "c2", text: "तापमान (Temperature)", targetCategory: "गुण (Property)" },
+          { id: "c3", text: "25°C", targetCategory: "मात्रा (Quantity)" },
+          { id: "c4", text: "कार (Car)", targetCategory: "वस्तु (Object)" },
+          { id: "c5", text: "गति (Speed)", targetCategory: "गुण (Property)" },
+          { id: "c6", text: "80 km/h", targetCategory: "मात्रा (Quantity)" },
+          { id: "c7", text: "किताब (Book)", targetCategory: "वस्तु (Object)" },
+          { id: "c8", text: "द्रव्यमान (Mass)", targetCategory: "गुण (Property)" },
+          { id: "c9", text: "500 g", targetCategory: "मात्रा (Quantity)" },
+          { id: "c10", text: "पेड़ (Tree)", targetCategory: "वस्तु (Object)" },
+          { id: "c11", text: "ऊंचाई (Height)", targetCategory: "गुण (Property)" },
+          { id: "c12", text: "12 m", targetCategory: "मात्रा (Quantity)" }
+        ]
+      }),
       content: `*जब कोर सैंडबॉक्स इंजन अपग्रेड हो जाएगा तो यहां एक ड्रैग-एंड-ड्रॉप इंटरैक्टिव गतिविधि दिखाई देगी।*
 
 **श्रेणियां (Categories):**

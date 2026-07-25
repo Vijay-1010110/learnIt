@@ -62,9 +62,17 @@ async function main() {
       title: 'Foundations of Science',
       description: 'Master the core concepts of math, physics, and computer science.',
       order: 1,
-      courses: {
+      levels: {
         create: [
           {
+            title: 'Level 1: Core Physics',
+            order: 1,
+            courses: {
+              create: [
+                {
+                  order: 1,
+                  course: {
+                    create: {
             title: 'Interactive Mathematics & Physics',
             description: 'Master the fundamental concepts of waves, algebra, and spatial reasoning through interactive play.',
             language: 'en',
@@ -342,6 +350,11 @@ async function main() {
                         }
                       }
                     ]
+                  }
+                }
+              ]
+            }
+                    }
                   }
                 }
               ]

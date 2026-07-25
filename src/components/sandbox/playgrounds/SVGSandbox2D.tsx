@@ -58,6 +58,7 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
           let color = obj.baseColor ?? '#000';
           let frame = 0;
           let opacity = 1;
+          let strokeDashoffset = 0;
 
           obj.bindings?.forEach((binding) => {
             const val = getBindingValue(binding.expression);
@@ -68,22 +69,32 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
               case 'rotation': rotation += val; break;
               case 'frame': frame += val; break;
               case 'opacity': opacity = val; break;
+              case 'strokeDashoffset': strokeDashoffset = val; break;
               case 'color': 
                 // Advanced color math could go here, but for now we'll stick to transforms
                 break;
             }
           });
 
+          // Allow the JSON to define a pivot point for rotation (e.g., center of a wheel)
+          const pivotX = obj.customProps?.cx ?? 0;
+          const pivotY = obj.customProps?.cy ?? 0;
+          const transformOrigin = `${pivotX}px ${pivotY}px`;
+
           return (
             <g 
               key={obj.id} 
               transform={`translate(${x}, ${y}) rotate(${rotation}) scale(${scale})`}
-              style={{ transition: 'transform 0.05s linear' }}
+              style={{ 
+                transition: 'transform 0.05s linear',
+                transformOrigin: transformOrigin
+              }}
             >
               <AssetComponent 
                 color={color} 
                 frame={frame} 
                 opacity={opacity}
+                strokeDashoffset={strokeDashoffset}
                 assetUrl={obj.assetUrl}
                 metaDataUrl={obj.metaDataUrl}
                 {...(obj.customProps || {})} 

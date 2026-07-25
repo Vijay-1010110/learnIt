@@ -16,6 +16,7 @@
 - [x] Setup database and ORM (Supabase/Prisma).
 - [x] Implement course navigation UI.
 - [x] Wire up i18n translations to content database.
+- [x] Upgrade `SVG_SCENE` to support modular custom SVGs (`svgPath`, pivots, dashed lines).
 
 ## Priority Tasks
 1. Prove the "Manim-level" interactive 2D Sandbox architecture via a working prototype.

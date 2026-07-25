@@ -13,10 +13,12 @@ These are the core React components that handle rendering and user interaction b
 | :--- | :--- | :--- | :--- |
 | **`2D_MATH`** | v1 / v2 | 2D Graphing Engine | Renders functions (`f(x)=sin(x)`), points, labels, and adjustable slider variables. |
 | **`3D_PHYSICS`** | v2 | 3D Physics Engine | Uses Three.js to render 3D scenes (e.g., vectors, particles). Supports `responsiveLayout`. |
-| **`SVG_SCENE`** | v2 | Interactive Vector Graphics | Animates SVG elements (e.g., gears, cannons) via mathematical bindings to variables. |
+| **`SVG_SCENE`** | v2 | Interactive Vector Graphics | Animates SVG elements (e.g., gears, cannons) via mathematical bindings to variables. Supports `strokeDashoffset` bindings and `cx`/`cy` pivoting. |
 | **`EXPRESSION`** | v1 / v2 | Mathematical Expression Sandbox | Allows users to write and evaluate complex mathematical expressions dynamically. |
-| **`QUIZ`** | v1 | Interactive Quizzes | Overrides graphing tools to present multiple-choice or input-based questions. |
+| **`QUIZ`** | v2 | Interactive Quizzes | Overrides graphing tools to present multiple-choice or input-based questions. Supports pagination via a `config.quizzes` array, triggering confetti upon full completion. |
 | **`BAKED_ANIMATION`**| v3 | Media Player & Interactive Zones | Renders WebM, MP4, GIF, or SVG files. Supports **Interactive Click Zones** for "Observation Challenges" with win states and toast feedback. |
+| **`DRAG_AND_DROP`**| v3 | Virtual Measuring Tools | Renders a central video/image (`mediaUrl`) and provides a tray of draggable tools (e.g., Ruler, Scale). Dropping tools reveals quantitative properties. |
+| **`CLASSIFICATION`**| v3 | Category Sorting Activity | Renders a tray of draggable items and a grid of drop zones. Automatically validates drops based on `targetCategory` and fires success/failure toasts. |
 
 ---
 
@@ -28,6 +30,7 @@ When using the `SVG_SCENE` engine, you can spawn any of the following pre-built 
 - **`ball`**: A simple sphere/ball for physics and kinematics (`x`/`y` position bindings).
 - **`rocket`**: A spaceship graphic for acceleration/thrust visualizations.
 - **`raw_svg` / `custom`**: A fallback component that attempts to render arbitrary SVG strings.
+- **`custom_svg`**: Advanced modular SVG asset. Supports passing a raw `<path d="...">` directly via `customProps.svgPath`. Also supports custom rotation origins (`customProps.cx` and `customProps.cy`) and moving line animations via `strokeDashoffset` bindings.
 
 ---
 

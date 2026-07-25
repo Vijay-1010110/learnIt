@@ -62,6 +62,11 @@ export default async function SuperAdminLayout({
               </Link>
             </li>
             <li>
+              <Link href="/citadel-os-8x9q2/roadmaps" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', color: '#e4e4e7', textDecoration: 'none', borderRadius: '8px', transition: 'all 0.2s ease' }}>
+                <Activity size={18} /> Roadmap Builder
+              </Link>
+            </li>
+            <li>
               <Link href="/citadel-os-8x9q2/tasks" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', color: '#e4e4e7', textDecoration: 'none', borderRadius: '8px', transition: 'all 0.2s ease' }}>
                 <CheckSquare size={18} /> Admin Tasks
               </Link>

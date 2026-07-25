@@ -7,6 +7,7 @@ import Link from 'next/link';
 import confetti from 'canvas-confetti';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { completeLesson } from '@/actions/student';
+import { useAudio } from '@/hooks/useAudio';
 import styles from './LessonPlayer.module.css';
 
 // Minimal type definition based on Prisma schema
@@ -32,6 +33,7 @@ export default function LessonPlayer({ lesson, nextLessonId, alternateLessons = 
   const [isCompleting, setIsCompleting] = useState(false);
   const [showCompletion, setShowCompletion] = useState(false);
   const router = useRouter();
+  const { playComplete } = useAudio();
 
   const slides = lesson.slides;
   const currentSlide = slides[currentIndex];
@@ -54,6 +56,8 @@ export default function LessonPlayer({ lesson, nextLessonId, alternateLessons = 
       } catch (e) {
         // Ignored on web
       }
+
+      playComplete();
 
       // Fire confetti!
       confetti({

@@ -27,6 +27,9 @@ const SVGSandbox2D = dynamic(() => import('@/components/sandbox/playgrounds/SVGS
 const QuizEngine = dynamic(() => import('@/components/sandbox/playgrounds/QuizEngine'), { ssr: false, loading: EngineLoader });
 const ExpressionSandbox = dynamic(() => import('@/components/sandbox/playgrounds/ExpressionSandbox'), { ssr: false, loading: EngineLoader });
 const BakedAnimationSandbox = dynamic(() => import('@/components/sandbox/playgrounds/BakedAnimationSandbox'), { ssr: false, loading: EngineLoader });
+const DiagramRevealSandbox = dynamic(() => import('@/components/sandbox/playgrounds/DiagramRevealSandbox'), { ssr: false, loading: EngineLoader });
+const DragAndDropSandbox = dynamic(() => import('@/components/sandbox/playgrounds/DragAndDropSandbox'), { ssr: false, loading: EngineLoader });
+const ClassificationSandbox = dynamic(() => import('@/components/sandbox/playgrounds/ClassificationSandbox'), { ssr: false, loading: EngineLoader });
 const SandboxTools = dynamic(() => import('@/components/sandbox/SandboxTools'), { ssr: false });
 
 export default function DynamicSandboxLoader({ configJson }: { configJson: string }) {
@@ -102,6 +105,9 @@ export default function DynamicSandboxLoader({ configJson }: { configJson: strin
       {engineType === '3D_PHYSICS' && <PhysicsGraph3D />}
       {engineType === 'SVG_SCENE' && <SVGSandbox2D config={config} />}
       {engineType === 'BAKED_ANIMATION' && <BakedAnimationSandbox config={config} />}
+      {engineType === 'DIAGRAM_REVEAL' && <DiagramRevealSandbox config={config} />}
+      {engineType === 'DRAG_AND_DROP' && <DragAndDropSandbox config={config} />}
+      {engineType === 'CLASSIFICATION' && <ClassificationSandbox config={config} />}
       
       <SandboxTools />
     </div>
