@@ -1,8 +1,10 @@
 'use client';
 import { useTranslation } from './I18nProvider';
+import { useRouter } from 'next/navigation';
 
 export default function LanguageSwitcher() {
   const { locale, setLocale } = useTranslation();
+  const router = useRouter();
 
   return (
     <select 
@@ -11,8 +13,8 @@ export default function LanguageSwitcher() {
         const newLocale = e.target.value as 'en' | 'es' | 'hi';
         setLocale(newLocale);
         document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000`;
-        // Hard refresh to ensure server components re-fetch translated data
-        window.location.reload();
+        // Use Next.js router to refresh server components with the new cookie
+        router.refresh();
       }}
       style={{
         padding: '0.5rem',

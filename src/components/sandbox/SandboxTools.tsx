@@ -23,6 +23,21 @@ export default function SandboxTools() {
   const requestRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number>(0);
 
+  // Sync autoPlay if tools array updates asynchronously after component mount
+  useEffect(() => {
+    setPlaying(prev => {
+      const next = { ...prev };
+      let changed = false;
+      tools.forEach(t => {
+        if (t.type === 'PLAYBACK' && (t as any).autoPlay && next[t.id] === undefined) {
+          next[t.id] = true;
+          changed = true;
+        }
+      });
+      return changed ? next : prev;
+    });
+  }, [tools]);
+
   useEffect(() => {
     const activeTools = tools.filter(t => t.type === 'PLAYBACK' && playing[t.id]);
     
@@ -32,26 +47,31 @@ export default function SandboxTools() {
     }
 
     const animate = (time: number) => {
-      // Throttle to 20 FPS (50ms per frame) to save client rendering power
-      if (time - lastTimeRef.current >= 50) {
-        lastTimeRef.current = time;
-        
-        const currentVariables = useSandboxStore.getState().variables;
-        const setVar = useSandboxStore.getState().setVariable;
-        const updates: Record<string, number> = {};
-        
-        activeTools.forEach(tool => {
-           if (!tool.targetVariableId) return;
-           const v = currentVariables[tool.targetVariableId];
-           if (v) {
-              let nextVal = Number(v.value) + (tool.speed || 0.1);
-              if (v.max !== undefined && nextVal > v.max) nextVal = v.min !== undefined ? v.min : 0; // Loop back
-              updates[tool.targetVariableId] = nextVal;
-           }
-        });
+      if (lastTimeRef.current === 0) lastTimeRef.current = time;
+      const deltaTime = time - lastTimeRef.current;
+      lastTimeRef.current = time;
+      
+      const currentVariables = useSandboxStore.getState().variables;
+      const setVar = useSandboxStore.getState().setVariable;
+      const updates: Record<string, number> = {};
+      
+      activeTools.forEach(tool => {
+         if (!tool.targetVariableId) return;
+         const v = currentVariables[tool.targetVariableId];
+         if (v) {
+            // tool.speed is historically "units per 50ms" (20fps). 
+            // So units per second = tool.speed * 20
+            const speedPerSecond = (tool.speed || 0.1) * 20;
+            const deltaVal = speedPerSecond * (deltaTime / 1000);
+            
+            let nextVal = Number(v.value) + deltaVal;
+            if (v.max !== undefined && nextVal >= v.max) nextVal = v.min !== undefined ? v.min : 0; // Loop back
+            updates[tool.targetVariableId] = nextVal;
+         }
+      });
 
-        Object.entries(updates).forEach(([id, val]) => setVar(id, val));
-      }
+      Object.entries(updates).forEach(([id, val]) => setVar(id, val));
+      
       requestRef.current = requestAnimationFrame(animate);
     };
 

@@ -44,8 +44,8 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
   const flexStr = config.layout?.width === '100%' ? '1 1 100%' : '1 1 50%';
 
   return (
-    <div className="svg-sandbox-container" style={{ flex: flexStr, minHeight: '300px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-      <svg width="100%" height="100%" viewBox={viewBox} style={{ overflow: 'visible' }}>
+    <div className="svg-sandbox-container" style={{ flex: flexStr, minHeight: '300px', display: 'flex', justifyContent: 'center', alignItems: 'flex-start' }}>
+      <svg width="100%" height="auto" viewBox={viewBox} preserveAspectRatio="xMidYMin meet" style={{ overflow: 'visible' }}>
         {config.objects?.map((obj) => {
           const AssetComponent = AssetMap[obj.assetType];
           if (!AssetComponent) return null;
@@ -84,12 +84,11 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
           return (
             <g 
               key={obj.id} 
-              transform={`translate(${x}, ${y}) rotate(${rotation}) scale(${scale})`}
-              style={{ 
-                transition: 'transform 0.05s linear',
-                transformOrigin: transformOrigin
-              }}
+              transform={`translate(${x}, ${y}) scale(${scale})`}
             >
+              <g
+                transform={`translate(${pivotX}, ${pivotY}) rotate(${rotation}) translate(-${pivotX}, -${pivotY})`}
+              >
               <AssetComponent 
                 color={color} 
                 frame={frame} 
@@ -99,6 +98,7 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
                 metaDataUrl={obj.metaDataUrl}
                 {...(obj.customProps || {})} 
               />
+              </g>
             </g>
           );
         })}

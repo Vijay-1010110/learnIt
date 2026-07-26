@@ -463,6 +463,9 @@
 }
 
 .roadmapHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
   margin-bottom: 2rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
@@ -506,8 +509,6 @@
 }
 
 .levelColumn {
-  min-width: 300px;
-  max-width: 350px;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -539,11 +540,13 @@
 
 .levelCourses {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  flex-direction: row;
+  gap: 1.5rem;
 }
 
 .courseSquareCard {
+  width: 300px;
+  min-width: 300px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(139, 92, 246, 0.3);
   border-radius: 16px;
@@ -636,5 +639,161 @@
   font-weight: 800;
   margin: 6rem 0 3rem 0;
   color: #e2e8f0;
+}
+
+.scrollButtons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.scrollBtn {
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: #c4b5fd;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.scrollBtn:hover {
+  background: rgba(139, 92, 246, 0.3);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+@media (max-width: 900px) {
+  .roadmapsContainer {
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .roadmapSwimlane {
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .roadmapHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0;
+    margin-bottom: 1rem;
+    border-bottom: none;
+  }
+
+  .roadmapTitle {
+    font-size: 1.5rem;
+  }
+
+  .roadmapDescription {
+    font-size: 0.9rem;
+  }
+
+  .scrollButtons {
+    display: none;
+  }
+
+  .swimlaneScroll {
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow-x: hidden;
+    padding-bottom: 0;
+  }
+
+  .levelColumn {
+    padding: 0;
+    background: transparent;
+    border: none;
+  }
+
+  .levelTitle {
+    padding: 0;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .levelCourses {
+    display: flex;
+    flex-direction: column; /* Stack vertically on mobile! */
+    gap: 0.75rem;
+    padding: 0;
+  }
+
+  /* Redesign Course Card to be a compact horizontal strip on mobile */
+  .courseSquareCard {
+    width: 100%;
+    min-width: unset;
+    padding: 1rem;
+    border-radius: 12px;
+    flex-direction: column; /* Keep column but compact */
+    height: auto;
+  }
+
+  .courseSquareHeader {
+    margin-bottom: 0.5rem;
+  }
+
+  .courseIconWrap {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .courseIconWrap svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .courseSquareTitle {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .courseSquareDesc {
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+    -webkit-line-clamp: 2; /* Ensure it truncates tightly */
+  }
+
+  .courseSquareFooter {
+    padding-top: 0.5rem;
+  }
+
+  /* Standalone Card Mobile */
+  .card {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+  .courseTitle {
+    font-size: 1.25rem;
+    margin: 1rem 0 0.5rem 0;
+  }
+  .courseDesc {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  .priceTag {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    top: 1rem;
+    right: 1rem;
+  }
+
+  /* Lesson Card Mobile Redesign */
+  .lessonCard {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+  }
+  
+  /* Target the title inside the lesson card */
+  .lessonCard div[style*="fontSize: '1.05rem'"] {
+    font-size: 0.95rem !important;
+  }
 }
 

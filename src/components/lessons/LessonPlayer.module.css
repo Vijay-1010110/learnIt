@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  padding-bottom: 100px;
+  padding-bottom: 0;
 }
 
 .header {
@@ -35,6 +35,8 @@
   font-weight: 600;
   font-size: 0.95rem;
   transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .closeButton:hover {
@@ -44,6 +46,8 @@
 
 .headerTitle {
   display: block;
+  min-width: 0;
+  flex: 1;
 }
 
 @media (max-width: 768px) {
@@ -101,7 +105,7 @@
   filter: drop-shadow(0 10px 25px rgba(0,0,0,0.05));
 }
 
-@media (max-width: 992px) {
+@media (max-width: 992px) and (orientation: portrait) {
   .mainContent {
     flex-direction: var(--mcp-mobile-flex-dir, column); /* Stack Theory on top of Sandbox by default */
     margin-top: 1rem;
@@ -123,19 +127,11 @@
 }
 
 .bottomNav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
+  margin-top: 1rem;
+  padding-bottom: 1rem;
   width: 100%;
-  background-color: var(--bg-card);
-  /* Fallback for glassmorphism */
-  background: color-mix(in srgb, var(--bg-card) 85%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border-color);
-  box-shadow: 0 -10px 40px -15px rgba(0,0,0,0.15);
+  position: relative;
   z-index: 50;
-  padding: 1rem 0;
 }
 
 .bottomNavContent {
@@ -143,6 +139,14 @@
   align-items: center;
   justify-content: space-between;
   max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 600px) {
+  .bottomNavContent {
+    padding: 0 1rem;
+  }
 }
 
 .backButton {
@@ -172,5 +176,125 @@
   .continueButton {
     padding: 0.8rem 2rem;
     font-size: 1rem;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .header {
+    padding: 0.5rem 0;
+  }
+  .sandboxPanel {
+    position: relative;
+    top: 0;
+  }
+  .continueButton {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.95rem;
+  }
+  .backButton {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+  .completionModal {
+    padding: 1.5rem 1rem;
+  }
+  .completionEmoji {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  .completionTitle {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .completionText {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+}
+
+.completionModal {
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  padding: 3rem 2rem;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.completionEmoji {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.completionTitle {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.completionText {
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+  font-size: 1.1rem;
+}
+
+.completionButtonGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.completionButton {
+  padding: 1rem;
+  font-size: 1.1rem;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .completionModal {
+    padding: 1.5rem 1rem;
+  }
+  .completionEmoji {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .completionTitle {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .completionText {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+  }
+  .completionButtonGroup {
+    gap: 0.5rem;
+  }
+  .completionButton {
+    padding: 0.8rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .completionModal {
+    padding: 1rem;
+  }
+  .completionEmoji {
+    font-size: 1.5rem;
+    margin-bottom: 0.2rem;
+  }
+  .completionTitle {
+    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+  }
+  .completionText {
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+  }
+  .completionButtonGroup {
+    gap: 0.3rem;
+  }
+  .completionButton {
+    padding: 0.5rem;
+    font-size: 0.9rem;
   }
 }

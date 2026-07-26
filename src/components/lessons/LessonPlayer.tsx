@@ -127,8 +127,8 @@ export default function LessonPlayer({ lesson, nextLessonId, alternateLessons = 
             &larr; <span className={styles.hideMobile}>Back to Course</span>
           </Link>
           <div className={styles.headerTitle}>
-            <h2 style={{ fontSize: '1rem', margin: 0 }}>{lesson.chapter.title}</h2>
-            <p style={{ fontSize: '0.8rem', margin: 0, color: 'var(--text-secondary)' }}>{lesson.title}</p>
+            <h2 style={{ fontSize: '1rem', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{lesson.chapter.title}</h2>
+            <p style={{ fontSize: '0.8rem', margin: 0, color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{lesson.title}</p>
           </div>
         </div>
 
@@ -148,10 +148,10 @@ export default function LessonPlayer({ lesson, nextLessonId, alternateLessons = 
           ))}
         </div>
 
-        <div style={{ flex: 1, textAlign: 'right', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '1rem' }}>
+        <div style={{ flex: 1, textAlign: 'right', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '0.5rem', whiteSpace: 'nowrap', flexShrink: 0 }}>
           {Object.keys(alternateLessons).length > 0 && (
             <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Language:</span>
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }} className={styles.hideMobile}>Language:</span>
               <select 
                 value="current"
                 onChange={(e) => {
@@ -212,7 +212,7 @@ export default function LessonPlayer({ lesson, nextLessonId, alternateLessons = 
 
       {/* Sticky Bottom Navigation Bar */}
       <div className={styles.bottomNav}>
-        <div className={`container ${styles.bottomNavContent}`}>
+        <div className={styles.bottomNavContent}>
           
           <button 
             onClick={handlePrev}
@@ -247,27 +247,25 @@ export default function LessonPlayer({ lesson, nextLessonId, alternateLessons = 
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           backdropFilter: 'blur(5px)'
         }}>
-          <div className="card" style={{ maxWidth: '500px', width: '90%', textAlign: 'center', padding: '3rem 2rem' }}>
-            <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>🎓</div>
-            <h2 style={{ fontSize: '2rem', marginBottom: '1rem' }}>Lesson Completed!</h2>
-            <p style={{ color: 'var(--text-secondary)', marginBottom: '2.5rem', fontSize: '1.1rem' }}>
+          <div className={`card ${styles.completionModal}`}>
+            <div className={styles.completionEmoji}>🎓</div>
+            <h2 className={styles.completionTitle}>Lesson Completed!</h2>
+            <p className={styles.completionText}>
               Great job! You've successfully finished this lesson.
             </p>
             
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div className={styles.completionButtonGroup}>
               {nextLessonId ? (
                 <button 
                   onClick={() => router.push(`/lessons/${nextLessonId}`)}
-                  className="btn btn-primary"
-                  style={{ padding: '1rem', fontSize: '1.1rem', width: '100%' }}
+                  className={`btn btn-primary ${styles.completionButton}`}
                 >
                   Continue to Next Lesson
                 </button>
               ) : (
                 <button 
                   onClick={() => router.push(`/courses/${lesson.chapter.course.id}`)}
-                  className="btn btn-primary"
-                  style={{ padding: '1rem', fontSize: '1.1rem', width: '100%' }}
+                  className={`btn btn-primary ${styles.completionButton}`}
                 >
                   Return to Course
                 </button>
@@ -276,8 +274,8 @@ export default function LessonPlayer({ lesson, nextLessonId, alternateLessons = 
               {nextLessonId && (
                 <button 
                   onClick={() => router.push(`/courses/${lesson.chapter.course.id}`)}
-                  className="btn"
-                  style={{ padding: '1rem', fontSize: '1.1rem', width: '100%', color: 'var(--text-secondary)' }}
+                  className={`btn ${styles.completionButton}`}
+                  style={{ color: 'var(--text-secondary)' }}
                 >
                   Back to Course Syllabus
                 </button>

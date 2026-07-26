@@ -3,8 +3,15 @@ import { cookies } from 'next/headers';
 import Link from 'next/link';
 import styles from './page.module.css';
 import { BookOpen, Layers, Code, Users } from 'lucide-react';
+import RoadmapSwimlane from './RoadmapSwimlane';
 import { getUserSession } from '@/lib/auth';
 import { checkProStatus } from '@/lib/subscription';
+
+import enDict from '@/locales/en.json';
+import hiDict from '@/locales/hi.json';
+import esDict from '@/locales/es.json';
+
+const dictionaries: any = { en: enDict, hi: hiDict, es: esDict };
 
 export default async function PublicCourseCatalog() {
   const session = await getUserSession();
@@ -63,6 +70,9 @@ export default async function PublicCourseCatalog() {
 
   const cookieStore = await cookies();
   const preferredLocale = cookieStore.get('NEXT_LOCALE')?.value || 'en';
+  
+  const dict = dictionaries[preferredLocale] || dictionaries.en;
+  const t = (key: string) => dict.explore?.[key] || key;
 
   // Helper to filter items by localization groups
   function filterByLocale(items: any[]) {
@@ -150,10 +160,10 @@ export default async function PublicCourseCatalog() {
         
         <div className={styles.meta}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Layers size={16} /> {finalChapters} Modules
+            <Layers size={16} /> {finalChapters} {t('modules')}
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <BookOpen size={16} /> {finalLessons} Lessons
+            <BookOpen size={16} /> {finalLessons} {t('lessons')}
           </span>
         </div>
       </Link>
@@ -168,66 +178,23 @@ export default async function PublicCourseCatalog() {
         </div>
       )}
       <header className={styles.hero}>
-        <h1 className={styles.title}>Master the Universe</h1>
+        <h1 className={styles.title}>{t('hero_title')}</h1>
         <p className={styles.subtitle}>
-          Interactive, sandbox-driven courses crafted by top-tier nodes across the network.
+          {t('hero_subtitle')}
         </p>
       </header>
 
       {/* Roadmaps (Swimlanes) */}
       <div className={styles.roadmapsContainer}>
-        {processedRoadmaps.map((roadmap) => (
-          <div key={roadmap.id} className={styles.roadmapSwimlane}>
-            <div className={styles.roadmapHeader}>
-              <h2 className={styles.roadmapTitle}>{roadmap.title}</h2>
-              <p className={styles.roadmapDescription}>{roadmap.description}</p>
-            </div>
-            
-            <div className={styles.swimlaneScroll}>
-              {roadmap.levels.map((level, lvlIdx) => (
-                <div key={level.id} className={styles.levelColumn}>
-                  <h3 className={styles.levelTitle}>
-                    <span className={styles.levelBadge}>Phase {lvlIdx + 1}</span>
-                    {level.title}
-                  </h3>
-                  
-                  <div className={styles.levelCourses}>
-                    {level.courses.map((course: any) => (
-                      <Link href={`/courses/${course.id}`} key={course.id} className={styles.courseSquareCard}>
-                        <div className={styles.courseSquareHeader}>
-                          <div className={styles.courseIconWrap}>
-                            <Code size={20} className={styles.courseIcon} />
-                          </div>
-                          <span className={styles.courseStats}>
-                            <Users size={14} /> {course.views}
-                          </span>
-                        </div>
-                        <h4 className={styles.courseSquareTitle}>{course.title}</h4>
-                        <p className={styles.courseSquareDesc}>{course.description}</p>
-                        
-                        <div className={styles.courseSquareFooter}>
-                          <div className={styles.courseSquareMeta}>
-                            <BookOpen size={14} />
-                            <span>{course.totalChapters} Chapters</span>
-                          </div>
-                          <span className={styles.courseSquarePrice}>
-                            {course.pricingType === 'FREE' ? 'Free' : `$${course.price}`}
-                          </span>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        {processedRoadmaps.map((roadmap: any) => (
+          <RoadmapSwimlane key={roadmap.id} roadmap={roadmap} dict={dict} />
         ))}
       </div>
 
       {/* STANDALONE COURSES SECTION */}
       {processedStandalone.length > 0 && (
         <>
-          <h2 className={styles.sectionHeader}>Standalone Courses</h2>
+          <h2 className={styles.sectionHeader}>{t('standalone')}</h2>
           <div className={styles.grid}>
             {processedStandalone.map(course => renderCourseCard(course, false))}
           </div>
@@ -236,7 +203,7 @@ export default async function PublicCourseCatalog() {
 
       {processedRoadmaps.length === 0 && processedStandalone.length === 0 && (
         <div style={{ textAlign: 'center', padding: '4rem', color: '#a1a1aa' }}>
-          No courses are currently published to the network.
+          {t('no_courses')}
         </div>
       )}
     </div>

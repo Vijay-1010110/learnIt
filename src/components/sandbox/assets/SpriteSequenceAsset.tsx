@@ -39,10 +39,23 @@ export const SpriteSequenceAsset: React.FC<any> = ({ assetUrl, metaDataUrl, fram
   const total = metadata.totalFrames || metadata.frameCount || 1;
   const safeId = assetUrl ? assetUrl.replace(/[^a-zA-Z0-9]/g, '-') : 'sprite';
 
+  const currentFrameObj = metadata.frames?.find((f: any) => f.id === currentFrame);
+  let anchorX = fw / 2;
+  let anchorY = fh / 2;
+
+  if (currentFrameObj) {
+    // If the frame has a baseAnchor or flameAnchor, convert from sprite-sheet space to local space
+    const anchor = currentFrameObj.baseAnchor || currentFrameObj.flameAnchor;
+    if (anchor) {
+      anchorX = anchor.x - (col * fw);
+      anchorY = anchor.y - (row * fh);
+    }
+  }
+
   return (
     <g style={{ opacity: opacity ?? 1, mixBlendMode: metadata.blendMode || 'normal', ...props }}>
-      {/* Center the frame at the object's origin */}
-      <g transform={`translate(${-fw/2}, ${-fh/2})`}>
+      {/* Shift so the anchor point lies exactly at (0, 0) */}
+      <g transform={`translate(${-anchorX}, ${-anchorY})`}>
         <defs>
           <clipPath id={`clip-${safeId}`}>
             <rect x="0" y="0" width={fw} height={fh} />

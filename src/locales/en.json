@@ -15,5 +15,16 @@
     "none_found": "No courses found in the database.",
     "chapters": "Chapters",
     "back": "Back to Courses"
+  },
+  "explore": {
+    "hero_title": "Master the Universe",
+    "hero_subtitle": "Interactive, sandbox-driven courses crafted by top-tier nodes across the network.",
+    "standalone": "Standalone Courses",
+    "no_courses": "No courses are currently published to the network.",
+    "phase": "Phase",
+    "modules": "Modules",
+    "lessons": "Lessons",
+    "chapters": "Chapters",
+    "free": "Free"
   }
 }

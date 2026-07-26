@@ -43,9 +43,16 @@ export const CustomSVGAsset: React.FC<any> = ({ assetUrl, metaDataUrl, color, sv
 
   if (!svgContent) return null;
 
+  // Strip the <svg> wrapper to prevent nested viewports which break coordinate spaces and pivots
+  let innerHtml = svgContent;
+  const match = innerHtml.match(/<svg[^>]*>([\s\S]*?)<\/svg>/i);
+  if (match) {
+    innerHtml = match[1];
+  }
+
   return (
     <g 
-      dangerouslySetInnerHTML={{ __html: svgContent }} 
+      dangerouslySetInnerHTML={{ __html: innerHtml }} 
       style={{ fill: color, mixBlendMode: blendMode, ...props }} 
     />
   );
