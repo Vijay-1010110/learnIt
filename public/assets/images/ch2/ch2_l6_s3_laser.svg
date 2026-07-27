@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <!-- Metal Gradient -->
+    <linearGradient id="metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <filter id="glow-laser" x="-50%" y="-20%" width="200%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glow-ui" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <text x="200" y="40" font-family="sans-serif" font-weight="bold" font-size="24" fill="#94a3b8" text-anchor="middle">Measuring the Real World</text>
+
+  <!-- Industrial Laser Scanner Setup -->
+  <g transform="translate(100, 80)">
+    <!-- Laser Emitter Box -->
+    <rect x="180" y="0" width="40" height="20" rx="4" fill="#1e293b" stroke="#334155" stroke-width="2" />
+    <polygon points="190,20 210,20 200,30" fill="#334155" />
+    
+    <!-- Measurement Grid / Background -->
+    <line x1="0" y1="120" x2="220" y2="120" stroke="#334155" stroke-width="2" stroke-dasharray="10,10" />
+    
+    <!-- Metal Rod (Slightly longer than Target 5.00) -->
+    <!-- Target would be width 200 (scale 40px per cm). Actual is 201.6 (5.04cm) -->
+    <rect x="0" y="80" width="201.6" height="40" rx="2" fill="url(#metal)" stroke="#334155" stroke-width="1" />
+    
+    <!-- Target Marker -->
+    <line x1="200" y1="60" x2="200" y2="130" stroke="#22c55e" stroke-width="2" stroke-dasharray="4,4" />
+    <text x="195" y="55" font-family="sans-serif" font-size="12" fill="#22c55e" text-anchor="end">Target (5.00)</text>
+    
+    <!-- Laser Beam (using rect to avoid SVG 0-width filter bugs) -->
+    <rect x="198" y="30" width="4" height="70" rx="2" fill="#ef4444" filter="url(#glow-laser)" />
+    <!-- Laser Hit Point -->
+    <ellipse cx="200" cy="100" rx="8" ry="4" fill="#fca5a5" filter="url(#glow-laser)" />
+  </g>
+
+  <!-- High-Tech UI Readout Box -->
+  <g transform="translate(20, 240)">
+    <rect x="0" y="0" width="360" height="130" rx="8" fill="#0f172a" stroke="#0ea5e9" stroke-width="2" filter="url(#glow-ui)" />
+    
+    <!-- UI Header -->
+    <rect x="0" y="0" width="360" height="30" rx="8" fill="#0ea5e9" opacity="0.2" />
+    <text x="15" y="20" font-family="monospace" font-weight="bold" font-size="14" fill="#38bdf8">LASER SCAN RESULTS // TOLERANCE &lt; 0.10cm</text>
+    <line x1="0" y1="30" x2="360" y2="30" stroke="#0ea5e9" stroke-width="1" />
+
+    <!-- Measurements -->
+    <text x="20" y="60" font-family="monospace" font-size="16" fill="#94a3b8">Target:</text>
+    <text x="120" y="60" font-family="monospace" font-weight="bold" font-size="16" fill="#f8fafc">5.00 cm</text>
+    
+    <text x="20" y="85" font-family="monospace" font-size="16" fill="#94a3b8">Actual:</text>
+    <text x="120" y="85" font-family="monospace" font-weight="bold" font-size="16" fill="#f8fafc">5.04 cm</text>
+
+    <!-- Absolute Error Calculation -->
+    <text x="20" y="110" font-family="monospace" font-size="16" fill="#94a3b8">Abs. Error:</text>
+    <text x="120" y="110" font-family="monospace" font-weight="bold" font-size="16" fill="#fcd34d">|-0.04| = 0.04 cm</text>
+
+    <!-- Approval Status (Green Checkmark) -->
+    <g transform="translate(310, 70)">
+      <circle cx="0" cy="0" r="24" fill="#064e3b" stroke="#22c55e" stroke-width="2" filter="url(#glow-ui)" />
+      <path d="M -10,0 L -4,8 L 10,-6" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="0" y="35" font-family="sans-serif" font-weight="bold" font-size="12" fill="#4ade80" text-anchor="middle">APPROVED</text>
+    </g>
+  </g>
+</svg>

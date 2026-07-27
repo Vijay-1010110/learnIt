@@ -53,7 +53,14 @@ export default function MarkdownRenderer({ content, language }: MarkdownRenderer
     }}>
       {config.hasDivider && (
         <style>{`
-          .lang-${language} p { position: relative; padding-bottom: calc(${config.paragraphSpacing} / 2); }
+          .lang-${language} p { 
+            position: relative; 
+            padding-bottom: calc(${config.paragraphSpacing} / 2);
+            text-decoration: underline;
+            text-decoration-color: rgba(255, 255, 255, 0.1);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 6px;
+          }
           .lang-${language} p:not(:last-child)::after {
             content: '';
             position: absolute;

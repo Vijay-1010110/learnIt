@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+  </defs>
+
+  <text x="200" y="50" font-family="sans-serif" font-weight="bold" font-size="24" fill="#94a3b8" text-anchor="middle">Physical to Abstract</text>
+
+  <!-- Physical Pebbles -->
+  <g transform="translate(60, 150)">
+    <path d="M 20,20 C 10,0 50,0 40,20 C 35,35 15,35 20,20 Z" fill="#64748b" transform="scale(1.5)" />
+    <path d="M 20,20 C 10,0 50,0 40,20 C 35,35 15,35 20,20 Z" fill="#475569" transform="scale(1.5) translate(25, -15)" />
+    <path d="M 20,20 C 10,0 50,0 40,20 C 35,35 15,35 20,20 Z" fill="#94a3b8" transform="scale(1.5) translate(20, 15)" />
+    <text x="45" y="90" font-family="sans-serif" font-weight="bold" font-size="16" fill="#64748b" text-anchor="middle">Physical Objects</text>
+  </g>
+
+  <!-- Transition Arrow -->
+  <g transform="translate(170, 175)">
+    <line x1="0" y1="0" x2="60" y2="0" stroke="#f59e0b" stroke-width="4" stroke-dasharray="8,4" />
+    <polygon points="60,-10 75,0 60,10" fill="#f59e0b" />
+  </g>
+
+  <!-- Abstract Concept -->
+  <g transform="translate(280, 180)">
+    <text x="0" y="20" font-family="sans-serif" font-weight="bold" font-size="100" fill="url(#grad)" text-anchor="middle" filter="url(#glow)">3</text>
+    <text x="0" y="60" font-family="sans-serif" font-weight="bold" font-size="24" fill="#f8fafc" text-anchor="middle">Three</text>
+    <text x="0" y="90" font-family="sans-serif" font-weight="bold" font-size="16" fill="#10b981" text-anchor="middle">Abstract Concept</text>
+  </g>
+</svg>

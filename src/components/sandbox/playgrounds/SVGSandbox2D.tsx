@@ -11,6 +11,7 @@ import { RocketSVG } from '../assets/RocketSVG';
 import { RawSVGAsset } from '../assets/RawSVGAsset';
 import { CustomSVGAsset } from '../assets/CustomSVGAsset';
 import { SpriteSequenceAsset } from '../assets/SpriteSequenceAsset';
+import { FractionSVG } from '../assets/FractionSVG';
 
 const AssetMap: Record<string, React.FC<any>> = {
   gear: GearSVG,
@@ -21,6 +22,7 @@ const AssetMap: Record<string, React.FC<any>> = {
   custom: RawSVGAsset,
   custom_svg: CustomSVGAsset,
   sprite_sequence: SpriteSequenceAsset,
+  fraction: FractionSVG,
 };
 
 export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {

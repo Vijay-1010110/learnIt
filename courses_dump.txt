@@ -1,0 +1,527 @@
+Course: Interactive Mathematics & Physics (en) - ID: e5cf1037-cf5b-40ec-875a-a69cbc196027
+  Chapter [1]: Foundations of Motion - ID: 0e3e3f24-c54c-4009-914a-e3922751dbcf
+    Lesson [1]: 1. Basic Functions - ID: d9b264ea-7639-4900-bd3b-6bd5707c669f
+    Lesson [2]: 2. Spatial Waves & Transformations - ID: 971a9f9a-6d88-4425-bb37-5ca0bed5ddcd
+    Lesson [3]: 3. Advanced Calculus & Algebra - ID: 5de02fa7-7f92-4cfa-ba31-ff2545fe216b
+Course: Mathematical Foundations (en) - ID: 0548fc2c-d935-415f-a116-f38c9c8775b7
+  Chapter [1]: Why Mathematics Exists - ID: d880aed0-f66c-4d2e-8754-1df8ef94e764
+    Lesson [1]: Why Mathematics Exists - ID: a7d782ff-fe6e-43a0-a37c-88d9457f2f2e
+    Lesson [2]: What Does Mathematics Actually Study? - ID: 2b11245b-6647-470c-898d-a1d501412eb2
+    Lesson [3]: Why Mathematics Keeps Growing - ID: 318ca332-fc64-4330-be6a-d50f588deec3
+  Chapter [2]: Numbers and Quantities - ID: 0e5d0174-b201-4c42-bc92-9374a7f12b67
+    Lesson [1]: What is a number? - ID: 8fe623e3-3bcf-4650-8a50-fcb65df7990d
+    Lesson [2]: Counting Numbers - ID: 7ad53225-5e89-4583-afcf-8c078e4b5f52
+    Lesson [3]: Integers - ID: f646002e-d437-430b-a31a-1607453fc61e
+    Lesson [4]: Fractions - ID: f16781eb-dfce-46d3-b013-f31124344d8e
+    Lesson [5]: Rational Numbers - ID: acb0735f-e28a-4981-8ba3-7b2494f6cbfd
+    Lesson [6]: Irrational Numbers - ID: bcf80935-396c-4a37-94e4-0ff38a43ecd1
+    Lesson [7]: Real Numbers - ID: 12b54b16-7acb-4534-9a99-6a168511ca5e
+    Lesson [8]: Infinity - ID: 29ea7471-190d-43ef-8e87-ca91ed587ff8
+    Lesson [9]: Number Line - ID: 7a07f188-7056-4617-b7d0-bf32a1b2667e
+    Lesson [10]: Magnitude - ID: 979d5ca9-c5a4-4972-afb9-5d4eaf7783b6
+    Lesson [11]: Absolute Value - ID: cb36efe4-d976-42a1-a1e3-ae71d45c6b9e
+    Lesson [12]: Comparing Numbers - ID: b9be1f76-0c27-4349-8a59-6bfca2953023
+  Chapter [3]: Variables - ID: 5a397bfb-6420-40ae-97f2-c0e4d1ca7e24
+    Lesson [1]: Unknowns - ID: cee8cd46-8699-4ff6-a88c-86c937517212
+    Lesson [2]: Variables - ID: 4d6da9bc-b2c3-4bcf-8b68-983e3e3fadfa
+    Lesson [3]: Constants - ID: 8022e7ae-ea86-4788-8aae-a1b688931402
+    Lesson [4]: Expressions - ID: 12ed74a4-9d2c-47ff-aa02-83985cac1a86
+    Lesson [5]: Equations - ID: a86eab8f-478a-43d8-8e6f-ea01dbfffa3f
+    Lesson [6]: Identity vs Equation - ID: b2f67eb6-8536-42d2-8e32-f3790fcc00db
+    Lesson [7]: Parameters - ID: 34c56dff-7b4c-4adb-8e91-2f0e9811248b
+    Lesson [8]: Substitution - ID: 2a39588f-693b-4584-b7d4-4a54266e4139
+  Chapter [4]: Algebra - ID: 9e9dfa8c-e681-44f8-bb3f-1ef3b298ef66
+    Lesson [1]: Simplification - ID: eaca6414-582c-469b-9d1b-9a7ef2bbbd56
+    Lesson [2]: Factoring - ID: 0a11da5d-7466-4ac9-86e0-1e0869c419ed
+    Lesson [3]: Expanding - ID: 86a4f478-4e6d-478e-9f15-f7cdab6d6e7d
+    Lesson [4]: Polynomial Operations - ID: 564dfbdc-b18b-4df1-b784-5e7f901f9dc8
+    Lesson [5]: Fractions - ID: 07c371a2-0f76-4d93-834c-0778afdf4f1a
+    Lesson [6]: Rational Expressions - ID: ee2249ad-03d5-47bb-80a0-64d87a288a21
+    Lesson [7]: Solving Linear Equations - ID: 270736dc-c449-4711-8fcd-1c6e31b201fb
+    Lesson [8]: Quadratic Equations - ID: fe039d68-635f-495c-a217-89837dc4946b
+    Lesson [9]: Systems of Equations - ID: 1bd80b93-74df-4f6c-ab29-724a44e58d9a
+  Chapter [5]: Functions - ID: d49517d4-2758-43cc-9886-90b9cf461f8d
+    Lesson [1]: Why Functions Exist - ID: 1ad5bcf2-3b12-4471-889a-76227a63f5d7
+    Lesson [2]: Inputs and Outputs - ID: 9000b88c-e046-4386-ad39-00e0d80efcbc
+    Lesson [3]: Domain - ID: 5bfc9a2d-d235-4add-b08b-11970dae01d6
+    Lesson [4]: Range - ID: a7810f9e-acfc-4f27-9f03-41fb54f5c6ee
+    Lesson [5]: Function Notation - ID: 8d98a8fa-f6fe-40ed-8088-14ff2b67a6cc
+    Lesson [6]: Evaluating Functions - ID: 1059f8c9-26a4-449a-a216-4963887f4c8e
+    Lesson [7]: Inverse Functions - ID: 9d49f541-2d05-4c4a-90fc-7a45ffe47d4d
+    Lesson [8]: Composite Functions - ID: efa1f5c1-ee80-4cb6-9348-a5aef49f721e
+  Chapter [6]: Coordinate Geometry - ID: 300dd615-b1eb-4ed8-be27-cd622f45f2db
+    Lesson [1]: Cartesian Plane - ID: dd1355d5-ab78-434c-8193-d856f3d7fcf5
+    Lesson [2]: Coordinates - ID: f992f76a-3bbb-4ee3-ac0b-82004bc2e3c9
+    Lesson [3]: Distance Formula - ID: c8f15c92-0879-4046-86dd-fafd79d203f2
+    Lesson [4]: Midpoint Formula - ID: 12e6c57e-c4a3-4d22-ab76-d4bd0b74e5cf
+    Lesson [5]: Lines - ID: c89c6ebc-f09a-4191-a2f0-92aff188c634
+    Lesson [6]: Slope - ID: 8b33aa79-79ba-4e88-aaa5-e1b1bdd42867
+    Lesson [7]: Intercepts - ID: 9a58a877-166a-4303-a648-0174a037095b
+    Lesson [8]: Equations of Lines - ID: 59c5b974-0c8e-4ba2-94c5-443823e95f7e
+  Chapter [7]: Graphs of Functions - ID: 86dbe5ab-1065-489a-892d-09c565ea873e
+    Lesson [1]: Visualizing Functions - ID: 0e39f0bd-6b6b-4675-8a6c-dd87ace842d3
+    Lesson [2]: Linear Functions - ID: ac6a7f32-6dd5-43db-ac6e-e260c47acb3c
+    Lesson [3]: Quadratic Functions - ID: 50341160-ff75-449b-bcfc-f61747e18bd0
+    Lesson [4]: Polynomial Functions - ID: 5bb08f8d-ee6f-4aee-b881-f45a0c19779d
+    Lesson [5]: Rational Functions - ID: ffb71864-2c6e-4876-b120-af2af81333fd
+    Lesson [6]: Transformations - ID: e3d6807d-c0c7-4684-9221-b9d37acacb25
+  Chapter [8]: Trigonometry Basics - ID: 21ad5b48-8f83-43c7-aad5-1853ac0b3b05
+    Lesson [1]: Angles - ID: 7478a22d-2333-4488-95a4-fd6035431d39
+    Lesson [2]: Radians vs Degrees - ID: 55edf5ed-50e6-4cca-bc47-d27fc21f6205
+    Lesson [3]: Right Triangles - ID: c16501d8-f0ad-48df-92dd-f36b9dd36836
+    Lesson [4]: Sine, Cosine, Tangent - ID: 1a461c22-f2c0-4a4d-9b76-f6acf03de4fa
+    Lesson [5]: Unit Circle - ID: 6243d42c-a8c7-45a0-85bf-cff1cb8cdea8
+    Lesson [6]: Trigonometric Graphs - ID: 0b195e54-864f-4fc4-b78a-a3e9e117b9aa
+    Lesson [7]: Trigonometric Identities - ID: 6a1ccb4f-e3c9-4319-8a04-70315a3e9732
+  Chapter [9]: Exponentials and Logarithms - ID: 46730753-bb06-4c44-b5b3-cdd324db2cfb
+    Lesson [1]: Exponential Growth - ID: 99b857d5-acda-466a-bbae-90192fd0d580
+    Lesson [2]: The Number e - ID: e5382414-10ed-4e17-a786-f978ba21d500
+    Lesson [3]: Logarithms - ID: aa0650f7-2aae-46d8-bb84-9d4fbe6b4f23
+    Lesson [4]: Natural Logarithms - ID: 178c86b7-fa2c-449f-b627-a0f767d0a1aa
+    Lesson [5]: Properties of Logarithms - ID: 7e572dfb-14eb-4bbe-bac7-a95c7d34a2d2
+    Lesson [6]: Solving Exponential Equations - ID: 11bfae7d-1427-423e-ba7d-33d4d85538ad
+Course: Limits: The Birth of Calculus (en) - ID: 4b9492e3-5e75-4e45-81f0-27f876588ee8
+  Chapter [1]: The Problem with Algebra - ID: a07ef8da-645c-4aa4-b0fc-0536fc962d99
+    Lesson [1]: The Problem with Algebra - ID: 46eda1d6-5192-4144-b0ac-dce63b6680c3
+  Chapter [2]: Zeno's Paradoxes - ID: 614d5ca5-d86b-4afd-9c21-30a18657d1b0
+    Lesson [1]: Zeno's Paradoxes - ID: 28631fc9-33e6-4cdd-9eaf-097cbdc4c320
+  Chapter [3]: Instantaneous Velocity - ID: 3716d4c2-c2d8-4548-a8ac-cd60a2d0cbc8
+    Lesson [1]: Instantaneous Velocity - ID: a34eb094-7206-4c48-8b25-2df2d6022295
+  Chapter [4]: What is a Limit? - ID: 14fc1eb2-6084-4b34-b3dd-adb390e1fe70
+    Lesson [1]: What is a Limit? - ID: 767f38ac-3bba-4c45-8691-f813015bba35
+  Chapter [5]: Infinite Processes - ID: 2453961d-1a98-406f-a03b-f70240366823
+    Lesson [1]: Infinite Processes - ID: 1497d688-56fe-432f-9758-e20c6a6f5b87
+  Chapter [6]: Famous Limits - ID: 8172aba0-42a7-4dfe-bc02-2088087aef9c
+    Lesson [1]: Famous Limits - ID: d801ac2f-24ed-4f81-a629-41b37f4c1ddb
+  Chapter [7]: Limit Techniques - ID: cde2c37b-a252-4b04-bcb3-1d9d747194cb
+    Lesson [1]: Limit Techniques - ID: b4b03e05-7241-4406-9fa6-e78225c72dea
+  Chapter [8]: One-sided Limits - ID: 121ae5ee-cccc-44bd-aae6-5687cf696aa5
+    Lesson [1]: One-sided Limits - ID: 7bc39f22-8d59-48ea-ad86-a2a4ff39b810
+  Chapter [9]: Infinite Limits - ID: 3e29541b-cad1-489d-8e72-c2d0f13abebc
+    Lesson [1]: Infinite Limits - ID: b3dc8538-ba43-4664-921a-054380bd1394
+  Chapter [10]: Applications of Limits - ID: 6b25d9e8-820d-4917-82a5-3ce23b20f096
+    Lesson [1]: Applications of Limits - ID: 8692ea73-b4bd-4cc5-b333-e00d7a0ceb0b
+Course: Differential Calculus (en) - ID: 632658cf-7c45-4225-b8eb-b8c1728b86e1
+  Chapter [1]: The Derivative - ID: 3ed5db27-b2c1-4126-a838-e59d4dac319c
+    Lesson [1]: The Derivative - ID: 25d1884d-4f31-473b-bd44-75ba4cd53d81
+  Chapter [2]: Derivative from First Principles - ID: 04e5c620-0c9d-4469-b185-a3b0a4b474bb
+    Lesson [1]: Derivative from First Principles - ID: eaedea03-3b98-46bc-bb53-10a4cfac1f70
+  Chapter [3]: Derivative Rules - ID: 8bbca561-d621-44f1-8aa0-97fea578cd0b
+    Lesson [1]: Constant Rule - ID: bf1b5db6-81a2-4eac-b8e2-e4781fae3bd1
+    Lesson [2]: Power Rule - ID: 144f6bdc-5d2d-4043-baef-16a8661bc328
+    Lesson [3]: Sum Rule - ID: 1d4d6d41-ed7a-407e-9064-ba6ead09e659
+    Lesson [4]: Product Rule - ID: 3931e462-fb33-4b71-a552-630ee20956c2
+    Lesson [5]: Quotient Rule - ID: 3a3876b0-256c-4c73-ada1-6f4ab929f5e5
+    Lesson [6]: Chain Rule - ID: 8f596d36-f4e9-421f-91cf-6e7bfbd8d0d5
+  Chapter [4]: Derivatives of Common Functions - ID: 929ba08d-b9be-45fb-860a-ec2bd2b8448c
+    Lesson [1]: Polynomial - ID: ec476226-11ca-4736-b22d-e27918acbe96
+    Lesson [2]: Exponential - ID: fcf2bf81-814b-4900-adde-6d664139eac4
+    Lesson [3]: Logarithmic - ID: d82d3eba-5d8c-4cb3-be05-f8dbbb85dea4
+    Lesson [4]: Trigonometric - ID: db1bca3c-8887-49a1-93af-d38a428a1e01
+    Lesson [5]: Inverse Trigonometric - ID: bb6309ad-21e7-4ecf-9627-8fa7405b9223
+  Chapter [5]: Implicit Differentiation - ID: 4b32da79-c904-414c-a7c6-5263c5f482d5
+    Lesson [1]: Implicit Differentiation - ID: a8b98bad-1d91-4dbd-8a90-9e613bb62bc5
+  Chapter [6]: Higher Derivatives - ID: ba78b101-7e64-447e-8206-96b3ab265ee7
+    Lesson [1]: Higher Derivatives - ID: 867407a3-9d3d-4f0d-a55d-2528026f69c2
+  Chapter [7]: Related Rates - ID: 187842db-26be-4611-95e3-3b0b8c9ee34a
+    Lesson [1]: Related Rates - ID: 696d9b3c-542e-47b3-b6ad-97c2eac1c6b6
+  Chapter [8]: Optimization - ID: e8e45bd8-5d39-488b-a2f7-4dba2471458f
+    Lesson [1]: Optimization - ID: a97880ec-32d6-42d5-83a6-c9de5b816b7e
+  Chapter [9]: Curve Sketching - ID: dd50e367-3804-43d6-bd3c-4ddbc3210e24
+    Lesson [1]: Curve Sketching - ID: c8d02b05-9dfa-47d2-8f74-35f5fac45098
+  Chapter [10]: Newton's Method - ID: a6f4ebf4-967b-4420-a782-98763db42b0b
+    Lesson [1]: Newton's Method - ID: 736c989f-e9da-4f66-9567-496d94de0894
+Course: Integral Calculus (en) - ID: c8999718-1749-4ea5-9f26-76875a68e2a3
+  Chapter [1]: Why Integration Exists - ID: fdecaf65-2793-4601-8072-1b3907538b70
+    Lesson [1]: Why Integration Exists - ID: c14bf124-8aba-46d1-a734-2017f4ec584a
+  Chapter [2]: Area Under Curves - ID: d6877c4d-2b5e-4de3-bf50-ecc7481f73ea
+    Lesson [1]: Area Under Curves - ID: 7b326390-1679-495f-b002-00613f7f412c
+  Chapter [3]: Riemann Sums - ID: 0502ddfd-b9b3-43a9-a7d7-b334c6cd1d0e
+    Lesson [1]: Riemann Sums - ID: 8bdc1b7a-60cc-4fac-9ecd-74c9cf598fa8
+  Chapter [4]: Definite Integrals - ID: ce1320b2-085c-48c4-b45d-5e89d62f223a
+    Lesson [1]: Definite Integrals - ID: d571dbc6-51f7-4641-af09-b3b3485afcac
+  Chapter [5]: Fundamental Theorem of Calculus - ID: 789c487a-5733-401c-974f-2c9752f42856
+    Lesson [1]: Fundamental Theorem of Calculus - ID: 5cea8796-760a-4f02-8091-740f14e57254
+  Chapter [6]: Indefinite Integrals - ID: c4436c5d-4d56-4640-85dd-8d44c53fb854
+    Lesson [1]: Indefinite Integrals - ID: 99f23770-2429-400f-a97e-e0bc3b733d99
+  Chapter [7]: Substitution - ID: 5f9a4ab9-fbb2-4ee5-b9f9-4dd9fe6f3e09
+    Lesson [1]: Substitution - ID: f38e1376-b5ea-41db-a135-4fd53542ba66
+  Chapter [8]: Integration by Parts - ID: beb2553b-f776-4594-b12b-fd92cb700f2f
+    Lesson [1]: Integration by Parts - ID: 2fdf3936-054b-403c-b2d0-94f363e5dc7d
+  Chapter [9]: Partial Fractions - ID: e5e04b64-248e-4f00-a139-85d91a5dc652
+    Lesson [1]: Partial Fractions - ID: 998289bc-9910-4e12-8d4a-1002f220b899
+  Chapter [10]: Trigonometric Integrals - ID: f51bb7e4-8692-42d9-8a26-98d827382ef3
+    Lesson [1]: Trigonometric Integrals - ID: 006a0ed1-3c04-4273-9127-ecb31c7f1227
+  Chapter [11]: Improper Integrals - ID: 154b04bb-d2e5-4ed0-9103-8430990b96ca
+    Lesson [1]: Improper Integrals - ID: b6e4e584-3d38-4cff-a130-71d2f0150d49
+  Chapter [12]: Numerical Integration - ID: fc3799bb-f623-42d9-995a-7384a1033e63
+    Lesson [1]: Numerical Integration - ID: aa19a768-0de8-4efc-be22-c7f2926247ba
+  Chapter [13]: Applications of Integration - ID: 11a8bea1-7ed4-46de-a2cf-1a79c0cf53bc
+    Lesson [1]: Area - ID: 8d7ffb36-1b26-4ee7-941a-7aecc3ae8099
+    Lesson [2]: Volume - ID: 2ed4dbfe-5683-4c51-a3f5-e59cf8f81b91
+    Lesson [3]: Arc Length - ID: 5feb40b1-0e47-4f55-9309-c422b703ff3e
+    Lesson [4]: Surface Area - ID: 804f1921-bb62-4ddf-8eeb-c8c03d5ce938
+    Lesson [5]: Work - ID: a60048f9-1753-473b-b24a-fbf13948edb4
+    Lesson [6]: Fluid Pressure - ID: 98a1f465-06c0-407f-8e23-7308e4b82ebe
+    Lesson [7]: Center of Mass - ID: f54dcb97-373a-4b03-9645-3649873fd657
+Course: Sequences and Series (en) - ID: bdb91488-83a1-4133-99b2-3980d65c274b
+  Chapter [1]: Sequences - ID: 9237d4a2-e2dd-4bc6-a28b-c3c656fa7b97
+    Lesson [1]: Sequences - ID: e3a35e30-0d59-4509-a795-0878c266b7d0
+  Chapter [2]: Infinite Series - ID: 29f80111-8748-4718-9194-06fd04ef005f
+    Lesson [1]: Infinite Series - ID: a0c69dfe-bcc0-412d-b908-fb2799d7efd2
+  Chapter [3]: Convergence - ID: 8ca1a7dc-3592-46c1-9024-a04276fd078a
+    Lesson [1]: Convergence - ID: 8e4c4cad-3ab4-422b-8c2d-b75aa398ce22
+  Chapter [4]: Convergence Tests - ID: 438eeb65-ca30-439b-8a0e-41ae14cc7845
+    Lesson [1]: Convergence Tests - ID: 3c94d2c3-09b1-472b-a22c-facb908a68a2
+  Chapter [5]: Power Series - ID: 9ccf4edd-c1da-4735-a4c3-a77b17c2783d
+    Lesson [1]: Power Series - ID: c4cc9e27-bd35-449d-bdd5-81176384228e
+  Chapter [6]: Taylor Series - ID: b4b47eaf-c786-4c9e-8eb4-59e8c7d6515d
+    Lesson [1]: Taylor Series - ID: 5997b28a-ca51-42bc-90a1-52f287d3ff39
+  Chapter [7]: Maclaurin Series - ID: 72f3e6da-3c78-47d2-bedf-88488555d910
+    Lesson [1]: Maclaurin Series - ID: e7463b36-963f-42cd-a96b-b6bfdb509d30
+  Chapter [8]: Applications - ID: b28cc54e-f1f3-419a-a035-cf72bf97c42f
+    Lesson [1]: Applications - ID: 3e61958d-a08a-40b3-af06-21c181c8b5d0
+Course: Multivariable Calculus (en) - ID: bb6aadfb-166d-4894-97d8-52cb315805e0
+  Chapter [1]: Vectors - ID: b09e2e01-12b9-4ed7-97a3-6998de7e6ace
+    Lesson [1]: Vectors - ID: d2267846-353d-4163-8bb9-c2f7e2a44ca5
+  Chapter [2]: 3D Coordinate Geometry - ID: 74abaeef-9fe5-4e95-bcc3-de8c04a1ccc6
+    Lesson [1]: 3D Coordinate Geometry - ID: b2d710bd-da9c-4b21-9e2c-3f7e5ee7adf9
+  Chapter [3]: Functions of Several Variables - ID: bfb21dfa-59e3-410f-8831-c9415ec7b535
+    Lesson [1]: Functions of Several Variables - ID: 7ac91f45-f97a-4500-b356-5c78f973cf82
+  Chapter [4]: Partial Derivatives - ID: 3e094a6b-3d73-4942-a611-989201907bb8
+    Lesson [1]: Partial Derivatives - ID: 276c80cf-8a0a-4d76-b9f5-1946af34dc38
+  Chapter [5]: Gradient - ID: aa3bdac9-be03-4e63-b7f3-d3ac70b6d3e9
+    Lesson [1]: Gradient - ID: 89e60adf-a690-4a97-a67c-48f2e0ac93d1
+  Chapter [6]: Directional Derivatives - ID: 080715bc-9420-4a72-b0f6-f41bf128c569
+    Lesson [1]: Directional Derivatives - ID: 02172b53-983a-4401-86c1-dcfc3dfd7f52
+  Chapter [7]: Multiple Integrals - ID: 67b0815a-59b7-4b98-85aa-83d66243b2ab
+    Lesson [1]: Multiple Integrals - ID: 4c7cc8bf-c424-465b-8574-bc705fc293f9
+  Chapter [8]: Line Integrals - ID: a3c39860-232f-4591-bfe1-aa471e9696d8
+    Lesson [1]: Line Integrals - ID: f5f4880b-4c56-4696-b39f-6653096c42b4
+  Chapter [9]: Surface Integrals - ID: b4e82201-7bb0-44b2-8470-991506a6d228
+    Lesson [1]: Surface Integrals - ID: 22083619-e927-4577-b642-b6b953d4d666
+  Chapter [10]: Vector Calculus - ID: baa629f5-794a-49eb-8968-9a674692e1bb
+    Lesson [1]: Divergence - ID: 7ec41efa-4f03-460c-bbee-cef9d763ab6f
+    Lesson [2]: Curl - ID: 08db1f64-8324-4d00-8cc5-de6eeee0886b
+    Lesson [3]: Gradient Theorem - ID: 01bf447c-f7d7-4f80-b812-854ad926bd92
+    Lesson [4]: Green's Theorem - ID: 44fb9d58-ea0e-4aed-8404-a871cd22c779
+    Lesson [5]: Stokes' Theorem - ID: b23e6a00-6ed6-49d9-ad03-ff0e872a3cf9
+    Lesson [6]: Divergence Theorem - ID: 39b6d227-a89d-467f-ac9e-1db786a1e601
+Course: Differential Equations (en) - ID: 5f0e674a-733a-49cc-9da6-5ceb2ae6f013
+  Chapter [1]: What is a Differential Equation? - ID: 0825634b-b05b-45e5-b2ff-5191d1fad112
+    Lesson [1]: What is a Differential Equation? - ID: ac5d0b92-f06f-45cf-8e78-7c642e88fb0c
+  Chapter [2]: First-Order Equations - ID: 7282bb38-b114-43e1-9c85-351d5dcbb306
+    Lesson [1]: First-Order Equations - ID: 7b7096b4-0fba-4f87-ae59-64773d01c1a8
+  Chapter [3]: Separable Equations - ID: 83bbd9d6-2aea-41a6-81ba-599e0fb85084
+    Lesson [1]: Separable Equations - ID: 63003a4d-d346-408b-a4d3-f9894bf5fe25
+  Chapter [4]: Linear Differential Equations - ID: 45737737-232c-47f4-af5c-c3bf2494d6cb
+    Lesson [1]: Linear Differential Equations - ID: ed623874-3d32-4459-8e81-3b0879360aec
+  Chapter [5]: Second-Order Differential Equations - ID: e563c375-568a-44d8-aeba-7d8a5c7f5388
+    Lesson [1]: Second-Order Differential Equations - ID: f5bff65d-318e-45e5-a60e-ea67d64de97a
+  Chapter [6]: Oscillations - ID: 3fa79203-04a5-4159-81ca-4e6fc5d723ee
+    Lesson [1]: Oscillations - ID: 3c87425d-4f5f-49e0-b60c-791cae8e4680
+  Chapter [7]: Exponential Growth and Decay - ID: 8a4b39ed-478e-4530-9447-d6feb8a17e3f
+    Lesson [1]: Exponential Growth and Decay - ID: 23c07a78-d37f-4342-b538-3360948dd7dc
+  Chapter [8]: Systems of Differential Equations - ID: 27ce8dc6-7b30-4b78-8fff-04250a90117f
+    Lesson [1]: Systems of Differential Equations - ID: ada45e6f-3e9d-4277-aecb-0392c1ba4d78
+  Chapter [9]: Numerical Methods - ID: b823aed1-bef8-4c17-90f4-b6c54775656b
+    Lesson [1]: Numerical Methods - ID: 69914a64-7191-4433-a938-808befba70e1
+Course: Calculus Applications (en) - ID: 646af7d2-5dca-4a5a-a8b2-4fa85dbae52b
+  Chapter [1]: Mechanics - ID: aa7e274e-1d7c-4b73-920b-791253dbd165
+    Lesson [1]: Mechanics - ID: eeaf0670-8157-4c26-8e0c-e657602399cd
+  Chapter [2]: Electricity and Magnetism - ID: 297640f2-b8b1-44bc-9bae-280d4d9d02b1
+    Lesson [1]: Electricity and Magnetism - ID: 524ea622-6213-4ae1-90a0-6a458a0298e3
+  Chapter [3]: Thermodynamics - ID: 77211ff9-a751-406d-a022-41a1cd86938e
+    Lesson [1]: Thermodynamics - ID: 4eb303ec-e397-44bc-8832-61f7be194a58
+  Chapter [4]: Fluid Mechanics - ID: 44149cac-fce4-4132-b03f-6b20b0c51c04
+    Lesson [1]: Fluid Mechanics - ID: 4adf8e4c-f38f-413b-abf1-d176c2f219e9
+  Chapter [5]: Economics - ID: d2f765d3-962a-4c3d-862d-aa9abeb1790a
+    Lesson [1]: Economics - ID: b8f8ea83-82ef-48ed-9341-a2b92f0e9aa3
+  Chapter [6]: Machine Learning - ID: ba47cb16-c6d9-45d1-a2a9-351654d4d352
+    Lesson [1]: Machine Learning - ID: d7ab7ca4-997e-4a30-ae45-2cd439255d3f
+  Chapter [7]: Computer Graphics - ID: c85365e1-6aba-40cb-84b0-3dbd1d94aebc
+    Lesson [1]: Computer Graphics - ID: c2653d4d-715c-4465-9ed5-32dcd0fc635f
+  Chapter [8]: Game Physics - ID: 4655174d-6b57-4360-8430-7b75a3130a60
+    Lesson [1]: Game Physics - ID: b3c905ef-1d18-4ee8-9331-30e5ed1cb9ba
+  Chapter [9]: Signal Processing - ID: 263c5584-ea85-4a3e-bff1-7128289ca5f5
+    Lesson [1]: Signal Processing - ID: f241a08f-ec7c-47f6-a229-8c5ec89d322a
+  Chapter [10]: Quantum Mechanics - ID: 562f4802-c894-4d50-9de1-c8a44399c8cf
+    Lesson [1]: Quantum Mechanics - ID: f517ea54-6095-4d34-8421-14a9853ef4d9
+Course: Mathematical Maturity (en) - ID: 22b3c899-f8cf-4179-a789-ddfc10f5891b
+  Chapter [1]: Logic and Proof Techniques - ID: 7f36b7a5-611f-40c7-93f5-1c68a9cb002f
+    Lesson [1]: Logic and Proof Techniques - ID: c2794b70-9b3c-4083-ab14-493ec29ce473
+  Chapter [2]: Set Theory - ID: 97a760d8-68c7-457a-8e1d-845644adaa21
+    Lesson [1]: Set Theory - ID: 1f95910b-d20e-41f4-a096-a609eaddae01
+  Chapter [3]: Functions Revisited - ID: 52be4b91-87c8-4322-a6d2-9d4aa79efcb9
+    Lesson [1]: Functions Revisited - ID: 1fb59065-9119-412f-b17d-7958cd144838
+  Chapter [4]: Rigorous Limits - ID: 2abda39d-eb8a-4e85-b0f1-b8f207235e08
+    Lesson [1]: Rigorous Limits (ε–δ Definition) - ID: 3f3de992-5544-498d-9bdf-d05b5bb93a71
+  Chapter [5]: Rigorous Continuity - ID: 21d0333b-13e3-42e8-8a7a-0cad6c48057c
+    Lesson [1]: Rigorous Continuity - ID: e3cf9e4d-c9aa-4fed-808b-0a63da47256f
+  Chapter [6]: Rigorous Differentiability - ID: 1e929252-4376-4d03-aa88-308cf5696199
+    Lesson [1]: Rigorous Differentiability - ID: 97ca3862-a543-4836-bbb7-50e1e8df38c4
+  Chapter [7]: Rigorous Integration - ID: c7fb2cb9-ccd5-4c24-af57-0d9a174a3237
+    Lesson [1]: Rigorous Integration - ID: 8f724724-d5f4-4857-a43a-d5b2dd17898a
+  Chapter [8]: Real Analysis Preview - ID: c84b6127-eff7-4f1e-8b44-c9fd25dea34f
+    Lesson [1]: Real Analysis Preview - ID: 8a3462f7-d04b-4ce0-ba78-23726310bfa3
+Course: गणितीय नींव (Mathematical Foundations) (hi) - ID: 45818d59-7420-4fc5-a7e5-fcf1bb603085
+  Chapter [1]: गणित क्यों मौजूद है? (Why Mathematics Exists) - ID: 4be6b2d3-584e-46ef-a5cb-ca6d0df8103e
+    Lesson [1]: गणित क्यों मौजूद है? (Why Mathematics Exists) - ID: cb9a8204-2289-4073-9d8f-d1bfc89267e1
+    Lesson [2]: गणित किसका अध्ययन करता है? (What Does Mathematics Actually Study?) - ID: 60dbb0e4-5b08-4b03-8262-7828171759db
+    Lesson [3]: गणित कभी बढ़ना बंद नहीं करता (Why Mathematics Keeps Growing) - ID: b921ed61-e198-4dd7-96f1-3e062b5f1a33
+  Chapter [2]: संख्या और मात्रा (Numbers and Quantities) - ID: 218dfec0-f745-408d-900e-d5f7bcdccab8
+    Lesson [1]: एक संख्या क्या है? (What is a number?) - ID: 77937a43-dfce-46c9-bbe0-2552e0c89f25
+    Lesson [2]: गिनती की संख्याएं (Counting Numbers) - ID: 4ae434c5-4a37-4aea-b3dd-e84c15c90200
+    Lesson [3]: पूर्णांक (Integers) - ID: 96cfd3ef-8ca1-46bc-a8a2-10543641da4a
+    Lesson [4]: भिन्न (Fractions) - ID: 65146428-2928-4cdf-aced-c92d88f9e628
+    Lesson [5]: परिमेय संख्याएं (Rational Numbers) - ID: 1babb7e5-73e3-4217-b96e-1d127820d43a
+    Lesson [6]: अपरिमेय संख्याएं (Irrational Numbers) - ID: 202e7ba5-8715-4b46-b399-caa80a5f8ecc
+    Lesson [7]: वास्तविक संख्याएं (Real Numbers) - ID: ea5f13fb-d0f6-464e-84e0-649f86bcda16
+    Lesson [8]: अनंत (Infinity) - ID: 14502f1a-418e-4d28-9deb-6f9409d5e3f7
+    Lesson [9]: संख्या रेखा (Number Line) - ID: 145d08e8-5e87-4424-8c58-19d89b63074c
+    Lesson [10]: परिमाण (Magnitude) - ID: f61f51ee-1fc9-4bcf-9732-0f73eb8df45c
+    Lesson [11]: निरपेक्ष मान (Absolute Value) - ID: ff704025-dea5-4907-aebf-4ae68ad4f138
+    Lesson [12]: संख्याओं की तुलना (Comparing Numbers) - ID: 1854d9a4-7059-4317-a07e-b9680f8e03da
+  Chapter [3]: चर (Variables) - ID: 2c278fb0-344d-4cf5-a3dc-28cb032d2587
+    Lesson [1]: अज्ञात (Unknowns) - ID: ce3b1005-5662-43b7-8dba-f29c195e26e0
+    Lesson [2]: चर (Variables) - ID: f6ba74da-e7a9-4a4a-9ea1-77cc83f5f3f4
+    Lesson [3]: स्थिरांक (Constants) - ID: c8705f00-3c93-48c7-a820-4345a2652399
+    Lesson [4]: व्यंजक (Expressions) - ID: e703b073-2fbe-46c4-9a42-d182d2fe4a73
+    Lesson [5]: समीकरण (Equations) - ID: 8a2ce110-ccce-4f06-a9d1-787ca5b80d45
+    Lesson [6]: सर्वसमिका बनाम समीकरण (Identity vs Equation) - ID: 0df4cedf-a531-4198-9153-3f8a674b4fbf
+    Lesson [7]: पैरामीटर (Parameters) - ID: e7a46d6c-46e1-4a79-8034-333985ca1dde
+    Lesson [8]: प्रतिस्थापन (Substitution) - ID: 92489e1b-971b-49a1-8d95-acfbc34f4e25
+  Chapter [4]: बीजगणित (Algebra) - ID: a4e4b222-91cd-457b-9b1e-667f76906aa5
+    Lesson [1]: सरलीकरण (Simplification) - ID: 6dc36092-223d-4f2f-8803-13d80abb3754
+    Lesson [2]: गुणनखंड (Factoring) - ID: a9101f38-f771-4c77-8432-c80d1356da2f
+    Lesson [3]: विस्तार (Expanding) - ID: 5580bc9c-d6fa-4833-9a7d-428e5d971c64
+    Lesson [4]: बहुपद संक्रियाएं (Polynomial Operations) - ID: 501e07c9-105c-4d4c-aa52-82b7b5211863
+    Lesson [5]: बीजगणितीय भिन्न (Fractions) - ID: c1537fed-3359-452d-8e03-3414bbb22ab7
+    Lesson [6]: परिमेय व्यंजक (Rational Expressions) - ID: fde32a5a-2575-4c8a-b12a-d3d02fc9d517
+    Lesson [7]: रैखिक समीकरण हल करना (Solving Linear Equations) - ID: 5a804e3f-541c-4d68-a1a5-3e7b95b11267
+    Lesson [8]: द्विघात समीकरण (Quadratic Equations) - ID: d9a2d559-ab51-413c-855e-3594b89cd2e9
+    Lesson [9]: समीकरणों की प्रणाली (Systems of Equations) - ID: 04527ae6-6d95-49d6-b8a2-d8f3e36332d5
+  Chapter [5]: फलन (Functions) - ID: fefb1283-71fb-44c8-a33a-91d312ecf325
+    Lesson [1]: फलन क्यों मौजूद हैं? (Why Functions Exist) - ID: bb6aada7-d633-4c1a-a281-1456682aa286
+    Lesson [2]: इनपुट और आउटपुट (Inputs and Outputs) - ID: 98fc2b1e-3248-4a80-bcf2-62481605a09a
+    Lesson [3]: प्रांत (Domain) - ID: 01587317-057d-4531-aff4-a12c5ee7d8f5
+    Lesson [4]: परिसर (Range) - ID: f38d2d03-2403-48d8-96c3-934f5555d4f0
+    Lesson [5]: फलन संकेतन (Function Notation) - ID: 01806cf1-ba44-4a95-957f-b71fbfb063e0
+    Lesson [6]: फलन का मूल्यांकन (Evaluating Functions) - ID: 3796eb66-3b86-45e2-94e4-9fe83e62fe95
+    Lesson [7]: प्रतिलोम फलन (Inverse Functions) - ID: 70649b99-dcc2-44fe-abcd-3a2ae44e37e7
+    Lesson [8]: संयोजित फलन (Composite Functions) - ID: c8cd1c17-5658-46eb-b851-8eed72fc5f36
+  Chapter [6]: निर्देशांक ज्यामिति (Coordinate Geometry) - ID: c5f7f4ba-4635-47e4-98b4-d943064e2cf4
+    Lesson [1]: कार्तीय तल (Cartesian Plane) - ID: 44c0321c-c61b-4248-8bf7-17d066691909
+    Lesson [2]: निर्देशांक (Coordinates) - ID: 53b177f8-b291-498e-8de9-046e2906e1b4
+    Lesson [3]: दूरी सूत्र (Distance Formula) - ID: 18bc5a01-03e6-4685-b5b0-eca599ec6ccd
+    Lesson [4]: मध्यबिंदु सूत्र (Midpoint Formula) - ID: ba44d1e5-2083-4b76-92a0-bd18f8798169
+    Lesson [5]: रेखाएं (Lines) - ID: a655b765-80b0-4a10-825c-0b4566713ede
+    Lesson [6]: ढलान (Slope) - ID: 46cecb9b-8fbb-4945-8ab2-5f5e787a9ab0
+    Lesson [7]: अंतःखंड (Intercepts) - ID: 415c690c-35f6-4c7c-aa6b-e73a60029844
+    Lesson [8]: रेखाओं के समीकरण (Equations of Lines) - ID: ccd04680-e36d-4c3b-be28-19389a8c3cc4
+  Chapter [7]: फलनों के ग्राफ (Graphs of Functions) - ID: c56cc191-2fb4-4d27-bfc2-654ad843b628
+    Lesson [1]: फलनों की कल्पना करना (Visualizing Functions) - ID: afa91576-2091-4b52-8607-6211ec3acd65
+    Lesson [2]: रैखिक फलन (Linear Functions) - ID: 102ca56c-cf24-43c2-81e3-f101d7b4cdf4
+    Lesson [3]: द्विघात फलन (Quadratic Functions) - ID: 25c1aebb-fe5c-41f3-bd93-598682de0d33
+    Lesson [4]: बहुपद फलन (Polynomial Functions) - ID: e05271d5-3db6-4c59-a973-553ca5f1582f
+    Lesson [5]: परिमेय फलन (Rational Functions) - ID: cb6ce9f8-bba8-4d73-820c-e2f5084b3257
+    Lesson [6]: रूपांतरण (Transformations) - ID: 49a5453f-9057-4b5f-aabd-8d6a23414135
+  Chapter [8]: त्रिकोणमिति मूल बातें (Trigonometry Basics) - ID: 5f8a5a39-e1c1-4827-ae76-27b53fc832fb
+    Lesson [1]: कोण (Angles) - ID: 0f609ec2-383c-421e-b649-6ebc5ed4d988
+    Lesson [2]: रेडियन बनाम डिग्री (Radians vs Degrees) - ID: 0f7d70a7-cbbc-42d0-8ad4-6997b88f3abb
+    Lesson [3]: समकोण त्रिभुज (Right Triangles) - ID: 5526c3cc-1f48-4d88-a529-e2c589d37bc8
+    Lesson [4]: साइन, कोसाइन, टेंजेंट (Sine, Cosine, Tangent) - ID: c4caa29b-757f-4d44-93e4-dc8e1ba12665
+    Lesson [5]: इकाई वृत्त (Unit Circle) - ID: 84b64c6c-d628-440d-8176-1aa766dbc991
+    Lesson [6]: त्रिकोणमितीय ग्राफ (Trigonometric Graphs) - ID: 10b9383f-d992-404f-aaad-461a287fdbfa
+    Lesson [7]: त्रिकोणमितीय सर्वसमिकाएं (Trigonometric Identities) - ID: 81d56a07-d9fe-4e77-a9bc-64b023c1cde5
+  Chapter [9]: घातांक और लघुगणक (Exponentials and Logarithms) - ID: c94038f6-67e5-4ae8-aa19-6963a41363e3
+    Lesson [1]: घातांकीय वृद्धि (Exponential Growth) - ID: e1db4355-5d47-4ade-92d2-0eb699cc92ec
+    Lesson [2]: संख्या e (The Number e) - ID: b113bc5b-3f3f-45a7-a6ef-01fbe9bffdfc
+    Lesson [3]: लघुगणक (Logarithms) - ID: e86ad9d4-1dff-4927-a590-8248754248d2
+    Lesson [4]: प्राकृतिक लघुगणक (Natural Logarithms) - ID: 8016f6b9-bc9f-4eb8-b6a7-4fac4998ba46
+    Lesson [5]: लघुगणक के गुण (Properties of Logarithms) - ID: d2b6375d-1d43-4695-b512-14b750dcdc09
+    Lesson [6]: घातांकीय समीकरण हल करना (Solving Exponential Equations) - ID: 9cbf61be-2286-4bb2-b89c-1ce57a530c6a
+Course: सीमाएं: कैलकुलस का जन्म (Limits: The Birth of Calculus) (hi) - ID: 3a043b21-44c7-4b48-bb55-42bd98b68a8d
+  Chapter [1]: बीजगणित के साथ समस्या (The Problem with Algebra) - ID: b592e8fd-63d0-41d3-9692-74ed37e8690d
+    Lesson [1]: बीजगणित के साथ समस्या (The Problem with Algebra) - ID: e37d0aaa-c6a3-4248-885b-6951219a1750
+  Chapter [2]: ज़ेनो के विरोधाभास (Zeno's Paradoxes) - ID: 90afe395-6c33-43a2-b69b-3a9a90bb9602
+    Lesson [1]: ज़ेनो के विरोधाभास (Zeno's Paradoxes) - ID: 776f2a8a-4ee5-4d81-a5c9-e615045b6424
+  Chapter [3]: तात्कालिक वेग (Instantaneous Velocity) - ID: ca85eba2-ff04-45eb-b0ba-ed6da6ea4ff5
+    Lesson [1]: तात्कालिक वेग (Instantaneous Velocity) - ID: 46510b2b-b9db-4c93-845d-94a4cde19f68
+  Chapter [4]: सीमा क्या है? (What is a Limit?) - ID: 34fa4347-338b-41c2-9ddd-b69493dec157
+    Lesson [1]: सीमा क्या है? (What is a Limit?) - ID: 583f965f-4a41-48b3-bfed-fcd3f18872e4
+  Chapter [5]: अनंत प्रक्रियाएं (Infinite Processes) - ID: cd7af890-6926-44a2-b478-27719571f453
+    Lesson [1]: अनंत प्रक्रियाएं (Infinite Processes) - ID: 80c57f13-7ffa-4a0f-82ae-e14f496ef319
+  Chapter [6]: प्रसिद्ध सीमाएं (Famous Limits) - ID: cd38f768-edc2-4101-8b31-5dec81ea6b32
+    Lesson [1]: प्रसिद्ध सीमाएं (Famous Limits) - ID: f7195474-9b76-4ad9-b5df-693cff6c3eaf
+  Chapter [7]: सीमा तकनीकें (Limit Techniques) - ID: 60a46e50-9e36-46cf-9936-c965ac1141bc
+    Lesson [1]: सीमा तकनीकें (Limit Techniques) - ID: 4010a51c-3e6f-4ec4-a73e-b040da9e5ecd
+  Chapter [8]: एकतरफा सीमाएं (One-sided Limits) - ID: 45557c80-1a76-48ac-b9b9-a444bdf0f0d4
+    Lesson [1]: एकतरफा सीमाएं (One-sided Limits) - ID: 4f14ffb0-2401-461d-85d7-3a4e3b4c102d
+  Chapter [9]: अनंत सीमाएं (Infinite Limits) - ID: 3687423f-c98e-4c1b-8ec2-2322a7b2d5db
+    Lesson [1]: अनंत सीमाएं (Infinite Limits) - ID: 34f44d19-4a47-435f-9e19-06dce21fc115
+  Chapter [10]: सीमाओं के अनुप्रयोग (Applications of Limits) - ID: 42607ffa-28ea-4b45-96fb-c907788bca55
+    Lesson [1]: सीमाओं के अनुप्रयोग (Applications of Limits) - ID: 6eb7263a-221c-4abe-9368-be4e8be5068f
+Course: अवकलन कैलकुलस (Differential Calculus) (hi) - ID: 932264ef-3bed-4d53-bf21-a554d50e585d
+  Chapter [1]: अवकलज (The Derivative) - ID: ba3c14e5-d8a8-44ad-8be8-6efaa12e5885
+    Lesson [1]: अवकलज (The Derivative) - ID: b172537f-3317-4195-9c50-2a025b731f61
+  Chapter [2]: प्रथम सिद्धांतों से अवकलज (Derivative from First Principles) - ID: 2d22a065-d000-4c87-9aa6-b19be4d2f6f1
+    Lesson [1]: प्रथम सिद्धांतों से अवकलज (Derivative from First Principles) - ID: 58834d23-720e-4f4a-9bde-6d805ed7d2f9
+  Chapter [3]: अवकलज नियम (Derivative Rules) - ID: 252586a0-070c-4d23-a78e-b0ffcba8c0b0
+    Lesson [1]: स्थिरांक नियम (Constant Rule) - ID: 984e612c-e738-4b00-b2b9-3c84a33e2fd8
+    Lesson [2]: घात नियम (Power Rule) - ID: afb85292-f7c2-4879-8d6f-1db1302662c8
+    Lesson [3]: योग नियम (Sum Rule) - ID: 64c70703-3b18-490f-9df6-cca09dfd9054
+    Lesson [4]: गुणनफल नियम (Product Rule) - ID: f8d665c2-08ee-411f-bfa9-e8917c847efc
+    Lesson [5]: भागफल नियम (Quotient Rule) - ID: 03215fa8-9c04-4396-a729-712bf7263336
+    Lesson [6]: श्रृंखला नियम (Chain Rule) - ID: 78fe1356-c98b-4896-bae3-f4b97246074f
+  Chapter [4]: सामान्य फलनों के अवकलज (Derivatives of Common Functions) - ID: 35cbb09e-0838-4a66-927d-00fa71f0a61a
+    Lesson [1]: बहुपद (Polynomial) - ID: 6a4ebc23-62e1-4da2-af16-68f1824583ac
+    Lesson [2]: घातांकीय (Exponential) - ID: 353019a1-287d-4476-bc03-20eb61753801
+    Lesson [3]: लघुगणकीय (Logarithmic) - ID: 1e0c146c-6b1f-41f2-b4d4-eaf529987c5e
+    Lesson [4]: त्रिकोणमितीय (Trigonometric) - ID: 4f47cf31-e704-4995-8062-2d301cdb2397
+    Lesson [5]: प्रतिलोम त्रिकोणमितीय (Inverse Trigonometric) - ID: 28981f52-0811-4519-8991-5312b0a15fab
+  Chapter [5]: अस्पष्ट अवकलन (Implicit Differentiation) - ID: 7471efba-e038-4d2f-adb5-ad867099ff0b
+    Lesson [1]: अस्पष्ट अवकलन (Implicit Differentiation) - ID: 7da76d24-9ca0-45ff-96ea-41be05afc3f7
+  Chapter [6]: उच्च कोटि के अवकलज (Higher Derivatives) - ID: 34b92bd2-1578-4486-aaee-675c87773352
+    Lesson [1]: उच्च कोटि के अवकलज (Higher Derivatives) - ID: fe871dc7-49ff-41af-b1f7-3bed702909bd
+  Chapter [7]: संबंधित दरें (Related Rates) - ID: 9fc182fb-b078-41fa-80bc-e0e8af9595fd
+    Lesson [1]: संबंधित दरें (Related Rates) - ID: 40b4cb43-cdd5-4f7a-b86f-19ae873ea5d5
+  Chapter [8]: अनुकूलन (Optimization) - ID: 5f6c1937-bcbd-4c7b-8e8b-44e8ff5bbddb
+    Lesson [1]: अनुकूलन (Optimization) - ID: c4e40f80-a3bd-462d-83bb-770d980bbeb8
+  Chapter [9]: वक्र आरेखन (Curve Sketching) - ID: 7f9f67f2-2b85-45bc-950d-d6db545bb30b
+    Lesson [1]: वक्र आरेखन (Curve Sketching) - ID: c2454d9f-785c-4c5c-ac0d-85cdb250153e
+  Chapter [10]: न्यूटन की विधि (Newton's Method) - ID: 2c162e5f-9a56-4684-9329-f43b1f2f2327
+    Lesson [1]: न्यूटन की विधि (Newton's Method) - ID: 2469a493-c207-4865-8ec8-08accc986ad0
+Course: समाकलन कैलकुलस (Integral Calculus) (hi) - ID: 3851683c-9d03-4b11-ba32-ea49624063de
+  Chapter [1]: समाकलन क्यों मौजूद है? (Why Integration Exists) - ID: f7a259d0-22cc-44d1-ace3-ea8f137667d2
+    Lesson [1]: समाकलन क्यों मौजूद है? (Why Integration Exists) - ID: 860a993e-7fd1-4944-8e4b-2f17d1324986
+  Chapter [2]: वक्रों के नीचे का क्षेत्रफल (Area Under Curves) - ID: fe77a416-f41b-408d-bc4b-21a4cb64b13e
+    Lesson [1]: वक्रों के नीचे का क्षेत्रफल (Area Under Curves) - ID: b6ccc772-f6b5-4159-838b-3c886ddb77b0
+  Chapter [3]: रीमैन योग (Riemann Sums) - ID: 71b7bb94-392f-4631-831b-dd446df2454e
+    Lesson [1]: रीमैन योग (Riemann Sums) - ID: 18e5baca-91d2-42b4-a65a-11395ebffc28
+  Chapter [4]: निश्चित समाकलन (Definite Integrals) - ID: 26f839b0-ec59-4127-b702-be3d30bde19c
+    Lesson [1]: निश्चित समाकलन (Definite Integrals) - ID: 5d8e832b-6c17-49b6-a74f-783ff69f4534
+  Chapter [5]: कैलकुलस का मौलिक प्रमेय (Fundamental Theorem of Calculus) - ID: aa424bae-a080-40b7-96a8-458c7122ba44
+    Lesson [1]: कैलकुलस का मौलिक प्रमेय (Fundamental Theorem of Calculus) - ID: 62d6737d-d8de-4f1b-8a6b-fd670cb9ee48
+  Chapter [6]: अनिश्चित समाकलन (Indefinite Integrals) - ID: f2dc7e9c-d2c6-4595-9328-390f1f1c996d
+    Lesson [1]: अनिश्चित समाकलन (Indefinite Integrals) - ID: c8fe00d4-9d21-4c0f-886d-943cc5841353
+  Chapter [7]: प्रतिस्थापन (Substitution) - ID: f10a5edc-41ea-42d0-b35c-1a0e83aaac7a
+    Lesson [1]: प्रतिस्थापन (Substitution) - ID: 06c9a4d8-dc52-4b18-9a66-769b44e66641
+  Chapter [8]: खंडशः समाकलन (Integration by Parts) - ID: dbf4e108-95ec-4a58-9db3-c6866f6830fe
+    Lesson [1]: खंडशः समाकलन (Integration by Parts) - ID: b3d9a63b-3fab-4735-86ae-e593f469c1ed
+  Chapter [9]: आंशिक भिन्न (Partial Fractions) - ID: a76d9828-edc1-4518-acc6-99e60e3717a9
+    Lesson [1]: आंशिक भिन्न (Partial Fractions) - ID: 2622e1ae-afdd-4c7c-900d-cc95542430b2
+  Chapter [10]: त्रिकोणमितीय समाकलन (Trigonometric Integrals) - ID: 42eb2a08-25d3-4a06-8f27-490324e82185
+    Lesson [1]: त्रिकोणमितीय समाकलन (Trigonometric Integrals) - ID: 57c00d1d-e1de-4640-bb87-03fe51d57e90
+  Chapter [11]: अनुचित समाकलन (Improper Integrals) - ID: 84494388-125b-478e-b855-8f37bd9ce6d5
+    Lesson [1]: अनुचित समाकलन (Improper Integrals) - ID: 4f4fbc8b-b4bd-4802-8482-dc7cb5b22970
+  Chapter [12]: संख्यात्मक समाकलन (Numerical Integration) - ID: b53cb401-cad7-4a47-9c40-b9b6e7ba08fe
+    Lesson [1]: संख्यात्मक समाकलन (Numerical Integration) - ID: 884a27c5-1270-4d70-a034-b86e06ce746f
+  Chapter [13]: समाकलन के अनुप्रयोग (Applications of Integration) - ID: 733985c1-c77d-4f0e-b2d3-8796e366a551
+    Lesson [1]: क्षेत्रफल (Area) - ID: 3930fa40-c2b7-4add-93f8-1bd0e1ef201f
+    Lesson [2]: आयतन (Volume) - ID: 0758b170-7ea1-45b2-b13f-85308445ed56
+    Lesson [3]: चाप की लंबाई (Arc Length) - ID: 9c904409-974f-41de-b823-c46d42093842
+    Lesson [4]: सतह का क्षेत्रफल (Surface Area) - ID: 815f54f5-c915-47c1-b678-36b1893c81fc
+    Lesson [5]: कार्य (Work) - ID: bba44142-18b6-44e1-b0fe-69ea26522d2a
+    Lesson [6]: द्रव दबाव (Fluid Pressure) - ID: c750344b-0410-4f84-bb42-fc7d9b03d8a7
+    Lesson [7]: द्रव्यमान का केंद्र (Center of Mass) - ID: 173f5d8b-9c24-49b7-a658-cd56c19cb57b
+Course: अनुक्रम और श्रेणियां (Sequences and Series) (hi) - ID: d1d1d5b1-9550-48b4-9871-29921282ee16
+  Chapter [1]: अनुक्रम (Sequences) - ID: a375771d-7f9f-4714-b796-e639a80b7bb0
+    Lesson [1]: अनुक्रम (Sequences) - ID: a71ef527-bc5a-498a-b1cf-f5fa877c6ac7
+  Chapter [2]: अनंत श्रेणियां (Infinite Series) - ID: 7973515f-235a-4a53-8b84-d02b6d00c275
+    Lesson [1]: अनंत श्रेणियां (Infinite Series) - ID: c4400c88-8d92-4c2e-8185-53fdd48bb1fa
+  Chapter [3]: अभिसरण (Convergence) - ID: 9276032c-53fe-4086-823b-2710f66fc61f
+    Lesson [1]: अभिसरण (Convergence) - ID: c035b02f-cced-42f8-8b66-4e9b9115e9ac
+  Chapter [4]: अभिसरण परीक्षण (Convergence Tests) - ID: 130294ce-ed73-4c37-b04d-65cc0cc97446
+    Lesson [1]: अभिसरण परीक्षण (Convergence Tests) - ID: c914c9c1-fa78-4846-971d-ff188d266609
+  Chapter [5]: घात श्रेणियां (Power Series) - ID: 2412363b-8359-4444-9987-b6e99918d4ae
+    Lesson [1]: घात श्रेणियां (Power Series) - ID: 602b5f5c-6e9b-453a-91b4-281f6d9ed4f8
+  Chapter [6]: टेलर श्रेणियां (Taylor Series) - ID: 42ca7f3e-793e-452e-b6ff-445c4677eaba
+    Lesson [1]: टेलर श्रेणियां (Taylor Series) - ID: 40f3cebf-ad33-4ffc-a4bb-0b6e8f208fe9
+  Chapter [7]: मैकलॉरिन श्रेणियां (Maclaurin Series) - ID: ebd34b2e-7b1c-4827-a3d7-a11c005e2cd4
+    Lesson [1]: मैकलॉरिन श्रेणियां (Maclaurin Series) - ID: a5478f3c-35e0-4284-a36a-44f27ef0066a
+  Chapter [8]: अनुप्रयोग (Applications) - ID: a670dd38-cbaa-4788-8afe-1ee23ff01d4a
+    Lesson [1]: अनुप्रयोग (Applications) - ID: d9f3aa4d-7935-449a-9c92-bdebbf4f43a2
+Course: बहुचर कैलकुलस (Multivariable Calculus) (hi) - ID: a267eaf5-d14f-4e77-9163-e5872d32cd6c
+  Chapter [1]: सदिश (Vectors) - ID: cb78851a-9bbd-4cea-95e0-f6ddf9919e2d
+    Lesson [1]: सदिश (Vectors) - ID: 0c81d3ce-ba0f-469c-ba0d-3c8b097daeba
+  Chapter [2]: 3D निर्देशांक ज्यामिति (3D Coordinate Geometry) - ID: 5042bf03-69ec-4d2b-b67b-9298287070e1
+    Lesson [1]: 3D निर्देशांक ज्यामिति (3D Coordinate Geometry) - ID: aeffdf57-05ad-4f38-a486-72ec01d5dc8d
+  Chapter [3]: कई चरों के फलन (Functions of Several Variables) - ID: 94ea9201-05c1-43ca-b49d-da959b375e41
+    Lesson [1]: कई चरों के फलन (Functions of Several Variables) - ID: 3049d489-3128-477e-be43-610913a2384e
+  Chapter [4]: आंशिक अवकलज (Partial Derivatives) - ID: a05a8ab4-bfca-4153-8f87-03c0b7603786
+    Lesson [1]: आंशिक अवकलज (Partial Derivatives) - ID: 7c48d6bd-bfbd-49ac-bd23-657cee45b407
+  Chapter [5]: प्रवणता (Gradient) - ID: 98f0bada-a826-481e-aea3-52edb58e4acb
+    Lesson [1]: प्रवणता (Gradient) - ID: 9748bd43-cc7e-43d0-981a-1bbc64fcb655
+  Chapter [6]: दिशिक अवकलज (Directional Derivatives) - ID: 49e1bf39-7e30-40c7-90e4-877d8a6f014d
+    Lesson [1]: दिशिक अवकलज (Directional Derivatives) - ID: ec30af80-a334-4147-af15-140205270b7a
+  Chapter [7]: बहु समाकलन (Multiple Integrals) - ID: 30be905e-423f-432b-a553-f6174829fb06
+    Lesson [1]: बहु समाकलन (Multiple Integrals) - ID: 8ed582bf-a4e7-4bf9-83c7-5f46f4e9021b
+  Chapter [8]: रेखा समाकलन (Line Integrals) - ID: 2d64cecc-63c3-48b1-9015-f9c6b2699e66
+    Lesson [1]: रेखा समाकलन (Line Integrals) - ID: 22d22a04-c88b-4528-a825-f77eee1676f4
+  Chapter [9]: पृष्ठ समाकलन (Surface Integrals) - ID: 2e2e8819-9519-4346-9087-b82e24c9c5cd
+    Lesson [1]: पृष्ठ समाकलन (Surface Integrals) - ID: 4ec7ce24-f0db-4216-860b-d1f50169baa1
+  Chapter [10]: सदिश कैलकुलस (Vector Calculus) - ID: 417be3b7-78ed-4560-b69a-a1b54d1bc83b
+    Lesson [1]: अपसरण (Divergence) - ID: 4c42ef4e-5ab5-4c2b-ba17-d1e59e37bfc7
+    Lesson [2]: कर्ल (Curl) - ID: 469ebf1c-19b2-4c55-b5fc-780723d861b0
+    Lesson [3]: प्रवणता प्रमेय (Gradient Theorem) - ID: 1aec6ef6-1aed-4983-be68-5ed45a95fe1d
+    Lesson [4]: ग्रीन का प्रमेय (Green's Theorem) - ID: 4bb18caf-3642-4068-8e8b-19b9114517af
+    Lesson [5]: स्टोक्स का प्रमेय (Stokes' Theorem) - ID: 644890d2-817e-48d7-915a-743110d1240f
+    Lesson [6]: अपसरण प्रमेय (Divergence Theorem) - ID: a4f2d6b8-484f-4374-b740-ec2c30dff0c7
+Course: अवकल समीकरण (Differential Equations) (hi) - ID: 706468a4-16fe-4cd1-8736-c4d90d5ad3d2
+  Chapter [1]: अवकल समीकरण क्या है? (What is a Differential Equation?) - ID: a9323a9c-d79a-404f-a4b2-a82e63536713
+    Lesson [1]: अवकल समीकरण क्या है? (What is a Differential Equation?) - ID: 4cc91d4b-ccf2-44f8-9494-784ad2b8abfd
+  Chapter [2]: प्रथम-कोटि के समीकरण (First-Order Equations) - ID: ceeb7084-801c-43e3-85b9-2b62d7a953d6
+    Lesson [1]: प्रथम-कोटि के समीकरण (First-Order Equations) - ID: 2b4bfc1f-0a7e-4f3b-853e-27de0a5b66b3
+  Chapter [3]: पृथक्करणीय समीकरण (Separable Equations) - ID: fec50adc-fa89-4ffa-985d-2f9a9cd64b3d
+    Lesson [1]: पृथक्करणीय समीकरण (Separable Equations) - ID: f950e590-9bbc-4f18-8130-82820245add8
+  Chapter [4]: रैखिक अवकल समीकरण (Linear Differential Equations) - ID: c67710d7-4a52-4042-9afd-095996aba725
+    Lesson [1]: रैखिक अवकल समीकरण (Linear Differential Equations) - ID: 26790ad9-4600-4463-9a92-fd53663465ee
+  Chapter [5]: द्वितीय-कोटि के अवकल समीकरण (Second-Order Differential Equations) - ID: 0b8c8ee9-d237-4059-8842-cf4afdabed1e
+    Lesson [1]: द्वितीय-कोटि के अवकल समीकरण (Second-Order Differential Equations) - ID: a6eab15f-4fc5-4de9-921f-675ff8a22657
+  Chapter [6]: दोलन (Oscillations) - ID: f2bac209-afd3-4416-b74b-51d3e594014d
+    Lesson [1]: दोलन (Oscillations) - ID: 147b29ec-95ec-4287-a53a-c7797507d6f7
+  Chapter [7]: घातांकीय वृद्धि और क्षय (Exponential Growth and Decay) - ID: 864667c7-68ae-45df-93cb-c2bb90223ebf
+    Lesson [1]: घातांकीय वृद्धि और क्षय (Exponential Growth and Decay) - ID: c5eb665b-c9fb-4e60-80f2-f574d94572fc
+  Chapter [8]: अवकल समीकरणों की प्रणालियाँ (Systems of Differential Equations) - ID: 4cb4dc96-2622-42e5-afa3-904b4d9c52dd
+    Lesson [1]: अवकल समीकरणों की प्रणालियाँ (Systems of Differential Equations) - ID: 13373c12-f72b-4394-9e46-bc7da6f665c8
+  Chapter [9]: संख्यात्मक विधियाँ (Numerical Methods) - ID: fa834748-8298-472c-8ce0-583f9a7714f3
+    Lesson [1]: संख्यात्मक विधियाँ (Numerical Methods) - ID: 16b7f706-d380-4417-8c24-7a3326fcd060
+Course: कैलकुलस के अनुप्रयोग (Calculus Applications) (hi) - ID: 103b210c-9d31-493c-8401-e2069ae4d913
+  Chapter [1]: यांत्रिकी (Mechanics) - ID: db74483a-b3ed-494a-ad49-d76a8e39a5d4
+    Lesson [1]: यांत्रिकी (Mechanics) - ID: 631c3fc6-d9dc-49b9-8f8a-f7b95917551e
+  Chapter [2]: विद्युत और चुंबकत्व (Electricity and Magnetism) - ID: 747e2d77-d2e5-4a06-a10d-70bc3f91797e
+    Lesson [1]: विद्युत और चुंबकत्व (Electricity and Magnetism) - ID: c81baafc-a6d9-4aea-b314-cb3df25a8bb3
+  Chapter [3]: ऊष्मागतिकी (Thermodynamics) - ID: 2df49dc1-99ed-4444-ad83-21d4838831f8
+    Lesson [1]: ऊष्मागतिकी (Thermodynamics) - ID: 9a44b080-9d0e-452b-8fb2-024d6c729bcd
+  Chapter [4]: द्रव यांत्रिकी (Fluid Mechanics) - ID: 2a278422-194f-41d6-ad6d-3a179e2b2c88
+    Lesson [1]: द्रव यांत्रिकी (Fluid Mechanics) - ID: 937e4987-22a5-4256-91f6-b47b6ba45d61
+  Chapter [5]: अर्थशास्त्र (Economics) - ID: 347051b5-c6fa-462a-8c7b-2a13591f5437
+    Lesson [1]: अर्थशास्त्र (Economics) - ID: dd35e32e-a6b9-4196-a9c6-76c8a157daa0
+  Chapter [6]: मशीन लर्निंग (Machine Learning) - ID: cbea11f9-0e49-4305-93d5-321ff9b3e62b
+    Lesson [1]: मशीन लर्निंग (Machine Learning) - ID: d3898bdf-d1eb-478d-92fa-17e2c7cad015
+  Chapter [7]: कंप्यूटर ग्राफिक्स (Computer Graphics) - ID: d7d9dfd5-3ed2-4e82-b6e2-abcfbf31235f
+    Lesson [1]: कंप्यूटर ग्राफिक्स (Computer Graphics) - ID: a81791d9-6593-4daf-8743-49567ad0ea60
+  Chapter [8]: गेम भौतिकी (Game Physics) - ID: 68efc3e4-f473-4be7-aa7e-dbe977a3c513
+    Lesson [1]: गेम भौतिकी (Game Physics) - ID: f2184ad7-f4ac-4f93-abb7-6ffdd7707979
+  Chapter [9]: सिग्नल प्रोसेसिंग (Signal Processing) - ID: de0629e7-d275-480c-8a27-886743878085
+    Lesson [1]: सिग्नल प्रोसेसिंग (Signal Processing) - ID: e9aa70de-99f3-46bb-b3ea-608a30a0f208
+  Chapter [10]: क्वांटम यांत्रिकी (Quantum Mechanics) - ID: f3505a75-1ca3-406d-a663-313851842860
+    Lesson [1]: क्वांटम यांत्रिकी (Quantum Mechanics) - ID: 82284739-2a68-4835-93fa-0f251362f4e5
+Course: गणितीय परिपक्वता (Mathematical Maturity) (hi) - ID: 20beea28-5ef9-4482-938c-354f48229cf7
+  Chapter [1]: तर्क और प्रमाण तकनीक (Logic and Proof Techniques) - ID: 5e56c94a-f85e-4e13-87f7-872f7b3d9985
+    Lesson [1]: तर्क और प्रमाण तकनीक (Logic and Proof Techniques) - ID: adc1fcde-2d1f-443b-8513-ba1448f59ac9
+  Chapter [2]: समुच्चय सिद्धांत (Set Theory) - ID: 7b6b978c-d9e6-4e9b-9c8c-3b52335a0716
+    Lesson [1]: समुच्चय सिद्धांत (Set Theory) - ID: 34ed5165-5fab-4065-a1e2-828f4882813c
+  Chapter [3]: फलन का पुनरीक्षण (Functions Revisited) - ID: 3a9c5619-bcce-412f-878e-158eaba482a7
+    Lesson [1]: फलन का पुनरीक्षण (Functions Revisited) - ID: 84e7efd2-0ed3-4a1b-8047-151333adf747
+  Chapter [4]: कठोर सीमाएं (Rigorous Limits) - ID: 59e6d1da-d215-4e9e-b46e-f72ee12a5657
+    Lesson [1]: कठोर सीमाएं (Rigorous Limits (ε–δ Definition)) - ID: 9c3d91ae-e11e-4a77-ba95-22d046db8695
+  Chapter [5]: कठोर सांतत्य (Rigorous Continuity) - ID: 23dc7676-f11a-495d-9561-bbe62ac9b552
+    Lesson [1]: कठोर सांतत्य (Rigorous Continuity) - ID: 64d8d4b7-3d0e-49d3-ba2c-fb622481dec0
+  Chapter [6]: कठोर अवकलनीयता (Rigorous Differentiability) - ID: 6a0166da-717f-4eb0-af41-f172216775bd
+    Lesson [1]: कठोर अवकलनीयता (Rigorous Differentiability) - ID: 112addc3-b186-4ce7-b82e-4c968d6498be
+  Chapter [7]: कठोर समाकलन (Rigorous Integration) - ID: 20c45d48-c8f1-486d-bcdc-c4f8046d3396
+    Lesson [1]: कठोर समाकलन (Rigorous Integration) - ID: 98923aee-1c8b-4e05-955e-7ae9a6fd14b0
+  Chapter [8]: वास्तविक विश्लेषण पूर्वावलोकन (Real Analysis Preview) - ID: 7380382c-c9b9-4ef3-9b68-4552183a7194
+    Lesson [1]: वास्तविक विश्लेषण पूर्वावलोकन (Real Analysis Preview) - ID: 3019ebcf-82ee-47eb-b5c0-caadfd9cc48c

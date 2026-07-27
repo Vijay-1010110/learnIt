@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <!-- Simple inner shadow for depth -->
+    <filter id="inner-shadow">
+      <feOffset dx="2" dy="2"/>
+      <feGaussianBlur stdDeviation="3" result="offset-blur"/>
+      <feComposite operator="out" in="SourceGraphic" in2="offset-blur" result="inverse"/>
+      <feFlood flood-color="black" flood-opacity="0.5" result="color"/>
+      <feComposite operator="in" in="color" in2="inverse" result="shadow"/>
+      <feComposite operator="over" in="shadow" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+
+  <text x="200" y="50" font-family="sans-serif" font-weight="bold" font-size="24" fill="#94a3b8" text-anchor="middle">Nested Boxes</text>
+
+  <!-- Rationals Tray (Outer) -->
+  <g>
+    <rect x="60" y="120" width="280" height="200" rx="16" fill="#f59e0b" opacity="0.15" />
+    <rect x="60" y="120" width="280" height="200" rx="16" fill="none" stroke="#f59e0b" stroke-width="4" filter="url(#inner-shadow)" />
+    <text x="75" y="145" font-family="sans-serif" font-weight="bold" font-size="14" fill="#fcd34d">Rationals</text>
+    
+    <!-- Rational Numbers outside Integers -->
+    <g transform="translate(140, 305)">
+      <text x="0" y="-4" font-family="monospace" font-weight="bold" font-size="16" fill="#fef3c7" text-anchor="middle">1</text>
+      <line x1="-10" y1="0" x2="10" y2="0" stroke="#fef3c7" stroke-width="2" />
+      <text x="0" y="14" font-family="monospace" font-weight="bold" font-size="16" fill="#fef3c7" text-anchor="middle">2</text>
+    </g>
+    <g transform="translate(260, 305)">
+      <text x="-15" y="5" font-family="monospace" font-weight="bold" font-size="16" fill="#fef3c7" text-anchor="middle">-</text>
+      <text x="0" y="-4" font-family="monospace" font-weight="bold" font-size="16" fill="#fef3c7" text-anchor="middle">3</text>
+      <line x1="-10" y1="0" x2="10" y2="0" stroke="#fef3c7" stroke-width="2" />
+      <text x="0" y="14" font-family="monospace" font-weight="bold" font-size="16" fill="#fef3c7" text-anchor="middle">4</text>
+    </g>
+  </g>
+
+  <!-- Integers Tray (Middle) -->
+  <g>
+    <rect x="100" y="150" width="200" height="140" rx="12" fill="#3b82f6" opacity="0.25" />
+    <rect x="100" y="150" width="200" height="140" rx="12" fill="none" stroke="#3b82f6" stroke-width="4" filter="url(#inner-shadow)" />
+    <text x="115" y="175" font-family="sans-serif" font-weight="bold" font-size="14" fill="#93c5fd">Integers</text>
+    
+    <text x="200" y="278" font-family="monospace" font-weight="bold" font-size="18" fill="#eff6ff" text-anchor="middle">-1, 0</text>
+  </g>
+
+  <!-- Counting Tray (Inner) -->
+  <g>
+    <rect x="140" y="180" width="120" height="80" rx="8" fill="#22c55e" opacity="0.35" />
+    <rect x="140" y="180" width="120" height="80" rx="8" fill="none" stroke="#22c55e" stroke-width="4" filter="url(#inner-shadow)" />
+    <text x="150" y="200" font-family="sans-serif" font-weight="bold" font-size="12" fill="#86efac">Counting</text>
+    
+    <text x="200" y="235" font-family="monospace" font-weight="bold" font-size="20" fill="#f0fdf4" text-anchor="middle">1, 2, 3</text>
+  </g>
+</svg>

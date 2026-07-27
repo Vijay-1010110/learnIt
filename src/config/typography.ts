@@ -28,8 +28,8 @@ export const languageTypography: Record<string, TypographyConfig> = {
     headingMarginTop: '2.5em',
     headingMarginBottom: '1.5em',
     hasDivider: true,
-    dividerWidth: '60px',
-    dividerColor: 'rgba(255, 255, 255, 0.25)',
+    dividerWidth: '100%',
+    dividerColor: 'linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.05))',
   }
   // Add other languages here in the future, e.g., 'ar' for Arabic (RTL, custom line-height)
 };

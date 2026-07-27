@@ -28,7 +28,7 @@ type Lesson = {
   slides: Slide[];
 };
 
-export default function LessonPlayer({ lesson, nextLessonId, alternateLessons = {} }: { lesson: Lesson, nextLessonId?: string | null, alternateLessons?: Record<string, string> }) {
+export default function LessonPlayer({ lesson, nextLessonId, isNextChapter = false, alternateLessons = {} }: { lesson: Lesson, nextLessonId?: string | null, isNextChapter?: boolean, alternateLessons?: Record<string, string> }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isCompleting, setIsCompleting] = useState(false);
   const [showCompletion, setShowCompletion] = useState(false);
@@ -72,6 +72,7 @@ export default function LessonPlayer({ lesson, nextLessonId, alternateLessons = 
       setTimeout(() => {
         setIsCompleting(false);
         setShowCompletion(true);
+        router.refresh(); // Force Next.js to flush client router cache so progress reflects immediately
       }, 2000);
     }
   };
@@ -260,7 +261,7 @@ export default function LessonPlayer({ lesson, nextLessonId, alternateLessons = 
                   onClick={() => router.push(`/lessons/${nextLessonId}`)}
                   className={`btn btn-primary ${styles.completionButton}`}
                 >
-                  Continue to Next Lesson
+                  {isNextChapter ? 'Continue to Next Chapter' : 'Continue to Next Lesson'}
                 </button>
               ) : (
                 <button 

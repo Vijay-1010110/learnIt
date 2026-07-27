@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <filter id="glow-track" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glow-dot" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <text x="200" y="40" font-family="sans-serif" font-weight="bold" font-size="24" fill="#94a3b8" text-anchor="middle">The Concept, Not a Number</text>
+
+  <!-- Infinity Track (Background) -->
+  <path d="M 200,200 C 250,100 350,100 350,200 C 350,300 250,300 200,200 C 150,100 50,100 50,200 C 50,300 150,300 200,200 Z" fill="none" stroke="#1e293b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Infinity Track (Glowing Core) -->
+  <path d="M 200,200 C 250,100 350,100 350,200 C 350,300 250,300 200,200 C 150,100 50,100 50,200 C 50,300 150,300 200,200 Z" fill="none" stroke="#0ea5e9" stroke-width="4" filter="url(#glow-track)" />
+
+  <!-- The Traveling Dot (representing endless counting) -->
+  <circle cx="350" cy="200" r="10" fill="#f8fafc" filter="url(#glow-dot)" />
+  
+  <!-- Motion Trail -->
+  <path d="M 330,135 C 350,140 350,170 350,200" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round" opacity="0.8" filter="url(#glow-dot)" />
+  <path d="M 300,115 C 320,120 330,125 330,135" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" opacity="0.4" />
+
+  <text x="200" y="340" font-family="sans-serif" font-weight="bold" font-size="18" fill="#38bdf8" text-anchor="middle">Not a destination. A direction.</text>
+</svg>

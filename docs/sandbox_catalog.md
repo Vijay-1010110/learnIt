@@ -29,6 +29,7 @@ When using the `SVG_SCENE` engine, you can spawn any of the following pre-built 
 - **`cannon`**: A cannon graphic used for projectile physics simulations.
 - **`ball`**: A simple sphere/ball for physics and kinematics (`x`/`y` position bindings).
 - **`rocket`**: A spaceship graphic for acceleration/thrust visualizations.
+- **`fraction`**: A reusable stacked fraction that accepts `numerator` and `denominator` props.
 - **`raw_svg` / `custom`**: A fallback component that attempts to render arbitrary SVG strings.
 - **`custom_svg`**: Advanced modular SVG asset. Supports passing a raw `<path d="...">` directly via `customProps.svgPath`. Also supports custom rotation origins (`customProps.cx` and `customProps.cy`) and moving line animations via `strokeDashoffset` bindings.
 
@@ -42,9 +43,72 @@ The following static media files are available in `public/assets/interactives/` 
 - `/assets/interactives/candle_melting.gif` - Used for observation challenges (entropy, time, physical change).
 - `/assets/interactives/observation_challenge.svg` - A fallback vector file for basic interaction testing.
 
+## 4. Course Visual Assets (`public/assets/images`)
+The following highly illustrative static SVGs are used as visual centerpieces for specific course slides. They are designed to be reusable for general mathematical concepts.
+
+**Chapter 1: Mathematical Foundations**
+- `/assets/images/questions_world.svg` - Abstract visualization of physics concepts (distance, speed).
+- `/assets/images/physical_objects.svg` - Shows physical apples vs abstract concepts.
+- `/assets/images/math_language.svg` - Equation parsing breakdown.
+- `/assets/images/growing_math.svg` - A math tree growing from arithmetic to calculus.
+- `/assets/images/measurable_properties.svg` - Properties of an apple (mass, temperature, speed).
+- `/assets/images/static_bicycle.svg` - A stationary bicycle blueprint.
+
+**Chapter 2: What is a number?**
+- `/assets/images/ch2/ch2_l1_s1_shepherd.svg` - 1-to-1 physical matching concept.
+- `/assets/images/ch2/ch2_l1_s2_abstraction.svg` - Transition from physical to abstract symbols.
+- `/assets/images/ch2/ch2_l1_s3_concept.svg` - Mental models vs physical reality (hand grasping apples vs glowing 3).
+- `/assets/images/ch2/ch2_l1_s4_logic.svg` - Math as a predictive tool (3+2=5 in a thought bubble).
+- `/assets/images/ch2/ch2_l1_s5_everywhere.svg` - Montage of numbers in reality (price tag, clock, code).
+- `/assets/images/ch2/ch2_l1_s6_limits.svg` - Thermometer dropping below zero (limits of counting).
+- `/assets/images/ch2/ch2_l2_s1_debt.svg` - Empty physical basket vs ghost apples (debt).
+- `/assets/images/ch2/ch2_l2_s2_coins.svg` - Positive/negative numbers as two sides of a coin.
+- `/assets/images/ch2/ch2_l2_s3_numberline.svg` - Number line with directional walking paths.
+- `/assets/images/ch2/ch2_l2_s4_opposites.svg` - Positive and negative blocks merging to zero.
+- `/assets/images/ch2/ch2_l2_s5_belowzero.svg` - Real world negatives (thermometer, submarine, bank app).
+- `/assets/images/ch2/ch2_l2_s6_slice.svg` - Apple being sliced (teaser for fractions).
+- `/assets/images/ch2/ch2_l3_s1_between.svg` - Apple half placed precisely on a number line.
+- `/assets/images/ch2/ch2_l3_s2_ratio.svg` - Anatomy of the fraction 1/2.
+- `/assets/images/ch2/ch2_l3_s3_zooming.svg` - Infinitely zooming number line.
+- `/assets/images/ch2/ch2_l3_s4_precision.svg` - Fractions in the real world (measuring cup, stock, ruler).
+- `/assets/images/ch2/ch2_l3_s5_square.svg` - 1x1 square with glowing diagonal (teaser for irrationals).
+- `/assets/images/ch2/ch2_l4_s1_diagonal.svg` - 1x1 square diagonal failing to be a fraction.
+- `/assets/images/ch2/ch2_l4_s5_venn.svg` - Nested Venn Diagram showing Rational and Irrational division inside the Master Collection.
+- `/assets/images/ch2/ch2_l5_s1_sorting.svg` - Visualizes chaotic raw numbers being sorted into structured systemic shelves.
+- `/assets/images/ch2/ch2_l5_s2_nested.svg` - Top-down isometric 2D trays demonstrating the nested property of Counting, Integers, and Rationals.
+- `/assets/images/ch2/ch2_l5_s3_halves.svg` - The full Venn diagram wrapped in a glowing gold "Real Numbers" ring.
+- `/assets/images/ch2/ch2_l5_s4_slider.svg` - A glowing, continuous solid number line with a digital slider mapped to points.
+- `/assets/images/ch2/ch2_l5_s5_arrows.svg` - Opposite facing arrows on the number line bridged by a "Size = 100" magnitude bracket.
+- `/assets/images/ch2/ch2_l6_s1_gas.svg` - Two wireframe cars moving in opposite directions, reading the exact same fuel used on a gas gauge.
+- `/assets/images/ch2/ch2_l6_s2_operator.svg` - Large glowing typography illustrating the absolute value operator stripping a negative sign to reveal pure magnitude.
+- `/assets/images/ch2/ch2_l6_s3_laser.svg` - An industrial laser scanning a metal rod to calculate absolute error tolerance limits.
+- `/assets/images/ch2/ch2_l6_s4_rocket.svg` - A rocket flying past exponentially growing numbers towards infinity.
+- `/assets/images/ch2/ch2_l7_s1_plus_one.svg` - A massive 999,999,999,999 with a +1 dropping in to show that you can always keep counting.
+- `/assets/images/ch2/ch2_l7_s2_figure_eight.svg` - An glowing infinity track with a traveling dot, representing direction instead of a destination.
+- `/assets/images/ch2/ch2_l7_s3_two_panels.svg` - A split-screen showing both positive and negative number lines zooming to infinity.
+- `/assets/images/ch2/ch2_l7_s4_orbit.svg` - A rocket on an orbital trajectory curve, introducing calculus and continuous change.
+- `/assets/images/ch2/ch2_l7_s5_morph_x.svg` - The culmination of Chapter 2, where the real number line morphs into a glowing letter 'x'.
+
+### Chapter 3: Variables
+- `/assets/images/ch3/ch3_l1_s1_box.svg` - Contrasts known apples with an unknown quantity in a closed cardboard box.
+- `/assets/images/ch3/ch3_l1_s2_placeholder.svg` - A glowing 'x' floating above the mysterious cardboard box.
+- `/assets/images/ch3/ch3_l1_s3_metaphor.svg` - Glowing orbs dropping into and out of an 'apples' box, demonstrating changing variables.
+- `/assets/images/ch3/ch3_l1_s4_next.svg` - A variable box interacting with a constant number block via a glowing plus sign.
+- `/assets/images/ch3/ch3_l2_s1_mix.svg` - A thought bubble visualizing the combination of known apples and an unknown box.
+- `/assets/images/ch3/ch3_l2_s2_expression.svg` - A diagram labeling the known and unknown parts of the expression `x + 5`.
+- `/assets/images/ch3/ch3_l2_s3_multiply.svg` - The expression `x + x` visually morphing into the multiplication `2 × x`.
+- `/assets/images/ch3/ch3_l2_s4_next.svg` - Two variable boxes connected by a pulsing line to tease relationships.
+- `/assets/images/ch3/ch3_l3_s1_affect.svg` - A stack of boxes driving two glowing axes upwards to show dependent change.
+- `/assets/images/ch3/ch3_l3_s2_formula.svg` - The formula `t = b × 5` with arrows showing that an input increase forces an output increase.
+- `/assets/images/ch3/ch3_l3_s3_conclusion.svg` - The relationship equation shatters into a scatter plot, teasing the upcoming Functions chapter.
+- `/assets/images/ch2/ch2_l4_s2_compare.svg` - Side-by-side comparison of rational vs irrational decimals.
+- `/assets/images/ch2/ch2_l4_s3_gaps.svg` - Missing puzzle pieces (pi, root 2) dropping into gaps.
+- `/assets/images/ch2/ch2_l4_s4_universe.svg` - Physical examples of irrational numbers in nature and geometry.
+- `/assets/images/ch2/ch2_l4_s5_buckets.svg` - Number buckets pouring into a unified river.
+
 ---
 
 ## Maintenance Rules
 1. If you add a new file to `src/components/sandbox/playgrounds`, update the **Playground Engines** table.
 2. If you add a new file to `src/components/sandbox/assets`, map it in `SVGSandbox2D.tsx` and update the **SVG Assets** list here.
-3. If you place a new media file into `public/assets/interactives`, log its path and purpose in the **Public Media Assets** list.
+3. If you place a new media file into `public/assets/interactives` or `public/assets/images`, log its path and purpose in the appropriate list.

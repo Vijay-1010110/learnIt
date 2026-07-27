@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <filter id="glow-text" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <text x="200" y="40" font-family="sans-serif" font-weight="bold" font-size="24" fill="#94a3b8" text-anchor="middle">Quantities Affect Each Other</text>
+
+  <!-- Left Axis (Number of Boxes 'b') -->
+  <line x1="80" y1="320" x2="80" y2="100" stroke="#fcd34d" stroke-width="4" stroke-linecap="round" />
+  <polygon points="80,90 75,105 85,105" fill="#fcd34d" />
+  
+  <line x1="75" y1="280" x2="85" y2="280" stroke="#fcd34d" stroke-width="2" />
+  <text x="65" y="285" font-family="monospace" font-weight="bold" font-size="16" fill="#fcd34d" text-anchor="end">1</text>
+  
+  <line x1="75" y1="220" x2="85" y2="220" stroke="#fcd34d" stroke-width="2" />
+  <text x="65" y="225" font-family="monospace" font-weight="bold" font-size="16" fill="#fcd34d" text-anchor="end">2</text>
+  
+  <line x1="75" y1="160" x2="85" y2="160" stroke="#fcd34d" stroke-width="2" />
+  <text x="65" y="165" font-family="monospace" font-weight="bold" font-size="16" fill="#fcd34d" text-anchor="end">3</text>
+
+  <text x="80" y="70" font-family="sans-serif" font-size="14" fill="#fcd34d" text-anchor="middle">Number of Boxes (b)</text>
+
+
+  <!-- Right Axis (Total Apples 't') -->
+  <line x1="320" y1="320" x2="320" y2="100" stroke="#4ade80" stroke-width="4" stroke-linecap="round" />
+  <polygon points="320,90 315,105 325,105" fill="#4ade80" />
+  
+  <line x1="315" y1="280" x2="325" y2="280" stroke="#4ade80" stroke-width="2" />
+  <text x="335" y="285" font-family="monospace" font-weight="bold" font-size="16" fill="#4ade80" text-anchor="start">5</text>
+  
+  <line x1="315" y1="220" x2="325" y2="220" stroke="#4ade80" stroke-width="2" />
+  <text x="335" y="225" font-family="monospace" font-weight="bold" font-size="16" fill="#4ade80" text-anchor="start">10</text>
+  
+  <line x1="315" y1="160" x2="325" y2="160" stroke="#4ade80" stroke-width="2" />
+  <text x="335" y="165" font-family="monospace" font-weight="bold" font-size="16" fill="#4ade80" text-anchor="start">15</text>
+
+  <text x="320" y="70" font-family="sans-serif" font-size="14" fill="#4ade80" text-anchor="middle">Total Apples (t)</text>
+
+
+  <!-- The Stack of Boxes -->
+  <!-- Box 1 (y=280 center) -->
+  <g transform="translate(200, 290)">
+    <rect x="-40" y="-30" width="80" height="60" rx="4" fill="#92400e" stroke="#78350f" stroke-width="2" />
+    <text x="0" y="5" font-family="sans-serif" font-weight="bold" font-size="16" fill="#fcd34d" text-anchor="middle">5</text>
+  </g>
+
+  <!-- Box 2 (y=220 center) -->
+  <g transform="translate(200, 230)">
+    <rect x="-40" y="-30" width="80" height="60" rx="4" fill="#92400e" stroke="#78350f" stroke-width="2" />
+    <text x="0" y="5" font-family="sans-serif" font-weight="bold" font-size="16" fill="#fcd34d" text-anchor="middle">5</text>
+  </g>
+
+  <!-- Box 3 (y=160 center) -->
+  <g transform="translate(200, 170)">
+    <rect x="-40" y="-30" width="80" height="60" rx="4" fill="#92400e" stroke="#78350f" stroke-width="2" />
+    <text x="0" y="5" font-family="sans-serif" font-weight="bold" font-size="16" fill="#fcd34d" text-anchor="middle">5</text>
+  </g>
+
+  <!-- Connection Lines bridging the levels -->
+  <line x1="85" y1="280" x2="160" y2="280" stroke="#fcd34d" stroke-width="2" stroke-dasharray="4,4" opacity="0.6" />
+  <line x1="240" y1="280" x2="315" y2="280" stroke="#4ade80" stroke-width="2" stroke-dasharray="4,4" opacity="0.6" />
+
+  <line x1="85" y1="220" x2="160" y2="220" stroke="#fcd34d" stroke-width="2" stroke-dasharray="4,4" opacity="0.6" />
+  <line x1="240" y1="220" x2="315" y2="220" stroke="#4ade80" stroke-width="2" stroke-dasharray="4,4" opacity="0.6" />
+
+  <line x1="85" y1="160" x2="160" y2="160" stroke="#fcd34d" stroke-width="2" stroke-dasharray="4,4" opacity="0.6" />
+  <line x1="240" y1="160" x2="315" y2="160" stroke="#4ade80" stroke-width="2" stroke-dasharray="4,4" opacity="0.6" />
+
+</svg>

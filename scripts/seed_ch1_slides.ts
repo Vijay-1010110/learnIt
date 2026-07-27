@@ -7,6 +7,7 @@ function getSlide1Config(lang: string) {
   return {
     schemaVersion: 2,
     playgroundType: "SVG_SCENE",
+    layout: { width: "600px" },
     viewBox: "0 80 400 300",
     variables: [
       { id: "time", value: 0, min: 0, max: 100 }
@@ -63,49 +64,87 @@ function getSlide1Config(lang: string) {
   };
 }
 
-function getSlide2Config(lang: string) {
-  const isHi = lang === 'hi';
+function getL1S2Config(lang: string) {
   return {
     schemaVersion: 2,
     playgroundType: "SVG_SCENE",
-    viewBox: "0 0 800 600",
+    layout: { width: "600px" },
+    viewBox: "-50 -50 500 500",
     objects: [
       {
         id: "bg",
         assetType: "custom_svg",
-        assetUrl: "/assets/interactives/real_world_examples.jpg",
-        baseX: 400, baseY: 300, baseScale: 6, baseColor: "#fff"
-      },
-      {
-        id: "q1",
-        assetType: "custom_svg",
-        svgPath: "M0,0 H150 V50 H0 Z",
-        baseX: 200, baseY: 200, baseScale: 1, baseColor: "rgba(0,0,0,0.7)"
+        assetUrl: "/assets/images/questions_world.svg",
+        baseX: 0, baseY: 0, baseScale: 1, baseColor: "#fff"
       }
-    ],
-    texts: [
-      { text: isHi ? "कितनी तेज़? (How fast?)" : "How fast?", x: 275, y: 225, fill: "#fff", fontSize: 24, textAnchor: "middle" }
     ]
   };
 }
 
-function getSlide3Config(lang: string) {
-  const isHi = lang === 'hi';
+function getL1S3Config(lang: string) {
   return {
     schemaVersion: 2,
     playgroundType: "SVG_SCENE",
-    viewBox: "0 0 800 600",
+    layout: { width: "600px" },
+    viewBox: "-50 -50 500 500",
     objects: [
       {
         id: "bg",
         assetType: "custom_svg",
-        assetUrl: "/assets/interactives/real_world_examples.jpg",
-        baseX: 400, baseY: 300, baseScale: 6, baseColor: "#fff",
-        customProps: { opacity: 0.5 }
+        assetUrl: "/assets/images/math_language.svg",
+        baseX: 0, baseY: 0, baseScale: 1, baseColor: "#fff"
       }
-    ],
-    texts: [
-      { text: isHi ? "दूरी (Distance) = 500m" : "Distance = 500m", x: 400, y: 300, fill: "#10b981", fontSize: 32, textAnchor: "middle", fontWeight: "bold" }
+    ]
+  };
+}
+
+function getL2S1Config(lang: string) {
+  return {
+    schemaVersion: 2,
+    playgroundType: "SVG_SCENE",
+    layout: { width: "600px" },
+    viewBox: "-50 -50 500 500",
+    objects: [
+      {
+        id: "bg",
+        assetType: "custom_svg",
+        assetUrl: "/assets/images/physical_objects.svg",
+        baseX: 0, baseY: 0, baseScale: 1, baseColor: "#fff"
+      }
+    ]
+  };
+}
+
+function getL2S2Config(lang: string) {
+  return {
+    schemaVersion: 2,
+    playgroundType: "SVG_SCENE",
+    layout: { width: "600px" },
+    viewBox: "-50 -50 500 500",
+    objects: [
+      {
+        id: "bg",
+        assetType: "custom_svg",
+        assetUrl: "/assets/images/measurable_properties.svg",
+        baseX: 0, baseY: 0, baseScale: 1, baseColor: "#fff"
+      }
+    ]
+  };
+}
+
+function getL3S1Config(lang: string) {
+  return {
+    schemaVersion: 2,
+    playgroundType: "SVG_SCENE",
+    layout: { width: "600px" },
+    viewBox: "-50 -50 500 500",
+    objects: [
+      {
+        id: "bg",
+        assetType: "custom_svg",
+        assetUrl: "/assets/images/growing_math.svg",
+        baseX: 0, baseY: 0, baseScale: 1, baseColor: "#fff"
+      }
     ]
   };
 }
@@ -172,7 +211,7 @@ async function main() {
           content: isHi
             ? "दुनिया लगातार बदल रही है।\nचीजें चलती हैं।\nचीजें बढ़ती हैं।\nचीजें समय के साथ बदलती हैं।\n\nस्वाभाविक रूप से, लोगों ने सवाल पूछना शुरू कर दिया।\nकितनी दूर? कितनी तेज़? कितना? कितनी देर?"
             : "The world is constantly changing.\nThings move.\nThings grow.\nThings change with time.\n\nNaturally, people started asking questions.\nHow far? How fast? How much? How long?",
-          sandboxConfigJson: JSON.stringify(getSlide2Config(course.language)),
+          sandboxConfigJson: JSON.stringify(getL1S2Config(course.language)),
           difficultyLevel: 1,
           isSkippable: false,
           isPreview: true
@@ -184,7 +223,7 @@ async function main() {
           content: isHi
             ? "इन सवालों का सटीक उत्तर देने के लिए, इंसानों को एक सटीक भाषा की आवश्यकता थी।\n\nवह भाषा गणित बन गई।\n\nगणित हमें अपने आसपास की दुनिया को मापने, तुलना करने, वर्णन करने और भविष्यवाणी करने में मदद करता है। इसलिए गणित मौजूद है।"
             : "To answer these questions accurately, humans needed a precise language.\n\nThat language became mathematics.\n\nMathematics helps us measure, compare, describe, and predict the world around us. That's why mathematics exists.",
-          sandboxConfigJson: JSON.stringify(getSlide3Config(course.language)),
+          sandboxConfigJson: JSON.stringify(getL1S3Config(course.language)),
           difficultyLevel: 1,
           isSkippable: false,
           isPreview: true
@@ -204,7 +243,7 @@ async function main() {
             content: isHi
               ? "इन वस्तुओं पर विचार करें। एक साइकिल। एक पेड़। एक व्यक्ति।\n\nक्या गणित स्वयं इन वस्तुओं का अध्ययन करता है? वास्तव में नहीं।"
               : "Consider these objects. A bicycle. A tree. A person.\n\nDoes mathematics study these objects themselves? Not exactly.",
-            sandboxConfigJson: JSON.stringify(getSlide2Config(course.language)),
+            sandboxConfigJson: JSON.stringify(getL2S1Config(course.language)),
             difficultyLevel: 1,
             isSkippable: false,
             isPreview: true
@@ -216,7 +255,7 @@ async function main() {
             content: isHi
               ? "इसके बजाय, गणित इन चीजों का अध्ययन करता है:\n* ऊंचाई (Height)\n* गति (Speed)\n* दूरी (Distance)\n* समय (Time)\n* द्रव्यमान (Mass)\n* तापमान (Temperature)\n\nये मापने योग्य मात्राएँ (measurable quantities) हैं।"
               : "Instead, mathematics studies things like:\n* Height\n* Speed\n* Distance\n* Time\n* Mass\n* Temperature\n\nThese are measurable quantities.",
-            sandboxConfigJson: JSON.stringify(getSlide3Config(course.language)),
+            sandboxConfigJson: JSON.stringify(getL2S2Config(course.language)),
             difficultyLevel: 1,
             isSkippable: false,
             isPreview: true
@@ -237,7 +276,7 @@ async function main() {
             content: isHi
               ? "जैसे-जैसे इंसानों ने दुनिया का पता लगाया, वे नए सवाल पूछते गए।\n\nजब भी मौजूदा गणित पर्याप्त नहीं था, नए विचारों का निर्माण किया गया। इसलिए गणित हजारों वर्षों तक बढ़ता रहा है।"
               : "As humans explored the world, they kept asking new questions.\n\nWhenever existing mathematics wasn't enough, new ideas were created. That's why mathematics has continued to grow for thousands of years.",
-            sandboxConfigJson: JSON.stringify(getSlide1Config(course.language)), // Dummy
+            sandboxConfigJson: JSON.stringify(getL3S1Config(course.language)),
             difficultyLevel: 1,
             isSkippable: false,
             isPreview: true

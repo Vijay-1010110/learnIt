@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <filter id="glow-x" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glow-line" x="-10%" y="-50%" width="120%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <linearGradient id="fade-left" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fcd34d" stop-opacity="1" />
+      <stop offset="100%" stop-color="#fcd34d" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="fade-right" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fcd34d" stop-opacity="0" />
+      <stop offset="100%" stop-color="#fcd34d" stop-opacity="1" />
+    </linearGradient>
+  </defs>
+
+  <text x="200" y="40" font-family="sans-serif" font-weight="bold" font-size="24" fill="#94a3b8" text-anchor="middle">Chapter Complete</text>
+
+  <!-- Number line fading into the center -->
+  <rect x="20" y="198" width="130" height="4" fill="url(#fade-left)" filter="url(#glow-line)" />
+  <rect x="250" y="198" width="130" height="4" fill="url(#fade-right)" filter="url(#glow-line)" />
+
+  <text x="50" y="185" font-family="monospace" font-size="14" fill="#fcd34d" opacity="0.6">Integers</text>
+  <text x="100" y="230" font-family="monospace" font-size="14" fill="#fcd34d" opacity="0.6">Fractions</text>
+  <text x="280" y="185" font-family="monospace" font-size="14" fill="#fcd34d" opacity="0.6">Irrationals</text>
+  <text x="320" y="230" font-family="monospace" font-size="14" fill="#fcd34d" opacity="0.6">Infinity</text>
+
+  <!-- The Morphing X -->
+  <g transform="translate(200, 200)">
+    <!-- Glow -->
+    <path d="M -40,-60 L 40,60 M 40,-60 L -40,60" fill="none" stroke="#fcd34d" stroke-width="12" stroke-linecap="round" filter="url(#glow-x)" opacity="0.8" />
+    
+    <!-- Core -->
+    <path d="M -40,-60 L 40,60 M 40,-60 L -40,60" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Teaser -->
+  <rect x="100" y="320" width="200" height="40" rx="20" fill="#0f172a" stroke="#d8b4fe" stroke-width="2" filter="url(#glow-line)" />
+  <text x="200" y="346" font-family="sans-serif" font-weight="bold" font-size="18" fill="#e9d5ff" text-anchor="middle">Next Chapter: Variables</text>
+</svg>

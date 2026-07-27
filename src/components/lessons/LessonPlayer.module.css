@@ -77,10 +77,13 @@
   flex: 1;
   display: flex;
   flex-direction: var(--mcp-desktop-flex-dir, row);
-  gap: 2rem;
+  gap: 3rem;
+  justify-content: center;
   margin-top: 2rem;
-  max-width: 1400px;
+  max-width: 1200px;
   width: 100%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .theoryPanel {
@@ -98,7 +101,7 @@
 }
 
 .sandboxPanel {
-  width: var(--mcp-desktop-visual-width, 60%);
+  width: var(--mcp-desktop-visual-width, 55%);
   position: sticky;
   top: 100px;
   align-self: flex-start;

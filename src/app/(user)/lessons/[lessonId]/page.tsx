@@ -105,7 +105,9 @@ export default async function LessonWrapperPage({ params }: { params: Promise<{ 
     ]
   });
   const currentIndex = courseLessons.findIndex(l => l.id === lessonId);
-  const nextLessonId = currentIndex !== -1 && currentIndex < courseLessons.length - 1 ? courseLessons[currentIndex + 1].id : null;
+  const nextLesson = currentIndex !== -1 && currentIndex < courseLessons.length - 1 ? courseLessons[currentIndex + 1] : null;
+  const nextLessonId = nextLesson ? nextLesson.id : null;
+  const isNextChapter = nextLesson ? nextLesson.chapterId !== lesson.chapterId : false;
 
   // Find Alternative Translations for this Lesson
   let alternateLessons: Record<string, string> = {};
@@ -146,6 +148,7 @@ export default async function LessonWrapperPage({ params }: { params: Promise<{ 
       <LessonPlayer 
         lesson={lesson} 
         nextLessonId={nextLessonId} 
+        isNextChapter={isNextChapter}
         alternateLessons={alternateLessons} 
       />
     </div>

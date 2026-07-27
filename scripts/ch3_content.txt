@@ -1,0 +1,304 @@
+# Chapter: ✅ Variables
+
+## Lesson 1: ✅ What Is a Variable?
+
+### Slide 1: The Limitation of Numbers (Why)
+Numbers are perfect for describing **known quantities**. 
+
+If you have $3$ apples, the number $3$ does its job perfectly. 
+
+But what if you have a closed box of apples, and you don't know how many are inside? 
+
+You can't use a number to describe it.
+
+> 🎬 **VISUAL DIRECTION:**
+> Show $3$ visible apples next to a glowing $3$. 
+> Then, pan to a closed cardboard box. A question mark hovers over the box, demonstrating the limitation of using a specific number.
+
+*(HI: The Limitation of Numbers (Why) (हिंदी))*
+Numbers are perfect for describing **known quantities**. 
+
+If you have $3$ apples, the number $3$ does its job perfectly. 
+
+But what if you have a closed box of apples, and you don't know how many are inside? 
+
+You can't use a number to describe it.
+
+> 🎬 **VISUAL DIRECTION:**
+> Show $3$ visible apples next to a glowing $3$. 
+> Then, pan to a closed cardboard box. A question mark hovers over the box, demonstrating the limitation of using a specific number.
+
+*(Hindi Placeholder)*
+
+---
+
+### Slide 2: The Placeholder (What)
+If we want to write a mathematical sentence about that closed box, we need a **placeholder**. 
+
+A **variable** is simply a placeholder—often a letter like $x$, $y$, or $t$—that represents a quantity that is unknown or changing.
+
+> 🎬 **VISUAL DIRECTION:**
+> The question mark above the box smoothly morphs into the letter $x$. 
+> Text appears below: "The Placeholder".
+
+*(HI: The Placeholder (What) (हिंदी))*
+If we want to write a mathematical sentence about that closed box, we need a **placeholder**. 
+
+A **variable** is simply a placeholder—often a letter like $x$, $y$, or $t$—that represents a quantity that is unknown or changing.
+
+> 🎬 **VISUAL DIRECTION:**
+> The question mark above the box smoothly morphs into the letter $x$. 
+> Text appears below: "The Placeholder".
+
+*(Hindi Placeholder)*
+
+---
+
+### Slide 3: The Box Metaphor (How)
+Think of a variable as that closed box with a label on it. 
+
+The box can hold any number you want, but the label tells us what the number represents. 
+
+If the box is labeled "apples", it might hold $15$ today, and $16$ tomorrow.
+
+> 🎬 **VISUAL DIRECTION:**
+> The cardboard box is now labeled "apples". A glowing ball with the number $15$ drops inside. 
+> The box flashes. Then the $15$ ball is thrown out, and a $16$ ball drops in.
+
+*(HI: The Box Metaphor (How) (हिंदी))*
+Think of a variable as that closed box with a label on it. 
+
+The box can hold any number you want, but the label tells us what the number represents. 
+
+If the box is labeled "apples", it might hold $15$ today, and $16$ tomorrow.
+
+> 🎬 **VISUAL DIRECTION:**
+> The cardboard box is now labeled "apples". A glowing ball with the number $15$ drops inside. 
+> The box flashes. Then the $15$ ball is thrown out, and a $16$ ball drops in.
+
+*(Hindi Placeholder)*
+
+---
+
+### Slide 4: The Next Question
+Now that we have these boxes to hold unknown numbers, what happens when we mix them with actual, known numbers? 
+
+How do variables and numbers interact to tell a mathematical story?
+
+> 🎬 **VISUAL DIRECTION:**
+> The box labeled $x$ slides next to a solid, heavy block labeled $+ 5$. 
+> A glowing plus sign connects them.
+
+*(HI: The Next Question (हिंदी))*
+Now that we have these boxes to hold unknown numbers, what happens when we mix them with actual, known numbers? 
+
+How do variables and numbers interact to tell a mathematical story?
+
+> 🎬 **VISUAL DIRECTION:**
+> The box labeled $x$ slides next to a solid, heavy block labeled $+ 5$. 
+> A glowing plus sign connects them.
+
+*(Hindi Placeholder)*
+
+---
+
+## Lesson 2: ✅ Variables in Expressions
+
+### Slide 1: Mixing the Known and Unknown (Why)
+Suppose you have **$5$ apples** in your hand... 
+...and a closed box of apples next to you. 
+
+The box represents an unknown amount ($x$). 
+
+How do you describe your *total* amount of apples using math?
+
+> 🎬 **VISUAL DIRECTION:**
+> A person holding $5$ apples in one hand, pointing to a closed box labeled $x$ with the other hand. 
+> A thought bubble shows them trying to add them together.
+
+*(HI: Mixing the Known and Unknown (Why) (हिंदी))*
+Suppose you have **$5$ apples** in your hand... 
+...and a closed box of apples next to you. 
+
+The box represents an unknown amount ($x$). 
+
+How do you describe your *total* amount of apples using math?
+
+> 🎬 **VISUAL DIRECTION:**
+> A person holding $5$ apples in one hand, pointing to a closed box labeled $x$ with the other hand. 
+> A thought bubble shows them trying to add them together.
+
+*(Hindi Placeholder)*
+
+---
+
+### Slide 2: The Expression (What)
+You write:  
+**$x + 5$**
+
+This is called an **expression**. 
+
+It isn't a math problem you have to solve; it's a descriptive sentence. It simply means: 
+*"Some unknown amount, plus 5"*.
+
+> 🎬 **VISUAL DIRECTION:**
+> The text $x + 5$ appears in large, bold font. 
+> Labels point to the components: $x$ (Unknown Amount) and $+ 5$ (Known Amount).
+
+*(HI: The Expression (What) (हिंदी))*
+You write:  
+**$x + 5$**
+
+This is called an **expression**. 
+
+It isn't a math problem you have to solve; it's a descriptive sentence. It simply means: 
+*"Some unknown amount, plus 5"*.
+
+> 🎬 **VISUAL DIRECTION:**
+> The text $x + 5$ appears in large, bold font. 
+> Labels point to the components: $x$ (Unknown Amount) and $+ 5$ (Known Amount).
+
+*(Hindi Placeholder)*
+
+---
+
+### Slide 3: Multiplication (How)
+What if you have **2 identical closed boxes**? 
+
+Instead of writing $x + x$, mathematicians can write this using multiplication:  
+**$2 \times x$**
+
+It just means *"two times whatever is in the box"*. 
+
+> 🎬 **VISUAL DIRECTION:**
+> Two identical boxes labeled $x$ slide together side-by-side. 
+> The text $x + x$ appears below them, which smoothly morphs into $2 \times x$.
+
+*(HI: Multiplication (How) (हिंदी))*
+What if you have **2 identical closed boxes**? 
+
+Instead of writing $x + x$, mathematicians can write this using multiplication:  
+**$2 \times x$**
+
+It just means *"two times whatever is in the box"*. 
+
+> 🎬 **VISUAL DIRECTION:**
+> Two identical boxes labeled $x$ slide together side-by-side. 
+> The text $x + x$ appears below them, which smoothly morphs into $2 \times x$.
+
+*(Hindi Placeholder)*
+
+---
+
+### Slide 4: The Next Question
+Expressions let us describe a single situation or quantity. 
+
+But the real power of math comes from describing how two *different* changing things interact with each other. 
+
+How do we do that?
+
+> 🎬 **VISUAL DIRECTION:**
+> A box labeled "Number of Boxes" ($b$) slides next to a box labeled "Total Apples" ($t$). 
+> A line connects them, pulsing with energy.
+
+*(HI: The Next Question (हिंदी))*
+Expressions let us describe a single situation or quantity. 
+
+But the real power of math comes from describing how two *different* changing things interact with each other. 
+
+How do we do that?
+
+> 🎬 **VISUAL DIRECTION:**
+> A box labeled "Number of Boxes" ($b$) slides next to a box labeled "Total Apples" ($t$). 
+> A line connects them, pulsing with energy.
+
+*(Hindi Placeholder)*
+
+---
+
+## Lesson 3: ✅ Variables Build Relationships
+
+### Slide 1: Quantities Affect Each Other (Why)
+In reality, quantities affect each other. 
+
+If every box always contains exactly $5$ apples, then the **Total Apples** you have depends entirely on the **Number of Boxes** you have. 
+
+If the number of boxes increases, the total apples increases. How do we write this relationship down?
+
+> 🎬 **VISUAL DIRECTION:**
+> A stack of boxes on screen. Above them, two floating labels: "Number of Boxes" and "Total Apples". 
+> As more boxes are added to the stack, both numbers physically grow larger.
+
+*(HI: Quantities Affect Each Other (Why) (हिंदी))*
+In reality, quantities affect each other. 
+
+If every box always contains exactly $5$ apples, then the **Total Apples** you have depends entirely on the **Number of Boxes** you have. 
+
+If the number of boxes increases, the total apples increases. How do we write this relationship down?
+
+> 🎬 **VISUAL DIRECTION:**
+> A stack of boxes on screen. Above them, two floating labels: "Number of Boxes" and "Total Apples". 
+> As more boxes are added to the stack, both numbers physically grow larger.
+
+*(Hindi Placeholder)*
+
+---
+
+### Slide 2: The Formula (What)
+We use a formula:  
+**$\text{Total} = \text{Boxes} \times 5$**  
+*(or simply $t = b \times 5$)*
+
+This isn't just a string of letters; it's a **relationship**. 
+
+If $b$ (boxes) goes up, $t$ (total) must also go up. Variables let us map cause and effect.
+
+> 🎬 **VISUAL DIRECTION:**
+> The equation $t = b \times 5$ is shown. 
+> An animated arrow pushes the $b$ upward. In response, the $t$ automatically grows upward. A visual representation of dependent change.
+
+*(HI: The Formula (What) (हिंदी))*
+We use a formula:  
+**$\text{Total} = \text{Boxes} \times 5$**  
+*(or simply $t = b \times 5$)*
+
+This isn't just a string of letters; it's a **relationship**. 
+
+If $b$ (boxes) goes up, $t$ (total) must also go up. Variables let us map cause and effect.
+
+> 🎬 **VISUAL DIRECTION:**
+> The equation $t = b \times 5$ is shown. 
+> An animated arrow pushes the $b$ upward. In response, the $t$ automatically grows upward. A visual representation of dependent change.
+
+*(Hindi Placeholder)*
+
+---
+
+### Slide 3: Chapter Conclusion (The Next Question)
+We can now use variables to describe unknown quantities and expressions to build relationships. 
+
+But how do we visualize these relationships? 
+
+How do we map every possible input to every possible output?
+
+> 🎬 **VISUAL DIRECTION:**
+> The $t = b \times 5$ equation begins to stretch and morph. 
+> The variables turn into dots that scatter across a blank grid, slowly forming a curved line graph. 
+> Teaser: "Next Chapter: Functions."
+
+*(HI: Chapter Conclusion (The Next Question) (हिंदी))*
+We can now use variables to describe unknown quantities and expressions to build relationships. 
+
+But how do we visualize these relationships? 
+
+How do we map every possible input to every possible output?
+
+> 🎬 **VISUAL DIRECTION:**
+> The $t = b \times 5$ equation begins to stretch and morph. 
+> The variables turn into dots that scatter across a blank grid, slowly forming a curved line graph. 
+> Teaser: "Next Chapter: Functions."
+
+*(Hindi Placeholder)*
+
+---
+

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <!-- Fire gradient for the rocket trail -->
+    <linearGradient id="fire" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0" />
+      <stop offset="30%" stop-color="#ef4444" />
+      <stop offset="70%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fde047" />
+    </linearGradient>
+    <filter id="glow-fire" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glow-line" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <text x="200" y="50" font-family="sans-serif" font-weight="bold" font-size="24" fill="#94a3b8" text-anchor="middle">Pushing the Limits</text>
+
+  <!-- Number Line -->
+  <!-- A very bright neon blue line stretching into the unknown right (using rect for filter bug fix) -->
+  <rect x="20" y="279" width="360" height="2" fill="#38bdf8" filter="url(#glow-line)" />
+  <polygon points="380,280 370,272 370,288" fill="#38bdf8" filter="url(#glow-line)" />
+
+  <!-- Tick Marks and Numbers (Exponentially Growing) -->
+  
+  <line x1="40" y1="275" x2="40" y2="285" stroke="#f8fafc" stroke-width="2" />
+  <text x="40" y="310" font-family="monospace" font-weight="bold" font-size="14" fill="#cbd5e1" text-anchor="middle">0</text>
+
+  <line x1="110" y1="275" x2="110" y2="285" stroke="#f8fafc" stroke-width="2" />
+  <text x="110" y="310" font-family="monospace" font-weight="bold" font-size="14" fill="#cbd5e1" text-anchor="middle">1,000</text>
+
+  <line x1="210" y1="275" x2="210" y2="285" stroke="#f8fafc" stroke-width="2" />
+  <text x="210" y="310" font-family="monospace" font-weight="bold" font-size="14" fill="#cbd5e1" text-anchor="middle">1,000,000</text>
+
+  <!-- This number gets slightly faded to imply distance -->
+  <line x1="330" y1="275" x2="330" y2="285" stroke="#f8fafc" stroke-width="2" opacity="0.7" />
+  <text x="330" y="310" font-family="monospace" font-weight="bold" font-size="14" fill="#cbd5e1" text-anchor="middle" opacity="0.7">1,000,000,000</text>
+
+  <!-- Rocket Flame Trail -->
+  <!-- Starts faint on the left and gets intense at the rocket nozzle -->
+  <path d="M 40,240 Q 150,245 270,240 L 270,220 Q 150,225 40,230 Z" fill="url(#fire)" filter="url(#glow-fire)" />
+
+  <!-- Rocket Ship -->
+  <g transform="translate(290, 230)">
+    <!-- Main Body -->
+    <path d="M -20,10 L 10,10 Q 30,0 40,0 Q 30,-10 10,-10 L -20,-10 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+    
+    <!-- Nose Cone -->
+    <path d="M 10,10 Q 30,0 40,0 Q 30,-10 10,-10 Z" fill="#ef4444" />
+    
+    <!-- Fins -->
+    <polygon points="-20,-10 -10,-10 -20,-25" fill="#ef4444" />
+    <polygon points="-20,10 -10,10 -20,25" fill="#ef4444" />
+    
+    <!-- Window -->
+    <circle cx="5" cy="0" r="4" fill="#38bdf8" />
+  </g>
+
+  <!-- Speed Lines -->
+  <line x1="330" y1="210" x2="360" y2="210" stroke="#f8fafc" stroke-width="2" opacity="0.5" stroke-dasharray="4,8" />
+  <line x1="340" y1="250" x2="380" y2="250" stroke="#f8fafc" stroke-width="2" opacity="0.5" stroke-dasharray="10,5" />
+  <line x1="335" y1="230" x2="390" y2="230" stroke="#f8fafc" stroke-width="1" opacity="0.8" stroke-dasharray="15,10" />
+
+  <!-- Teaser -->
+  <text x="200" y="360" font-family="sans-serif" font-weight="bold" font-size="18" fill="#d8b4fe" text-anchor="middle">Next: Infinity</text>
+</svg>

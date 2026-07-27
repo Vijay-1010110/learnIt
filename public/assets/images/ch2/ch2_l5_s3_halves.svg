@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <filter id="glow-gold" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <text x="200" y="50" font-family="sans-serif" font-weight="bold" font-size="24" fill="#94a3b8" text-anchor="middle">The Two Halves</text>
+
+  <!-- The Real Numbers Ring (Solid Gold) -->
+  <rect x="20" y="70" width="360" height="265" rx="40" fill="none" stroke="#fbbf24" stroke-width="8" filter="url(#glow-gold)" />
+  <text x="200" y="320" font-family="sans-serif" font-weight="bold" font-size="24" fill="#fcd34d" text-anchor="middle">THE REAL NUMBERS</text>
+
+  <!-- Rational Numbers Set -->
+  <g transform="translate(140, 185)">
+    <!-- Rationals (Outer) -->
+    <circle cx="0" cy="0" r="100" fill="#f59e0b" opacity="0.15" stroke="#f59e0b" stroke-width="2" />
+    <text x="0" y="-85" font-family="sans-serif" font-weight="bold" font-size="14" fill="#fcd34d" text-anchor="middle">Rationals</text>
+    
+    <!-- Fraction Example 1/2 -->
+    <!-- Stacked Fraction -->
+    <g transform="translate(-25, -55)">
+      <text x="0" y="-4" font-family="monospace" font-weight="bold" font-size="16" fill="#fef3c7" text-anchor="middle">1</text>
+      <line x1="-10" y1="0" x2="10" y2="0" stroke="#fef3c7" stroke-width="2" />
+      <text x="0" y="14" font-family="monospace" font-weight="bold" font-size="16" fill="#fef3c7" text-anchor="middle">2</text>
+    </g>
+    <!-- Fraction Example -3/4 -->
+    <g transform="translate(25, -55)">
+      <text x="-15" y="5" font-family="monospace" font-weight="bold" font-size="16" fill="#fef3c7" text-anchor="middle">-</text>
+      <text x="0" y="-4" font-family="monospace" font-weight="bold" font-size="16" fill="#fef3c7" text-anchor="middle">3</text>
+      <line x1="-10" y1="0" x2="10" y2="0" stroke="#fef3c7" stroke-width="2" />
+      <text x="0" y="14" font-family="monospace" font-weight="bold" font-size="16" fill="#fef3c7" text-anchor="middle">4</text>
+    </g>
+    
+    <!-- Integers (Middle) -->
+    <circle cx="0" cy="30" r="70" fill="#3b82f6" opacity="0.25" stroke="#3b82f6" stroke-width="2" />
+    <text x="0" y="-20" font-family="sans-serif" font-weight="bold" font-size="14" fill="#93c5fd" text-anchor="middle">Integers</text>
+    <text x="0" y="0" font-family="monospace" font-weight="bold" font-size="16" fill="#eff6ff" text-anchor="middle">-5, -1, 0</text>
+    
+    <!-- Counting (Inner) -->
+    <circle cx="0" cy="60" r="40" fill="#22c55e" opacity="0.35" stroke="#22c55e" stroke-width="2" />
+    <text x="0" y="40" font-family="sans-serif" font-weight="bold" font-size="12" fill="#86efac" text-anchor="middle">Counting</text>
+    <text x="0" y="65" font-family="monospace" font-weight="bold" font-size="16" fill="#f0fdf4" text-anchor="middle">1, 2, 3</text>
+  </g>
+
+  <!-- Irrational Numbers Set -->
+  <g transform="translate(300, 220)">
+    <circle cx="0" cy="0" r="60" fill="#ef4444" opacity="0.2" stroke="#ef4444" stroke-width="2" />
+    <text x="0" y="-35" font-family="sans-serif" font-weight="bold" font-size="14" fill="#fca5a5" text-anchor="middle">Irrationals</text>
+    <text x="0" y="0" font-family="monospace" font-weight="bold" font-size="18" fill="#fef2f2" text-anchor="middle">π, √2</text>
+    <text x="0" y="25" font-family="monospace" font-weight="bold" font-size="16" fill="#fef2f2" text-anchor="middle">φ</text>
+  </g>
+</svg>

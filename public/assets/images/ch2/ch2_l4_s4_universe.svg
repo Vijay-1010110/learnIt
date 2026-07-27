@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <text x="200" y="50" font-family="sans-serif" font-weight="bold" font-size="24" fill="#94a3b8" text-anchor="middle">The Language of Geometry</text>
+
+  <!-- Left: Galaxy / Golden Ratio -->
+  <g transform="translate(100, 200)">
+    <!-- Golden spiral approximation -->
+    <path d="M-50,-20 A70,70 0 0,1 20,50 A40,40 0 0,1 -20,90 A20,20 0 0,1 -40,70 A10,10 0 0,1 -30,60" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" filter="url(#glow)" />
+    <!-- Galaxy stars -->
+    <circle cx="-10" cy="10" r="2" fill="#fff" opacity="0.8" />
+    <circle cx="30" cy="20" r="1.5" fill="#fff" opacity="0.6" />
+    <circle cx="-30" cy="60" r="2.5" fill="#fff" opacity="0.9" />
+    <circle cx="10" cy="80" r="1" fill="#fff" opacity="0.5" />
+    
+    <text x="0" y="130" font-family="sans-serif" font-weight="bold" font-size="24" fill="#f59e0b" text-anchor="middle">φ</text>
+    <text x="0" y="150" font-family="sans-serif" font-size="12" fill="#cbd5e1" text-anchor="middle">Golden Ratio (1.618...)</text>
+  </g>
+
+  <!-- Right: Architecture / Pi -->
+  <g transform="translate(300, 200)">
+    <!-- Blueprint dome / circle -->
+    <circle cx="0" cy="30" r="60" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4,4" />
+    <!-- Radius line -->
+    <line x1="0" y1="30" x2="60" y2="30" stroke="#60a5fa" stroke-width="3" />
+    <circle cx="0" cy="30" r="4" fill="#60a5fa" />
+    
+    <!-- Blueprint grid background hint -->
+    <line x1="-80" y1="-10" x2="80" y2="-10" stroke="#1e3a8a" stroke-width="1" />
+    <line x1="-80" y1="10" x2="80" y2="10" stroke="#1e3a8a" stroke-width="1" />
+    <line x1="-80" y1="50" x2="80" y2="50" stroke="#1e3a8a" stroke-width="1" />
+    <line x1="-80" y1="70" x2="80" y2="70" stroke="#1e3a8a" stroke-width="1" />
+
+    <text x="0" y="130" font-family="sans-serif" font-weight="bold" font-size="24" fill="#3b82f6" text-anchor="middle">π</text>
+    <text x="0" y="150" font-family="sans-serif" font-size="12" fill="#cbd5e1" text-anchor="middle">Pi (3.14159...)</text>
+  </g>
+</svg>

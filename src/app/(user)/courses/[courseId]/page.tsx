@@ -313,7 +313,7 @@ export default async function CourseLandingPage({
               }}>
                 <div style={{
                   width: '100%',
-                  height: chapPercent === 100 ? '100%' : '0%',
+                  height: `${chapPercent}%`,
                   background: '#10b981',
                   transition: 'height 0.5s ease'
                 }}></div>
@@ -351,12 +351,12 @@ export default async function CourseLandingPage({
                 const isLastVisited = isEnrolled && lesson.id === lastVisitedLessonId;
 
                 let lesTheme = 'GRAY';
-                if (isFirstUncompleted) {
+                if (isCompleted) {
+                  lesTheme = 'GREEN';
+                } else if (isFirstUncompleted) {
                   lesTheme = 'YELLOW';
                 } else if (isLastVisited) {
                   lesTheme = 'PURPLE';
-                } else if (isCompleted) {
-                  lesTheme = 'GREEN';
                 }
 
                 let lesNodeBg = 'transparent';

@@ -37,6 +37,7 @@ Key points include:
 1. Always generate localized versions (e.g. Hindi) simultaneously with English content and link them using `translationGroupId`.
 2. Use modern, conversational vocabulary (Hinglish) instead of archaic words (e.g., use "interactive" directly).
 3. Introduce complex scientific/mathematical terms with their English equivalent in parentheses exactly once per chapter (e.g. `अवकलन (Derivative)`).
+4. **Global Conventions:** Do NOT use American-centric terminology or measurements (e.g., miles, gallons, gas). Always use universally understood global terms (e.g., km, kg, fuel, liters) to ensure the content is globally accessible.
 <!-- END:course-creation-rules -->
 
 <!-- BEGIN:learning-philosophy-rules -->

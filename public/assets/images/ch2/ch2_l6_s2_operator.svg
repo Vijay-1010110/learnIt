@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <filter id="glow-number" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glow-bars" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <text x="200" y="60" font-family="sans-serif" font-weight="bold" font-size="24" fill="#94a3b8" text-anchor="middle">The Absolute Value Operator</text>
+
+  <!-- Typography Group -->
+  <g transform="translate(200, 220)">
+    
+    <!-- Left Vertical Bar | -->
+    <text x="-70" y="0" font-family="sans-serif" font-weight="100" font-size="120" fill="#64748b" text-anchor="middle" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8,8" opacity="0.4" filter="url(#glow-bars)">|</text>
+
+    <!-- Negative Sign - -->
+    <text x="-35" y="-15" font-family="sans-serif" font-weight="bold" font-size="80" fill="#ef4444" text-anchor="middle" stroke="#fca5a5" stroke-width="2" stroke-dasharray="4,4" opacity="0.3" filter="url(#glow-bars)">-</text>
+
+    <!-- The Pure Magnitude 5 -->
+    <text x="20" y="0" font-family="sans-serif" font-weight="900" font-size="140" fill="#f8fafc" text-anchor="middle" filter="url(#glow-number)">5</text>
+    <text x="20" y="0" font-family="sans-serif" font-weight="900" font-size="140" fill="#ffffff" text-anchor="middle">5</text>
+
+    <!-- Right Vertical Bar | -->
+    <text x="110" y="0" font-family="sans-serif" font-weight="100" font-size="120" fill="#64748b" text-anchor="middle" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8,8" opacity="0.4" filter="url(#glow-bars)">|</text>
+  </g>
+
+  <!-- Subtitle -->
+  <rect x="70" y="300" width="260" height="40" rx="20" fill="#0f172a" stroke="#38bdf8" stroke-width="2" filter="url(#glow-bars)" />
+  <text x="200" y="325" font-family="sans-serif" font-weight="bold" font-size="18" fill="#7dd3fc" text-anchor="middle">Distance is always positive.</text>
+</svg>

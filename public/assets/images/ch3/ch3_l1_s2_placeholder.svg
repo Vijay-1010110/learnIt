@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <filter id="glow-x" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Title -->
+  <text x="200" y="320" font-family="sans-serif" font-weight="bold" font-size="24" fill="#94a3b8" text-anchor="middle">The Placeholder</text>
+
+  <g transform="translate(200, 200) scale(1.5)">
+    <!-- Cardboard Box -->
+    <rect x="-40" y="-10" width="80" height="70" rx="4" fill="#92400e" stroke="#78350f" stroke-width="2" />
+    <!-- Box Flaps -->
+    <polygon points="-40,-10 40,-10 20,10 -20,10" fill="#b45309" stroke="#78350f" stroke-width="1" />
+    <polygon points="-40,-10 -20,10 -40,10" fill="#d97706" />
+    <polygon points="40,-10 20,10 40,10" fill="#d97706" />
+    <!-- Box Tape -->
+    <rect x="-10" y="10" width="20" height="50" fill="#fcd34d" opacity="0.8" />
+    
+    <!-- Floating 'x' placeholder -->
+    <text x="0" y="-30" font-family="serif" font-style="italic" font-weight="bold" font-size="40" fill="#fcd34d" text-anchor="middle" filter="url(#glow-x)">x</text>
+    <text x="0" y="-30" font-family="serif" font-style="italic" font-weight="bold" font-size="40" fill="#ffffff" text-anchor="middle">x</text>
+  </g>
+
+</svg>

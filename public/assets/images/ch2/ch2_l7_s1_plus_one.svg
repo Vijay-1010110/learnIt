@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <filter id="glow-text" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glow-plus" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glow-line" x="-10%" y="-50%" width="120%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <text x="200" y="40" font-family="sans-serif" font-weight="bold" font-size="24" fill="#94a3b8" text-anchor="middle">Is there a biggest number?</text>
+
+  <!-- Number Line (Subtle) -->
+  <rect x="20" y="320" width="360" height="2" fill="#334155" />
+  <rect x="100" y="320" width="280" height="2" fill="#38bdf8" opacity="0.5" filter="url(#glow-line)" />
+  <polygon points="380,321 370,315 370,327" fill="#38bdf8" opacity="0.5" filter="url(#glow-line)" />
+
+  <line x1="200" y1="315" x2="200" y2="325" stroke="#94a3b8" stroke-width="2" />
+  
+  <!-- Massive Number -->
+  <text x="200" y="240" font-family="monospace" font-weight="bold" font-size="36" fill="#f8fafc" text-anchor="middle" filter="url(#glow-text)">999,999,999,999</text>
+  <text x="200" y="240" font-family="monospace" font-weight="bold" font-size="36" fill="#ffffff" text-anchor="middle">999,999,999,999</text>
+
+  <!-- Plus One dropping down -->
+  <g transform="translate(320, 150)">
+    <path d="M 0,-10 L 0,-30 L 10,-30 L 10,-10 Z" fill="#22c55e" opacity="0.3" />
+    <path d="M -5,-10 L 15,-10 L 5,5 Z" fill="#22c55e" opacity="0.3" />
+    
+    <text x="0" y="30" font-family="monospace" font-weight="bold" font-size="48" fill="#4ade80" text-anchor="middle" filter="url(#glow-plus)">+ 1</text>
+    <text x="0" y="30" font-family="monospace" font-weight="bold" font-size="48" fill="#f0fdf4" text-anchor="middle">+ 1</text>
+  </g>
+
+</svg>

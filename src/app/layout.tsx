@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Inter } from "next/font/google";
+import ThemeInit from "@/components/ThemeInit";
 import "./globals.css";
 import { I18nProvider } from "@/components/i18n/I18nProvider";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
@@ -38,26 +38,9 @@ export default async function RootLayout({
   return (
     <html lang={localeCookie} suppressHydrationWarning>
       <head>
+        <ThemeInit />
       </head>
       <body className={inter.className}>
-        <Script
-          id="theme-initializer"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var savedTheme = localStorage.getItem('theme');
-                  if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                  } else {
-                    document.documentElement.setAttribute('data-theme', 'light');
-                  }
-                } catch (e) {}
-              })();
-            `,
-          }}
-        />
         <I18nProvider initialLocale={localeCookie as 'en' | 'es' | 'hi'}>
           <GlobalShell session={session} isPro={isPro}>
             <GlobalAudioPlayer />
