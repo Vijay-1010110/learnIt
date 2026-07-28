@@ -23,13 +23,15 @@ function parseContent(content: string) {
       const visualMatch = slideBlock.match(/> 🎬 \*\*VISUAL DIRECTION:\*\*\n> (.*?)\n\n/s);
       const visual = visualMatch ? visualMatch[1].trim() : '';
 
-      const hiMatch = slideBlock.match(/\*(HI:.*?)\*(.*?)\*(Hindi Placeholder)\*/s);
+      const hiStart = slideBlock.indexOf('*(HI:');
+      const hiEnd = slideBlock.indexOf('*(Hindi Placeholder)*');
       let contentEn = slideBlock;
       let contentHi = "";
 
-      if (hiMatch) {
-        contentHi = slideBlock.substring(slideBlock.indexOf(hiMatch[1]) + hiMatch[1].length + 1, slideBlock.indexOf('*(Hindi Placeholder)*')).trim();
-        contentEn = slideBlock.substring(slideLines[0].length, slideBlock.indexOf('> 🎬')).trim();
+      if (hiStart !== -1 && hiEnd !== -1) {
+        const hiStartEndLine = slideBlock.indexOf('\n', hiStart);
+        contentHi = slideBlock.substring(hiStartEndLine + 1, hiEnd).trim();
+        contentEn = slideBlock.substring(slideLines[0].length, hiStart).trim();
       } else {
         contentEn = slideBlock.substring(slideLines[0].length, slideBlock.indexOf('> 🎬') !== -1 ? slideBlock.indexOf('> 🎬') : undefined).trim();
       }
@@ -40,6 +42,9 @@ function parseContent(content: string) {
         contentHi: contentHi,
         visual
       });
+      if (slides.length === 1 && lessons.length === 0) {
+        console.log("SLIDE BLOCK IS:", slideBlock);
+      }
     }
     
     lessons.push({ title, slides });

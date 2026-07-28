@@ -46,3 +46,11 @@ CRITICAL RULE: This platform is built upon a very specific teaching philosophy. 
 1. You must apply these core principles (e.g. Curiosity Before Information, Reality Before Mathematics, Visual Thinking) in every piece of content.
 2. If you are generating a slide or lesson, verify that it adheres to the "LearnIt Explanation Framework" and the "Slide Design Principles" before presenting it to the user.
 <!-- END:learning-philosophy-rules -->
+
+<!-- BEGIN:svg-visual-rules -->
+## SVG & Visual Generation Rules
+CRITICAL RULE: Every time you generate a visual, use text within a visual, create static images, or design SVGs, you MUST double-check for text overlap, overflow, and layout alignment.
+- Account for variable character widths, especially when using monospace or wide sans-serif fonts.
+- Ensure bounding boxes, background pills, and UI shapes are wide enough to accommodate the text they contain.
+- If necessary, run coordinate math to verify text will not intersect other shapes or get clipped by the viewBox.
+<!-- END:svg-visual-rules -->

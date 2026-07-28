@@ -39,7 +39,7 @@
   </g>
 
   <!-- Teaser -->
-  <rect x="100" y="320" width="200" height="40" rx="20" fill="#0f172a" stroke="#a78bfa" stroke-width="2" filter="url(#glow-line)" />
+  <rect x="70" y="320" width="260" height="40" rx="20" fill="#0f172a" stroke="#a78bfa" stroke-width="2" filter="url(#glow-line)" />
   <text x="200" y="346" font-family="sans-serif" font-weight="bold" font-size="18" fill="#ddd6fe" text-anchor="middle">Next Chapter: Functions</text>
 
 </svg>
