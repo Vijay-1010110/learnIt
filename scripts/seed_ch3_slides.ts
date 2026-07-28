@@ -30,8 +30,16 @@ function parseContent(content: string) {
 
       if (hiStart !== -1 && hiEnd !== -1) {
         const hiStartEndLine = slideBlock.indexOf('\n', hiStart);
-        contentHi = slideBlock.substring(hiStartEndLine + 1, hiEnd).trim();
-        contentEn = slideBlock.substring(slideLines[0].length, hiStart).trim();
+        
+        let firstVisual = slideBlock.indexOf('> 🎬');
+        if (firstVisual > hiStart) firstVisual = -1;
+        
+        contentEn = slideBlock.substring(slideLines[0].length, firstVisual !== -1 ? firstVisual : hiStart).trim();
+        
+        let secondVisual = slideBlock.indexOf('> 🎬', hiStart);
+        if (secondVisual > hiEnd) secondVisual = -1;
+        
+        contentHi = slideBlock.substring(hiStartEndLine + 1, secondVisual !== -1 ? secondVisual : hiEnd).trim();
       } else {
         contentEn = slideBlock.substring(slideLines[0].length, slideBlock.indexOf('> 🎬') !== -1 ? slideBlock.indexOf('> 🎬') : undefined).trim();
       }
