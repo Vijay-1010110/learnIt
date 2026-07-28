@@ -16,13 +16,13 @@ You can't use a number to describe it.
 > Then, pan to a closed cardboard box. A question mark hovers over the box, demonstrating the limitation of using a specific number.
 
 *(HI: The Limitation of Numbers (Why) (हिंदी))*
-Numbers are perfect for describing **known quantities**. 
+संख्याएँ **ज्ञात मात्राओं (known quantities)** का वर्णन करने के लिए एकदम सही हैं।
 
-If you have $3$ apples, the number $3$ does its job perfectly. 
+अगर आपके पास $3$ सेब हैं, तो संख्या $3$ अपना काम पूरी तरह से करती है।
 
-But what if you have a closed box of apples, and you don't know how many are inside? 
+लेकिन क्या होगा अगर आपके पास सेब का एक बंद डिब्बे है, और आप नहीं जानते कि उसके अंदर कितने हैं?
 
-You can't use a number to describe it.
+आप इसका वर्णन करने के लिए किसी संख्या का उपयोग नहीं कर सकते।
 
 > 🎬 **VISUAL DIRECTION:**
 > Show $3$ visible apples next to a glowing $3$. 
@@ -42,9 +42,9 @@ A **variable** is simply a placeholder—often a letter like $x$, $y$, or $t$—
 > Text appears below: "The Placeholder".
 
 *(HI: The Placeholder (What) (हिंदी))*
-If we want to write a mathematical sentence about that closed box, we need a **placeholder**. 
+अगर हम उस बंद डिब्बे के बारे में एक गणितीय वाक्य लिखना चाहते हैं, तो हमें एक **प्लेसहोल्डर (placeholder)** की आवश्यकता है।
 
-A **variable** is simply a placeholder—often a letter like $x$, $y$, or $t$—that represents a quantity that is unknown or changing.
+एक **चर (variable)** बस एक प्लेसहोल्डर है—अक्सर $x$, $y$, या $t$ जैसा अक्षर—जो एक ऐसी मात्रा को दर्शाता है जो अज्ञात (unknown) है या बदल रही है।
 
 > 🎬 **VISUAL DIRECTION:**
 > The question mark above the box smoothly morphs into the letter $x$. 
@@ -66,11 +66,11 @@ If the box is labeled "apples", it might hold $15$ today, and $16$ tomorrow.
 > The box flashes. Then the $15$ ball is thrown out, and a $16$ ball drops in.
 
 *(HI: The Box Metaphor (How) (हिंदी))*
-Think of a variable as that closed box with a label on it. 
+एक चर (variable) को उस बंद डिब्बे की तरह सोचें जिस पर एक लेबल लगा है।
 
-The box can hold any number you want, but the label tells us what the number represents. 
+डिब्बे में आप कोई भी संख्या रख सकते हैं, लेकिन लेबल हमें बताता है कि संख्या क्या दर्शाती है।
 
-If the box is labeled "apples", it might hold $15$ today, and $16$ tomorrow.
+अगर डिब्बे पर "सेब" (apples) का लेबल लगा है, तो उसमें आज $15$ हो सकते हैं, और कल $16$।
 
 > 🎬 **VISUAL DIRECTION:**
 > The cardboard box is now labeled "apples". A glowing ball with the number $15$ drops inside. 
@@ -90,9 +90,9 @@ How do variables and numbers interact to tell a mathematical story?
 > A glowing plus sign connects them.
 
 *(HI: The Next Question (हिंदी))*
-Now that we have these boxes to hold unknown numbers, what happens when we mix them with actual, known numbers? 
+अब जब हमारे पास अज्ञात (unknown) संख्याओं को रखने के लिए ये डिब्बे हैं, तो क्या होता है जब हम उन्हें वास्तविक, ज्ञात (known) संख्याओं के साथ मिलाते हैं?
 
-How do variables and numbers interact to tell a mathematical story?
+गणितीय कहानी बताने के लिए चर (variables) और संख्याएँ कैसे इंटरैक्ट करती हैं?
 
 > 🎬 **VISUAL DIRECTION:**
 > The box labeled $x$ slides next to a solid, heavy block labeled $+ 5$. 
@@ -117,12 +117,12 @@ How do you describe your *total* amount of apples using math?
 > A thought bubble shows them trying to add them together.
 
 *(HI: Mixing the Known and Unknown (Why) (हिंदी))*
-Suppose you have **$5$ apples** in your hand... 
-...and a closed box of apples next to you. 
+मान लीजिए कि आपके हाथ में **$5$ सेब** हैं... 
+...और आपके बगल में सेब का एक बंद डिब्बा है।
 
-The box represents an unknown amount ($x$). 
+डिब्बा एक अज्ञात (unknown) मात्रा ($x$) को दर्शाता है।
 
-How do you describe your *total* amount of apples using math?
+आप गणित का उपयोग करके सेब की अपनी *कुल* (total) मात्रा का वर्णन कैसे करते हैं?
 
 > 🎬 **VISUAL DIRECTION:**
 > A person holding $5$ apples in one hand, pointing to a closed box labeled $x$ with the other hand. 
@@ -146,13 +146,13 @@ It isn't a math problem you have to solve; it's a descriptive sentence. It simpl
 > Labels point to the components: $x$ (Unknown Amount) and $+ 5$ (Known Amount).
 
 *(HI: The Expression (What) (हिंदी))*
-You write:  
+आप लिखते हैं:  
 **$x + 5$**
 
-This is called an **expression**. 
+इसे एक **व्यंजक (expression)** कहा जाता है।
 
-It isn't a math problem you have to solve; it's a descriptive sentence. It simply means: 
-*"Some unknown amount, plus 5"*.
+यह कोई गणित की समस्या नहीं है जिसे आपको हल करना है; यह एक वर्णनात्मक वाक्य (descriptive sentence) है। इसका सीधा सा मतलब है: 
+*"कुछ अज्ञात मात्रा, प्लस 5" (Some unknown amount, plus 5)*।
 
 > 🎬 **VISUAL DIRECTION:**
 > The text $x + 5$ appears in large, bold font. 
@@ -175,12 +175,12 @@ It just means *"two times whatever is in the box"*.
 > The text $x + x$ appears below them, which smoothly morphs into $2 \times x$.
 
 *(HI: Multiplication (How) (हिंदी))*
-What if you have **2 identical closed boxes**? 
+क्या होगा अगर आपके पास **2 एक जैसे बंद डिब्बे** हों? 
 
-Instead of writing $x + x$, mathematicians can write this using multiplication:  
+$x + x$ लिखने के बजाय, गणितज्ञ इसे गुणा (multiplication) का उपयोग करके लिख सकते हैं:  
 **$2 \times x$**
 
-It just means *"two times whatever is in the box"*. 
+इसका बस मतलब है *"डिब्बे में जो कुछ भी है उसका दोगुना" (two times whatever is in the box)*।
 
 > 🎬 **VISUAL DIRECTION:**
 > Two identical boxes labeled $x$ slide together side-by-side. 
@@ -202,11 +202,11 @@ How do we do that?
 > A line connects them, pulsing with energy.
 
 *(HI: The Next Question (हिंदी))*
-Expressions let us describe a single situation or quantity. 
+व्यंजक (expressions) हमें एक स्थिति या मात्रा का वर्णन करने देते हैं।
 
-But the real power of math comes from describing how two *different* changing things interact with each other. 
+लेकिन गणित की असली ताकत यह वर्णन करने से आती है कि दो *अलग-अलग* बदलती हुई चीजें एक-दूसरे के साथ कैसे इंटरैक्ट करती हैं।
 
-How do we do that?
+हम वह कैसे करते हैं?
 
 > 🎬 **VISUAL DIRECTION:**
 > A box labeled "Number of Boxes" ($b$) slides next to a box labeled "Total Apples" ($t$). 
@@ -230,11 +230,11 @@ If the number of boxes increases, the total apples increases. How do we write th
 > As more boxes are added to the stack, both numbers physically grow larger.
 
 *(HI: Quantities Affect Each Other (Why) (हिंदी))*
-In reality, quantities affect each other. 
+वास्तव में, मात्राएँ (quantities) एक-दूसरे को प्रभावित करती हैं।
 
-If every box always contains exactly $5$ apples, then the **Total Apples** you have depends entirely on the **Number of Boxes** you have. 
+यदि प्रत्येक डिब्बे में हमेशा ठीक $5$ सेब होते हैं, तो आपके पास **कुल सेब (Total Apples)** पूरी तरह से आपके पास मौजूद **डिब्बों की संख्या (Number of Boxes)** पर निर्भर करता है।
 
-If the number of boxes increases, the total apples increases. How do we write this relationship down?
+यदि डिब्बों की संख्या बढ़ती है, तो कुल सेब बढ़ते हैं। हम इस संबंध (relationship) को कैसे लिखते हैं?
 
 > 🎬 **VISUAL DIRECTION:**
 > A stack of boxes on screen. Above them, two floating labels: "Number of Boxes" and "Total Apples". 
@@ -258,13 +258,13 @@ If $b$ (boxes) goes up, $t$ (total) must also go up. Variables let us map cause 
 > An animated arrow pushes the $b$ upward. In response, the $t$ automatically grows upward. A visual representation of dependent change.
 
 *(HI: The Formula (What) (हिंदी))*
-We use a formula:  
-**$\text{Total} = \text{Boxes} \times 5$**  
-*(or simply $t = b \times 5$)*
+हम एक सूत्र (formula) का उपयोग करते हैं:  
+**$\text{कुल} = \text{डिब्बे} \times 5$**  
+*(या बस $t = b \times 5$)*
 
-This isn't just a string of letters; it's a **relationship**. 
+यह केवल अक्षरों की एक स्ट्रिंग नहीं है; यह एक **संबंध (relationship)** है।
 
-If $b$ (boxes) goes up, $t$ (total) must also go up. Variables let us map cause and effect.
+अगर $b$ (डिब्बे) बढ़ता है, तो $t$ (कुल) भी बढ़ना चाहिए। चर (variables) हमें कारण और प्रभाव (cause and effect) को मैप करने देते हैं।
 
 > 🎬 **VISUAL DIRECTION:**
 > The equation $t = b \times 5$ is shown. 
@@ -287,11 +287,11 @@ How do we map every possible input to every possible output?
 > Teaser: "Next Chapter: Functions."
 
 *(HI: Chapter Conclusion (The Next Question) (हिंदी))*
-We can now use variables to describe unknown quantities and expressions to build relationships. 
+अब हम अज्ञात मात्राओं (unknown quantities) का वर्णन करने के लिए चर (variables) का और संबंध बनाने के लिए व्यंजकों (expressions) का उपयोग कर सकते हैं।
 
-But how do we visualize these relationships? 
+लेकिन हम इन संबंधों की कल्पना (visualize) कैसे करते हैं? 
 
-How do we map every possible input to every possible output?
+हम हर संभव इनपुट को हर संभव आउटपुट के साथ कैसे मैप करते हैं?
 
 > 🎬 **VISUAL DIRECTION:**
 > The $t = b \times 5$ equation begins to stretch and morph. 
@@ -301,4 +301,3 @@ How do we map every possible input to every possible output?
 *(Hindi Placeholder)*
 
 ---
-
