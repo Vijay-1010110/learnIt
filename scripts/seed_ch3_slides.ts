@@ -52,8 +52,7 @@ function formatText(text: string) {
     .split('\n')
     .map(line => line.trim())
     .filter(line => line.length > 0)
-    .map(line => `<p>${line.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>')}</p>`)
-    .join('');
+    .join('\n\n');
 }
 
 function getPlaceholderConfig(text: string) {
