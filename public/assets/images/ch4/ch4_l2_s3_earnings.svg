@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap');
+      text {
+        font-family: 'Inter', sans-serif;
+        fill: #FFFFFF;
+      }
+      .box-input {
+        fill: #1E1E2E;
+        stroke: #A78BFA;
+        stroke-width: 4;
+        rx: 12;
+      }
+      .box-rule {
+        fill: #2D1B69;
+        stroke: #8B5CF6;
+        stroke-width: 4;
+        rx: 16;
+      }
+      .box-output {
+        fill: #1E1E2E;
+        stroke: #34D399;
+        stroke-width: 4;
+        rx: 12;
+      }
+      .label-title {
+        font-weight: 700;
+        font-size: 20px;
+        fill: #E2E8F0;
+      }
+      .label-val {
+        font-weight: 700;
+        font-size: 36px;
+      }
+      .val-in { fill: #A78BFA; }
+      .val-out { fill: #34D399; }
+      .val-rule { fill: #FFFFFF; font-size: 24px; }
+      .arrow {
+        stroke: #8B5CF6;
+        stroke-width: 6;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#8B5CF6" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="400" fill="#0F111A" rx="16" />
+
+  <!-- Input Box -->
+  <g transform="translate(60, 140)">
+    <rect x="0" y="0" width="160" height="120" class="box-input" />
+    <text x="80" y="40" text-anchor="middle" class="label-title">Hours</text>
+    <text x="80" y="90" text-anchor="middle" class="label-val val-in">5</text>
+  </g>
+
+  <!-- Arrow In -->
+  <path d="M 230 200 L 300 200" class="arrow" marker-end="url(#arrowhead)" />
+
+  <!-- Rule Box -->
+  <g transform="translate(320, 130)">
+    <rect x="0" y="0" width="160" height="140" class="box-rule" />
+    <text x="80" y="50" text-anchor="middle" class="label-title">Wage Rule</text>
+    <text x="80" y="95" text-anchor="middle" class="label-val val-rule">× $20</text>
+  </g>
+
+  <!-- Arrow Out -->
+  <path d="M 500 200 L 570 200" class="arrow" marker-end="url(#arrowhead)" />
+
+  <!-- Output Box -->
+  <g transform="translate(590, 140)">
+    <rect x="0" y="0" width="160" height="120" class="box-output" />
+    <text x="80" y="40" text-anchor="middle" class="label-title">Earnings</text>
+    <text x="80" y="90" text-anchor="middle" class="label-val val-out">$100</text>
+  </g>
+</svg>

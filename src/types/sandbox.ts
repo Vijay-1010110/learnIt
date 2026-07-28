@@ -193,12 +193,55 @@ export interface BakedAnimationConfig {
 }
 
 // ---------------------------------------------------------
+// VERSION 4: Function Machine Interactive Engine
+// ---------------------------------------------------------
+export interface FunctionMachineConfig {
+  schemaVersion?: 4;
+  playgroundType: 'FUNCTION_MACHINE';
+  machineType: 'BASIC' | 'DRAG_DROP' | 'REVERSIBLE' | 'GROWING_CIRCLE';
+  
+  // Basic properties
+  inputLabel?: string;
+  outputLabel?: string;
+  ruleLabel?: string;
+  ruleExpression?: string; // e.g. "x * 2" or "x^2"
+  
+  // Growing circle config
+  showCircle?: boolean;
+  
+  // Drag and drop config
+  draggableTiles?: Array<{
+    id: string;
+    label: string;
+    inputLabel: string;
+    ruleLabel: string;
+    outputLabel: string;
+  }>;
+  
+  // Base configuration
+  variables?: Array<{
+    id: string;
+    value: number | string | boolean;
+    min?: number;
+    max?: number;
+  }>;
+  tools?: Array<{
+    id: string;
+    type: 'SLIDER' | 'BUTTON' | 'TOGGLE' | 'DROPDOWN';
+    label: string;
+    targetVariableId?: string;
+    options?: Array<{ label: string; value: string | number }>;
+  }>;
+  responsiveLayout?: SandboxLayout;
+}
+
+// ---------------------------------------------------------
 // LATEST: The schema that the engine currently consumes
 // ---------------------------------------------------------
 // Whenever you update the engine's requirements, update this interface.
-export type SandboxConfigLatest = SandboxConfigV1 | SVGSandboxConfig | (SandboxConfigV2 & { schemaVersion: 2 }) | (BakedAnimationConfig & { schemaVersion: 3 });
+export type SandboxConfigLatest = SandboxConfigV1 | SVGSandboxConfig | (SandboxConfigV2 & { schemaVersion: 2 }) | (BakedAnimationConfig & { schemaVersion: 3 }) | (FunctionMachineConfig & { schemaVersion: 4 });
 
 // ---------------------------------------------------------
 // MIGRATION HELPER TYPES
 // ---------------------------------------------------------
-export type AnySandboxConfig = SandboxConfigV1 | SandboxConfigV2 | BakedAnimationConfig | any;
+export type AnySandboxConfig = SandboxConfigV1 | SandboxConfigV2 | BakedAnimationConfig | FunctionMachineConfig | any;

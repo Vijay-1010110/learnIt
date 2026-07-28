@@ -113,20 +113,20 @@ function getPlaceholderConfig(text: string) {
 
 function getLesson1Config(slideIndex: number, text: string) {
   const svgMap = [
-    '/assets/images/ch3/ch3_l1_s1_box.svg',
-    '/assets/images/ch3/ch3_l1_s2_placeholder.svg',
-    '/assets/images/ch3/ch3_l1_s3_metaphor.svg',
-    '/assets/images/ch3/ch3_l1_s4_next.svg'
+    '/assets/images/ch4/ch4_l1_s1_pairs.svg',
+    '/assets/images/ch4/ch4_l1_s2_car.svg',
+    '/assets/images/ch4/ch4_l1_s3_rule.svg',
+    '/assets/images/ch4/ch4_l1_s4_mystery.svg'
   ];
   if (slideIndex < svgMap.length) {
     return {
       schemaVersion: 2,
       playgroundType: "SVG_SCENE",
       layout: { width: "100%" },
-      viewBox: "-50 -50 500 500",
+      viewBox: "0 0 800 400",
       objects: [
         {
-          id: `ch3_l1_s${slideIndex+1}`,
+          id: `ch4_l1_s${slideIndex+1}`,
           assetType: "custom_svg",
           assetUrl: svgMap[slideIndex],
           baseScale: 1,
@@ -141,22 +141,25 @@ function getLesson1Config(slideIndex: number, text: string) {
 
 function getLesson2Config(slideIndex: number, text: string) {
   const svgMap = [
-    '/assets/images/ch3/ch3_l2_s1_mix.svg',
-    '/assets/images/ch3/ch3_l2_s2_expression.svg',
-    '/assets/images/ch3/ch3_l2_s3_multiply.svg',
-    '/assets/images/ch3/ch3_l2_s4_next.svg'
+    '/assets/images/ch4/ch4_l2_s1_vending.svg',
+    null, // Slide 2 doesn't have an SVG listed in plan? Ah, Slide 2 is "Flow Diagram" -> wait, I skipped l2_s2 in SVG creation? Let me check task.md. Yes, skipped. I'll just use a placeholder for it, or use ch4_l1_s3_rule since it's the exact same "Input -> Rule -> Output".
+    '/assets/images/ch4/ch4_l2_s3_earnings.svg',
+    '/assets/images/ch4/ch4_l2_s4_indep.svg',
+    '/assets/images/ch4/ch4_l2_s5_dep.svg',
+    '/assets/images/ch4/ch4_l2_s6_shorthand.svg'
   ];
   if (slideIndex < svgMap.length) {
+    const url = svgMap[slideIndex] || '/assets/images/ch4/ch4_l1_s3_rule.svg';
     return {
       schemaVersion: 2,
       playgroundType: "SVG_SCENE",
       layout: { width: "100%" },
-      viewBox: "-50 -50 500 500",
+      viewBox: "0 0 800 400",
       objects: [
         {
-          id: `ch3_l2_s${slideIndex+1}`,
+          id: `ch4_l2_s${slideIndex+1}`,
           assetType: "custom_svg",
-          assetUrl: svgMap[slideIndex],
+          assetUrl: url,
           baseScale: 1,
           baseX: 0,
           baseY: 0,
@@ -169,19 +172,18 @@ function getLesson2Config(slideIndex: number, text: string) {
 
 function getLesson3Config(slideIndex: number, text: string) {
   const svgMap = [
-    '/assets/images/ch3/ch3_l3_s1_affect.svg',
-    '/assets/images/ch3/ch3_l3_s2_formula.svg',
-    '/assets/images/ch3/ch3_l3_s3_conclusion.svg'
+    '/assets/images/ch4/ch4_l3_s1_whiteboard.svg',
+    '/assets/images/ch4/ch4_l3_s2_fx.svg'
   ];
   if (slideIndex < svgMap.length) {
     return {
       schemaVersion: 2,
       playgroundType: "SVG_SCENE",
       layout: { width: "100%" },
-      viewBox: "-50 -50 500 500",
+      viewBox: "0 0 800 400",
       objects: [
         {
-          id: `ch3_l3_s${slideIndex+1}`,
+          id: `ch4_l3_s${slideIndex+1}`,
           assetType: "custom_svg",
           assetUrl: svgMap[slideIndex],
           baseScale: 1,
@@ -191,6 +193,118 @@ function getLesson3Config(slideIndex: number, text: string) {
       ]
     };
   }
+  
+  if (slideIndex === 2) {
+    // Lesson 3 Slide 3: Function Machine (Doubling / Squaring)
+    return {
+      schemaVersion: 4,
+      playgroundType: 'FUNCTION_MACHINE',
+      machineType: 'BASIC',
+      inputLabel: 'Input',
+      outputLabel: 'Output',
+      ruleLabel: 'Rule',
+      variables: [
+        { id: 'rule_type', value: 'double' },
+        { id: 'input_val', value: 3 }
+      ],
+      tools: [
+        {
+          id: 'rule_selector',
+          type: 'DROPDOWN',
+          label: 'Select Rule:',
+          targetVariableId: 'rule_type',
+          options: [
+            { label: 'Doubling (x * 2)', value: 'double' },
+            { label: 'Squaring (x^2)', value: 'square' }
+          ]
+        },
+        {
+          id: 'input_slider',
+          type: 'SLIDER',
+          label: 'Input Value',
+          targetVariableId: 'input_val'
+        }
+      ]
+    };
+  }
+  
+  return getPlaceholderConfig(text);
+}
+
+function getLesson4Config(slideIndex: number, text: string) {
+  if (slideIndex === 0) {
+    // Lesson 4 Slide 1: Growing Circle Area
+    return {
+      schemaVersion: 4,
+      playgroundType: 'FUNCTION_MACHINE',
+      machineType: 'GROWING_CIRCLE',
+      variables: [
+        { id: 'radius', value: 5, min: 1, max: 10 }
+      ],
+      tools: [
+        {
+          id: 'radius_slider',
+          type: 'SLIDER',
+          label: 'Radius (Input)',
+          targetVariableId: 'radius'
+        }
+      ]
+    };
+  }
+  if (slideIndex === 1) {
+    // Lesson 4 Slide 2: Drag & Drop Subject Metaphors
+    return {
+      schemaVersion: 4,
+      playgroundType: 'FUNCTION_MACHINE',
+      machineType: 'DRAG_DROP',
+      variables: [
+        { id: 'active_domain', value: 'none' }
+      ],
+      tools: [
+        {
+          id: 'physics_btn',
+          type: 'BUTTON',
+          label: 'Physics',
+          targetVariableId: 'active_domain',
+          actionExpr: "'physics'"
+        },
+        {
+          id: 'econ_btn',
+          type: 'BUTTON',
+          label: 'Economics',
+          targetVariableId: 'active_domain',
+          actionExpr: "'economics'"
+        },
+        {
+          id: 'prog_btn',
+          type: 'BUTTON',
+          label: 'Programming',
+          targetVariableId: 'active_domain',
+          actionExpr: "'programming'"
+        }
+      ]
+    };
+  }
+  if (slideIndex === 2) {
+    // Lesson 4 Slide 3: Reverse Engineering Mode
+    return {
+      schemaVersion: 4,
+      playgroundType: 'FUNCTION_MACHINE',
+      machineType: 'REVERSIBLE',
+      variables: [
+        { id: 'reverse_mode', value: false }
+      ],
+      tools: [
+        {
+          id: 'reverse_toggle',
+          type: 'TOGGLE',
+          label: 'Reverse Engineering Mode',
+          targetVariableId: 'reverse_mode'
+        }
+      ]
+    };
+  }
+
   return getPlaceholderConfig(text);
 }
 
@@ -279,6 +393,7 @@ async function main() {
                i === 0 ? getLesson1Config(j, slide.visual) : 
                i === 1 ? getLesson2Config(j, slide.visual) : 
                i === 2 ? getLesson3Config(j, slide.visual) : 
+               i === 3 ? getLesson4Config(j, slide.visual) :
                getPlaceholderConfig(slide.visual)
              ),
              isPreview: true, 

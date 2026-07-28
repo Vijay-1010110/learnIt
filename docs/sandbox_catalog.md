@@ -19,6 +19,7 @@ These are the core React components that handle rendering and user interaction b
 | **`BAKED_ANIMATION`**| v3 | Media Player & Interactive Zones | Renders WebM, MP4, GIF, or SVG files. Supports **Interactive Click Zones** for "Observation Challenges" with win states and toast feedback. |
 | **`DRAG_AND_DROP`**| v3 | Virtual Measuring Tools | Renders a central video/image (`mediaUrl`) and provides a tray of draggable tools (e.g., Ruler, Scale). Dropping tools reveals quantitative properties. |
 | **`CLASSIFICATION`**| v3 | Category Sorting Activity | Renders a tray of draggable items and a grid of drop zones. Automatically validates drops based on `targetCategory` and fires success/failure toasts. |
+| **`FUNCTION_MACHINE`**| v4 | Interactive Function Visualization | Renders a flexible visual machine (Input -> Rule -> Output). Supports `BASIC`, `GROWING_CIRCLE`, `DRAG_DROP`, and `REVERSIBLE` modes. |
 
 ---
 
@@ -105,6 +106,19 @@ The following highly illustrative static SVGs are used as visual centerpieces fo
 - `/assets/images/ch2/ch2_l4_s3_gaps.svg` - Missing puzzle pieces (pi, root 2) dropping into gaps.
 - `/assets/images/ch2/ch2_l4_s4_universe.svg` - Physical examples of irrational numbers in nature and geometry.
 - `/assets/images/ch2/ch2_l4_s5_buckets.svg` - Number buckets pouring into a unified river.
+
+### Chapter 4: Functions
+- `/assets/images/ch4/ch4_l1_s1_pairs.svg` - Two pairs (Time $\rightarrow$ Distance, Fuel $\rightarrow$ Weight).
+- `/assets/images/ch4/ch4_l1_s2_car.svg` - A moving car tracking position vs. time.
+- `/assets/images/ch4/ch4_l1_s3_rule.svg` - A clean Input $\rightarrow$ Rule $\rightarrow$ Output diagram.
+- `/assets/images/ch4/ch4_l1_s4_mystery.svg` - The "Rule" box glowing with a question mark.
+- `/assets/images/ch4/ch4_l2_s1_vending.svg` - A vending machine highlighting inputs (buttons) and outputs (drinks).
+- `/assets/images/ch4/ch4_l2_s3_earnings.svg` - Hours Worked $\rightarrow$ Wage $\rightarrow$ Earnings diagram.
+- `/assets/images/ch4/ch4_l2_s4_indep.svg` - Highlighting the independent variable (Hours Worked).
+- `/assets/images/ch4/ch4_l2_s5_dep.svg` - Highlighting the dependent output (Earnings) calculating.
+- `/assets/images/ch4/ch4_l2_s6_shorthand.svg` - A long sentence crossed out, replaced by a glowing math symbol.
+- `/assets/images/ch4/ch4_l3_s1_whiteboard.svg` - A person exhaustedly writing a long paragraph on a whiteboard.
+- `/assets/images/ch4/ch4_l3_s2_fx.svg` - The formal $f(x)$ notation visualized as a machine.
 
 ---
 

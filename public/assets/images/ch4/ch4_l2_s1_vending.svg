@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap');
+      text {
+        font-family: 'Inter', sans-serif;
+        fill: #FFFFFF;
+      }
+      .machine-body {
+        fill: #1E1E2E;
+        stroke: #3B3B54;
+        stroke-width: 4;
+        rx: 16;
+      }
+      .machine-glass {
+        fill: #0F111A;
+        stroke: #3B3B54;
+        stroke-width: 3;
+        rx: 8;
+      }
+      .button-panel {
+        fill: #2D1B69;
+        stroke: #8B5CF6;
+        stroke-width: 2;
+        rx: 6;
+      }
+      .dispenser {
+        fill: #0F111A;
+        stroke: #3B3B54;
+        stroke-width: 3;
+        rx: 4;
+      }
+      .drink {
+        fill: #10B981;
+        rx: 4;
+      }
+      .input-btn {
+        fill: #8B5CF6;
+        rx: 4;
+        filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.8));
+      }
+      .output-glow {
+        filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.8));
+      }
+      .label-title {
+        font-weight: 700;
+        font-size: 24px;
+        fill: #E2E8F0;
+      }
+      .label-highlight-in {
+        font-weight: 700;
+        font-size: 24px;
+        fill: #A78BFA;
+      }
+      .label-highlight-out {
+        font-weight: 700;
+        font-size: 24px;
+        fill: #34D399;
+      }
+      .arrow {
+        stroke: #94A3B8;
+        stroke-width: 4;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 6 6;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="400" fill="#0F111A" rx="16" />
+
+  <!-- Vending Machine -->
+  <g transform="translate(300, 40)">
+    <!-- Main Body -->
+    <rect x="0" y="0" width="200" height="320" class="machine-body" />
+    
+    <!-- Display Glass -->
+    <rect x="20" y="20" width="120" height="180" class="machine-glass" />
+    
+    <!-- Drinks inside -->
+    <rect x="30" y="40" width="20" height="30" class="drink" />
+    <rect x="60" y="40" width="20" height="30" fill="#EF4444" rx="4" />
+    <rect x="90" y="40" width="20" height="30" fill="#3B82F6" rx="4" />
+    
+    <rect x="30" y="90" width="20" height="30" fill="#F59E0B" rx="4" />
+    <rect x="60" y="90" width="20" height="30" fill="#8B5CF6" rx="4" />
+    <rect x="90" y="90" width="20" height="30" fill="#EC4899" rx="4" />
+    
+    <!-- Button Panel -->
+    <rect x="155" y="20" width="30" height="120" class="button-panel" />
+    <!-- Buttons -->
+    <rect x="160" y="30" width="20" height="10" fill="#3B3B54" rx="2" />
+    <rect x="160" y="50" width="20" height="10" fill="#3B3B54" rx="2" />
+    <!-- Active Button -->
+    <rect x="160" y="70" width="20" height="10" class="input-btn" />
+    <rect x="160" y="90" width="20" height="10" fill="#3B3B54" rx="2" />
+    <rect x="160" y="110" width="20" height="10" fill="#3B3B54" rx="2" />
+
+    <!-- Dispenser -->
+    <rect x="20" y="230" width="160" height="60" class="dispenser" />
+    <!-- Dispensed Drink -->
+    <rect x="90" y="245" width="20" height="30" class="drink output-glow" />
+  </g>
+
+  <!-- Labels & Arrows -->
+  <text x="240" y="125" text-anchor="end" class="label-highlight-in">INPUT</text>
+  <text x="240" y="155" text-anchor="end" class="label-title">Button Pressed</text>
+  <path d="M 260 115 C 320 115 420 80 460 75" class="arrow" />
+
+  <text x="560" y="280" text-anchor="start" class="label-highlight-out">OUTPUT</text>
+  <text x="560" y="310" text-anchor="start" class="label-title">Drink Received</text>
+  <path d="M 540 270 C 480 270 450 260 410 260" class="arrow" />
+
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap');
+      text {
+        font-family: 'Inter', sans-serif;
+        fill: #FFFFFF;
+      }
+      .box-input, .box-rule {
+        fill: #1E1E2E;
+        stroke: #3B3B54;
+        stroke-width: 3;
+        rx: 16;
+        opacity: 0.4;
+      }
+      .box-output {
+        fill: #064E3B;
+        stroke: #34D399;
+        stroke-width: 6;
+        rx: 12;
+        filter: drop-shadow(0 0 16px rgba(52, 211, 153, 0.8));
+      }
+      .label-title {
+        font-weight: 700;
+        font-size: 20px;
+        fill: #E2E8F0;
+      }
+      .label-title-highlight {
+        font-weight: 700;
+        font-size: 22px;
+        fill: #FFFFFF;
+      }
+      .label-val {
+        font-weight: 700;
+        font-size: 36px;
+      }
+      .val-out { fill: #FFFFFF; font-size: 48px; }
+      .arrow {
+        stroke: #3B3B54;
+        stroke-width: 4;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.4;
+      }
+      .arrow-highlight {
+        stroke: #34D399;
+        stroke-width: 6;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.8));
+      }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34D399" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="400" fill="#0F111A" rx="16" />
+
+  <!-- Input Box (Faded) -->
+  <g transform="translate(60, 140)">
+    <rect x="0" y="0" width="160" height="120" class="box-input" rx="12" />
+  </g>
+
+  <!-- Arrow In -->
+  <path d="M 230 200 L 300 200" class="arrow" />
+
+  <!-- Rule Box (Faded) -->
+  <g transform="translate(320, 130)">
+    <rect x="0" y="0" width="160" height="140" class="box-rule" />
+  </g>
+
+  <!-- Arrow Out (Highlighted) -->
+  <path d="M 500 200 L 570 200" class="arrow-highlight" marker-end="url(#arrowhead)" />
+
+  <!-- Output Box (Highlighted) -->
+  <g transform="translate(590, 140)">
+    <rect x="0" y="0" width="160" height="120" class="box-output" />
+    <text x="80" y="35" text-anchor="middle" class="label-title-highlight">Dependent</text>
+    <text x="80" y="90" text-anchor="middle" class="label-val val-out">$100</text>
+  </g>
+</svg>

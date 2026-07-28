@@ -30,6 +30,7 @@ const BakedAnimationSandbox = dynamic(() => import('@/components/sandbox/playgro
 const DiagramRevealSandbox = dynamic(() => import('@/components/sandbox/playgrounds/DiagramRevealSandbox'), { ssr: false, loading: EngineLoader });
 const DragAndDropSandbox = dynamic(() => import('@/components/sandbox/playgrounds/DragAndDropSandbox'), { ssr: false, loading: EngineLoader });
 const ClassificationSandbox = dynamic(() => import('@/components/sandbox/playgrounds/ClassificationSandbox'), { ssr: false, loading: EngineLoader });
+const FunctionMachine = dynamic(() => import('@/components/sandbox/playgrounds/FunctionMachine'), { ssr: false, loading: EngineLoader });
 const SandboxTools = dynamic(() => import('@/components/sandbox/SandboxTools'), { ssr: false });
 
 export default function DynamicSandboxLoader({ configJson }: { configJson: string }) {
@@ -108,6 +109,7 @@ export default function DynamicSandboxLoader({ configJson }: { configJson: strin
       {engineType === 'DIAGRAM_REVEAL' && <DiagramRevealSandbox config={config} />}
       {engineType === 'DRAG_AND_DROP' && <DragAndDropSandbox config={config} />}
       {engineType === 'CLASSIFICATION' && <ClassificationSandbox config={config} />}
+      {engineType === 'FUNCTION_MACHINE' && <FunctionMachine config={config} />}
       
       <SandboxTools />
     </div>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="100%" height="100%">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap');
+      text {
+        font-family: 'Inter', sans-serif;
+        fill: #FFFFFF;
+      }
+      .axis {
+        stroke: #3B3B54;
+        stroke-width: 3;
+      }
+      .grid {
+        stroke: #1E1E2E;
+        stroke-width: 1;
+      }
+      .line {
+        stroke: #10B981;
+        stroke-width: 4;
+        fill: none;
+        stroke-linecap: round;
+        filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.5));
+      }
+      .point {
+        fill: #0F111A;
+        stroke: #10B981;
+        stroke-width: 3;
+      }
+      .label-title {
+        font-weight: 700;
+        font-size: 20px;
+        fill: #E2E8F0;
+      }
+      .label-desc {
+        font-weight: 400;
+        font-size: 14px;
+        fill: #94A3B8;
+      }
+      .car-body {
+        fill: #8B5CF6;
+        rx: 8;
+      }
+      .car-window {
+        fill: #C4B5FD;
+      }
+      .car-wheel {
+        fill: #1E1E2E;
+        stroke: #3B3B54;
+        stroke-width: 2;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="400" fill="#0F111A" rx="16" />
+
+  <!-- Graph Area -->
+  <g transform="translate(100, 50)">
+    <!-- Grid -->
+    <path d="M 0 60 L 600 60 M 0 120 L 600 120 M 0 180 L 600 180 M 0 240 L 600 240" class="grid" />
+    <path d="M 120 0 L 120 300 M 240 0 L 240 300 M 360 0 L 360 300 M 480 0 L 480 300 M 600 0 L 600 300" class="grid" />
+
+    <!-- Axes -->
+    <path d="M 0 0 L 0 300 L 620 300" class="axis" />
+    
+    <!-- Axis Labels -->
+    <text x="-40" y="150" text-anchor="middle" transform="rotate(-90 -40 150)" class="label-title">Position (km)</text>
+    <text x="300" y="340" text-anchor="middle" class="label-title">Time (hours)</text>
+
+    <!-- Function Line -->
+    <path d="M 0 300 Q 200 280 400 150 T 600 50" class="line" />
+
+    <!-- Points -->
+    <circle cx="0" cy="300" r="6" class="point" />
+    <circle cx="200" cy="245" r="6" class="point" />
+    <circle cx="400" cy="150" r="6" class="point" />
+    <circle cx="600" cy="50" r="6" class="point" />
+    
+    <!-- Dashed guides for current point -->
+    <path d="M 400 300 L 400 150 L 0 150" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6,6" fill="none" />
+
+    <!-- Car at current point (400, 150) -->
+    <g transform="translate(370, 100)">
+      <rect x="0" y="15" width="60" height="20" class="car-body" />
+      <path d="M 10 15 L 20 0 L 40 0 L 50 15 Z" class="car-window" />
+      <circle cx="15" cy="35" r="8" class="car-wheel" />
+      <circle cx="45" cy="35" r="8" class="car-wheel" />
+      
+      <!-- Motion lines -->
+      <path d="M -15 20 L -5 20 M -25 25 L -10 25" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" fill="none" />
+    </g>
+  </g>
+</svg>
