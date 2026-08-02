@@ -31,15 +31,25 @@ export default function FunctionMachine({ config }: { config: FunctionMachineCon
     const ruleType = getVar('rule_type', 'double'); // from a dropdown tool
     const inputVal = Number(getVar('input_val', 3));
     
-    let outputVal = 0;
+    let outputVal: any = 0;
     let ruleText = '';
+    let isBroken = false;
     
-    if (ruleType === 'double') {
-      outputVal = inputVal * 2;
-      ruleText = '× 2';
+    if (config.ruleExpression) {
+      outputVal = evaluateExpr(config.ruleExpression, 0);
+      ruleText = config.ruleExpression.replace(/\*/g, '×');
+      if (typeof outputVal === 'number' && !isFinite(outputVal)) {
+        isBroken = true;
+        outputVal = 'ERR';
+      }
     } else {
-      outputVal = inputVal * inputVal;
-      ruleText = '^ 2';
+      if (ruleType === 'double') {
+        outputVal = inputVal * 2;
+        ruleText = '× 2';
+      } else {
+        outputVal = inputVal * inputVal;
+        ruleText = '^ 2';
+      }
     }
 
     return (
@@ -60,10 +70,10 @@ export default function FunctionMachine({ config }: { config: FunctionMachineCon
           </div>
 
           {/* Machine */}
-          <div className="flex flex-col items-center bg-indigo-900 p-8 rounded-2xl border-4 border-indigo-400 shadow-[0_0_30px_rgba(99,102,241,0.6)] relative overflow-hidden">
-            <div className="absolute inset-0 bg-indigo-500 opacity-10 animate-pulse"></div>
-            <span className="text-indigo-200 font-bold mb-2 uppercase tracking-wider z-10">{config.ruleLabel || 'Rule'}</span>
-            <span className="text-3xl font-black text-white z-10 font-mono">{ruleText}</span>
+          <div className={`flex flex-col items-center p-8 rounded-2xl border-4 relative overflow-hidden transition-all duration-300 ${isBroken ? 'bg-red-900 border-red-500 shadow-[0_0_40px_rgba(239,68,68,0.8)] scale-110' : 'bg-indigo-900 border-indigo-400 shadow-[0_0_30px_rgba(99,102,241,0.6)]'}`}>
+            <div className={`absolute inset-0 opacity-20 ${isBroken ? 'bg-red-500 animate-ping' : 'bg-indigo-500 animate-pulse'}`}></div>
+            <span className={`font-bold mb-2 uppercase tracking-wider z-10 ${isBroken ? 'text-red-200' : 'text-indigo-200'}`}>{config.ruleLabel || 'Rule'}</span>
+            <span className="text-3xl font-black text-white z-10 font-mono">{isBroken ? '💥' : ruleText}</span>
           </div>
 
           {/* Arrow */}
@@ -75,9 +85,9 @@ export default function FunctionMachine({ config }: { config: FunctionMachineCon
           </div>
 
           {/* Output */}
-          <div className="flex flex-col items-center bg-emerald-900 p-6 rounded-xl border-4 border-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.5)]">
-            <span className="text-emerald-300 font-bold mb-2 uppercase tracking-wider">{config.outputLabel || 'Output'}</span>
-            <span className="text-4xl font-black text-white">{outputVal}</span>
+          <div className={`flex flex-col items-center p-6 rounded-xl border-4 transition-all duration-300 ${isBroken ? 'bg-red-950 border-red-800 shadow-[0_0_15px_rgba(239,68,68,0.3)]' : 'bg-emerald-900 border-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.5)]'}`}>
+            <span className={`font-bold mb-2 uppercase tracking-wider ${isBroken ? 'text-red-400' : 'text-emerald-300'}`}>{config.outputLabel || 'Output'}</span>
+            <span className={`text-4xl font-black ${isBroken ? 'text-red-500' : 'text-white'}`}>{isBroken ? 'DIV/0' : outputVal}</span>
           </div>
         </div>
       </div>

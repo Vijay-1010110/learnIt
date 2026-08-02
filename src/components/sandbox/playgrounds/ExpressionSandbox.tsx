@@ -26,6 +26,7 @@ export default function ExpressionSandbox({ config }: { config: any }) {
             const result = math.evaluate(expr, scope);
             
             if (typeof result === 'number') {
+              if (!isFinite(result)) return '\\color{red}{\\text{Undefined (Divide by 0)}}';
               return Number.isInteger(result) ? result.toString() : result.toFixed(2);
             }
             return String(result);

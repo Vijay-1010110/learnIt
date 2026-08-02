@@ -10,9 +10,11 @@ export const dynamic = 'force-dynamic';
 export default async function LessonWrapperPage({ params }: { params: Promise<{ lessonId: string }> }) {
   const { lessonId } = await params;
 
+  const decodedLessonId = decodeURIComponent(lessonId);
+
   // Fetch the Lesson, its parent Course (for back links), and all its Slides ordered
   const lesson = await prisma.lesson.findUnique({
-    where: { id: lessonId },
+    where: { id: decodedLessonId },
     include: {
       chapter: {
         include: {
@@ -104,7 +106,7 @@ export default async function LessonWrapperPage({ params }: { params: Promise<{ 
       { order: 'asc' }
     ]
   });
-  const currentIndex = courseLessons.findIndex(l => l.id === lessonId);
+  const currentIndex = courseLessons.findIndex(l => l.id === decodedLessonId);
   const nextLesson = currentIndex !== -1 && currentIndex < courseLessons.length - 1 ? courseLessons[currentIndex + 1] : null;
   const nextLessonId = nextLesson ? nextLesson.id : null;
   const isNextChapter = nextLesson ? nextLesson.chapterId !== lesson.chapterId : false;

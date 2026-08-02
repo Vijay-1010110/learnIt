@@ -8,6 +8,7 @@ import confetti from 'canvas-confetti';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { completeLesson } from '@/actions/student';
 import { useAudio } from '@/hooks/useAudio';
+import { useSandboxStore } from '@/store/sandboxStore';
 import styles from './LessonPlayer.module.css';
 
 // Minimal type definition based on Prisma schema
@@ -41,6 +42,7 @@ export default function LessonPlayer({ lesson, nextLessonId, isNextChapter = fal
   // Progress calculation
   const progressPercent = ((currentIndex + 1) / slides.length) * 100;
   const isLastSlide = currentIndex === slides.length - 1;
+  const isQuizCompleted = useSandboxStore(state => state.isQuizCompleted);
 
   const handleNext = async () => {
     if (currentIndex < slides.length - 1) {
@@ -93,9 +95,11 @@ export default function LessonPlayer({ lesson, nextLessonId, isNextChapter = fal
   const hasSandbox = !!currentSlide.sandboxConfigJson && currentSlide.sandboxConfigJson.length > 5;
 
   let layoutStyles: React.CSSProperties = {};
+  let isQuiz = false;
   if (hasSandbox) {
     try {
       const config = JSON.parse(currentSlide.sandboxConfigJson);
+      isQuiz = config.playgroundType === 'QUIZ' || config.requireCompletion === true;
       const rl = config.responsiveLayout;
       if (rl) {
         if (rl.desktop) {
@@ -231,7 +235,7 @@ export default function LessonPlayer({ lesson, nextLessonId, isNextChapter = fal
           <button 
           className={`btn ${isLastSlide ? 'btn-primary' : 'btn-outline'}`}
           onClick={handleNext}
-          disabled={isCompleting}
+          disabled={isCompleting || (hasSandbox && isQuiz && !isQuizCompleted)}
           style={{ padding: '0.75rem 2rem', fontSize: '1.1rem' }}
         >
           {isCompleting ? 'Completing...' : (isLastSlide ? 'Complete Lesson 🎉' : 'Continue ➔')}

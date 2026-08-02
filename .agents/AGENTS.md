@@ -22,6 +22,7 @@ NEVER write database migration scripts to mutate historical `sandboxConfigJson` 
 - **MCP Server:** (`scripts/mcp_server.ts`) is fully active. It includes a `initialize_learnit_context` tool that connected AI clients MUST run. This tool serves `docs/mcp_system_prompt.md` to the AI, feeding it the Feature Request Framework.
 - **Visual Engines:** The V2 schema supports `responsiveLayout`. If an AI asks for a feature that doesn't exist, build it as a React component and update the V2 schema, DO NOT break V1 fallback.
 - **Action Items:** Review `progress_journal.md` and `project_summary.md` in the brain artifacts directory before undertaking new epics.
+- **Input Constraints:** ALWAYS strictly lock the input domain for text fields (e.g., using `type="number"`, `inputMode="decimal"`, and `pattern="[0-9]*"`) when the expected input is purely numeric. This ensures mobile numeric keyboards trigger correctly and prevents invalid string inputs from breaking math evaluators.
 <!-- END:handoff-context -->
 
 <!-- BEGIN:sandbox-catalog-rules -->

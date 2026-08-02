@@ -15,6 +15,7 @@ export type SandboxTool = {
   label: string;
   speed?: number;
   actionExpr?: string; // For BUTTON: dynamic math.js expression to evaluate on click
+  isNumeric?: boolean; // For TEXT_INPUT: locks the input domain to strictly numeric values
 };
 
 export type SandboxFunction = {
@@ -66,6 +67,8 @@ export type SandboxLayout = {
 };
 
 export type SandboxState = {
+  isQuizCompleted: boolean;
+  setQuizCompleted: (val: boolean) => void;
   variables: Record<string, SandboxVariable>;
   tools: SandboxTool[];
   functions: SandboxFunction[];
@@ -74,6 +77,7 @@ export type SandboxState = {
   highlights: SandboxHighlight[];
   texts: SandboxText[];
   domain: [number, number];
+  range?: [number, number];
   showGrid?: boolean;
   transformMatrix?: [string, string, string, string];
   layout?: SandboxLayout;
@@ -86,6 +90,7 @@ export type SandboxState = {
     regions?: SandboxRegion[], 
     points?: SandboxPoint[],
     domain?: [number, number],
+    range?: [number, number],
     showGrid?: boolean,
     transformMatrix?: [string, string, string, string],
     highlights?: SandboxHighlight[],
@@ -94,7 +99,9 @@ export type SandboxState = {
   ) => void;
 };
 
-export const useSandboxStore = create<SandboxState>((set) => ({
+export const useSandboxStore = create<SandboxState>((set, get) => ({
+  isQuizCompleted: false,
+  setQuizCompleted: (val) => set({ isQuizCompleted: val }),
   variables: {},
   tools: [],
   functions: [],
@@ -103,6 +110,7 @@ export const useSandboxStore = create<SandboxState>((set) => ({
   highlights: [],
   texts: [],
   domain: [-10, 10],
+  range: undefined,
   layout: undefined,
   setVariable: (id, value) =>
     set((state) => ({
@@ -136,9 +144,9 @@ export const useSandboxStore = create<SandboxState>((set) => ({
       }
     });
   },
-  loadConfig: (variablesList, tools, functions = [], regions = [], points = [], domain = [-10, 10], showGrid = false, transformMatrix, highlights = [], texts = [], layout) => {
+  loadConfig: (variablesList, tools, functions = [], regions = [], points = [], domain = [-10, 10], range, showGrid = false, transformMatrix, highlights = [], texts = [], layout) => {
     const variables: Record<string, SandboxVariable> = {};
     variablesList.forEach((v) => (variables[v.id] = v));
-    set({ variables, tools, functions, regions, points, domain, showGrid, transformMatrix, highlights, texts, layout });
+    set({ variables, tools, functions, regions, points, domain, range, showGrid, transformMatrix, highlights, texts, layout });
   },
 }));

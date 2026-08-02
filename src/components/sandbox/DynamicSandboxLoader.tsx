@@ -46,6 +46,7 @@ export default function DynamicSandboxLoader({ configJson }: { configJson: strin
         parsedConfig.regions || [],
         (parsedConfig.points || []) as any,
         parsedConfig.domain || [-10, 10],
+        parsedConfig.range,
         parsedConfig.showGrid || false,
         parsedConfig.transformMatrix as any,
         parsedConfig.highlights || [],

@@ -3,6 +3,7 @@ import React, { useMemo } from 'react';
 import * as math from 'mathjs';
 import { useSandboxStore } from '@/store/sandboxStore';
 import { SVGSandboxConfig } from '@/types/sandbox';
+import { useEffect } from 'react';
 
 import { GearSVG } from '../assets/GearSVG';
 import { CannonSVG } from '../assets/CannonSVG';
@@ -12,6 +13,7 @@ import { RawSVGAsset } from '../assets/RawSVGAsset';
 import { CustomSVGAsset } from '../assets/CustomSVGAsset';
 import { SpriteSequenceAsset } from '../assets/SpriteSequenceAsset';
 import { FractionSVG } from '../assets/FractionSVG';
+import { TextInputAsset } from '../assets/TextInputAsset';
 
 const AssetMap: Record<string, React.FC<any>> = {
   gear: GearSVG,
@@ -23,11 +25,44 @@ const AssetMap: Record<string, React.FC<any>> = {
   custom_svg: CustomSVGAsset,
   sprite_sequence: SpriteSequenceAsset,
   fraction: FractionSVG,
+  text_input: TextInputAsset,
 };
 
 export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
   // Read state from the store
   const variables = useSandboxStore((state) => state.variables);
+  const setQuizCompleted = useSandboxStore((state) => state.setQuizCompleted);
+
+  useEffect(() => {
+    if (config.requireCompletion) {
+      const textInputs = config.objects?.filter(obj => obj.assetType === 'text_input') || [];
+      if (textInputs.length > 0) {
+        let allCorrect = true;
+        let anySubmitted = false;
+        
+        textInputs.forEach(input => {
+          const vId = input.customProps?.targetVariableId;
+          const sId = input.customProps?.submitVariableId;
+          const cVal = input.customProps?.correctValue;
+          
+          if (sId) {
+             const sVar = variables[sId];
+             if (sVar?.value === 1 || sVar?.value === true) anySubmitted = true;
+          }
+          if (vId) {
+             const vVar = variables[vId];
+             if (String(vVar?.value) !== String(cVal)) {
+                allCorrect = false;
+             }
+          }
+        });
+        
+        if (anySubmitted && allCorrect) {
+          setQuizCompleted(true);
+        }
+      }
+    }
+  }, [variables, config, setQuizCompleted]);
 
   // Compile math expressions for bindings based on variables
   const getBindingValue = (expr: string, fallback: number = 0) => {
@@ -87,6 +122,7 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
             <g 
               key={obj.id} 
               transform={`translate(${x}, ${y}) scale(${scale})`}
+              style={{ transition: 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)' }}
             >
               <g
                 transform={`translate(${pivotX}, ${pivotY}) rotate(${rotation}) translate(-${pivotX}, -${pivotY})`}

@@ -38,6 +38,13 @@ export default function SandboxTools() {
     });
   }, [tools]);
 
+  // Watch for _completed variable to unlock progression
+  useEffect(() => {
+    if (variables['_completed'] && variables['_completed'].value) {
+      useSandboxStore.getState().setQuizCompleted(true);
+    }
+  }, [variables]);
+
   useEffect(() => {
     const activeTools = tools.filter(t => t.type === 'PLAYBACK' && playing[t.id]);
     
@@ -89,32 +96,55 @@ export default function SandboxTools() {
   const visibleTools = tools.filter((t: any) => !t.hidden);
   if (visibleTools.length === 0) return null;
 
+  // Group consecutive BUTTON tools together so they render side-by-side
+  const groupedTools: any[] = [];
+  let currentButtonGroup: any = null;
+
+  for (const tool of visibleTools) {
+    if (tool.type === 'BUTTON') {
+      if (!currentButtonGroup) {
+        currentButtonGroup = { type: 'BUTTON_GROUP', id: `group-${tool.id}`, buttons: [] };
+        groupedTools.push(currentButtonGroup);
+      }
+      currentButtonGroup.buttons.push(tool);
+    } else {
+      currentButtonGroup = null;
+      groupedTools.push(tool);
+    }
+  }
+
   return (
     <div className={styles.toolsContainer}>
       <h3 className={styles.toolsTitle}>Sandbox Tools</h3>
       <div className={styles.toolsList}>
-        {visibleTools.map((tool) => {
-          if (tool.type === 'BUTTON') {
+        {groupedTools.map((toolGroup) => {
+          if (toolGroup.type === 'BUTTON_GROUP') {
             return (
-              <div key={tool.id} className={styles.toolItem} style={{ display: 'flex', justifyContent: 'center' }}>
-                <button 
-                  onClick={() => { if (tool.actionExpr) evaluateAction(tool.actionExpr); }}
-                  style={{
-                    width: '100%',
-                    padding: '0.75rem',
-                    background: 'var(--primary-color)',
-                    color: 'white',
-                    border: 'none',
-                    borderRadius: '8px',
-                    cursor: 'pointer',
-                    fontWeight: 'bold'
-                  }}
-                >
-                  {tool.label}
-                </button>
+              <div key={toolGroup.id} className={styles.toolItem} style={{ display: 'flex', flexDirection: 'row', gap: '1rem', justifyContent: 'center', alignItems: 'center' }}>
+                {toolGroup.buttons.map((tool: any) => (
+                  <button 
+                    key={tool.id}
+                    onClick={() => { if (tool.actionExpr) evaluateAction(tool.actionExpr); }}
+                    style={{
+                      padding: '0.6rem 1.2rem',
+                      background: 'var(--primary-color)',
+                      color: 'white',
+                      border: 'none',
+                      borderRadius: '8px',
+                      cursor: 'pointer',
+                      fontWeight: 'bold',
+                      fontSize: '0.9rem',
+                      minWidth: '140px'
+                    }}
+                  >
+                    {tool.label}
+                  </button>
+                ))}
               </div>
             );
           }
+
+          const tool = toolGroup;
 
           const variable = tool.targetVariableId ? variables[tool.targetVariableId] : undefined;
           if (!variable) return null;
@@ -124,7 +154,7 @@ export default function SandboxTools() {
               <div key={tool.id} className={styles.toolItem}>
                 <div className={styles.toolHeader}>
                   <label>{tool.label}</label>
-                  <span>{Number(variable.value).toFixed(1)}</span>
+                  {!tool.hideValue && <span>{Number(variable.value).toFixed(1)}</span>}
                 </div>
                 <div className={styles.sliderGroup}>
                   <button 
@@ -220,9 +250,19 @@ export default function SandboxTools() {
                   <label>{tool.label}</label>
                 </div>
                 <input
-                  type="text"
+                  type={tool.isNumeric ? "number" : "text"}
+                  inputMode={tool.isNumeric ? "decimal" : undefined}
+                  pattern={tool.isNumeric ? "[0-9]*" : undefined}
                   value={String(variable.value)}
-                  onChange={(e) => setVariable(variable.id, e.target.value)}
+                  onChange={(e) => {
+                    if (tool.isNumeric) {
+                      // Prevent non-numeric entry updates
+                      const val = parseFloat(e.target.value);
+                      setVariable(variable.id, isNaN(val) ? '' : val);
+                    } else {
+                      setVariable(variable.id, e.target.value);
+                    }
+                  }}
                   style={{
                     width: '100%',
                     padding: '0.5rem',

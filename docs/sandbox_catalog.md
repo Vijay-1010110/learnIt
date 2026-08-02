@@ -107,7 +107,24 @@ The following highly illustrative static SVGs are used as visual centerpieces fo
 - `/assets/images/ch2/ch2_l4_s4_universe.svg` - Physical examples of irrational numbers in nature and geometry.
 - `/assets/images/ch2/ch2_l4_s5_buckets.svg` - Number buckets pouring into a unified river.
 
-### Chapter 4: Functions
+### Chapter 4: Algebraic Expressions
+- `/assets/images/ch4_algebra/ch4_l1_s1_box_blocks.svg` - Variable box and 3 constant blocks
+- `/assets/images/ch4_algebra/ch4_l1_s2_like_terms.svg` - Like terms representation ($2x$ and $3x$)
+- `/assets/images/ch4_algebra/ch4_l1_s3_combine_terms.svg` - Motion graphic combining like terms to $5x$
+- `/assets/images/ch4_algebra/ch4_l1_s4_non_like_terms.svg` - Incompatible terms bouncing off each other
+- `/assets/images/ch4_algebra/ch4_l2_s1_groups.svg` - 3 identical grouped sets of blocks
+- `/assets/images/ch4_algebra/ch4_l2_s2_distribute_arcs.svg` - Distribution multiplication arcs
+- `/assets/images/ch4_algebra/ch4_l2_s3_distribute_result.svg` - Blocks cleanly organized after distribution
+- `/assets/images/ch4_algebra/ch4_l3_s1_messy_pile.svg` - Messy unorganized pile of blocks
+- `/assets/images/ch4_algebra/ch4_l3_s2_gcf.svg` - Emphasizing the Greatest Common Factor
+- `/assets/images/ch4_algebra/ch4_l3_s3_factored.svg` - Blocks perfectly packed into identical boxes
+- `/assets/images/ch4_algebra/ch4_l4_s1_polynomial_blocks.svg` - Legend for polynomial blocks ($x^2$, $x$, $1$)
+- `/assets/images/ch4_algebra/ch4_l4_s2_add_polynomials.svg` - Combining polynomial groups visually
+- `/assets/images/ch4_algebra/ch4_l4_s3_subtract_annihilate.svg` - Positive and negative blocks annihilating each other
+- `/assets/images/ch4_algebra/ch4_l4_s4_area_model.svg` - Empty geometric FOIL grid
+- `/assets/images/ch4_algebra/ch4_l5_s1_rational_expr.svg` - Visual highlighting of polynomial numerators and denominators
+
+### Chapter 5: Functions
 - `/assets/images/ch4/ch4_l1_s1_pairs.svg` - Two pairs (Time $\rightarrow$ Distance, Fuel $\rightarrow$ Weight).
 - `/assets/images/ch4/ch4_l1_s2_car.svg` - A moving car tracking position vs. time.
 - `/assets/images/ch4/ch4_l1_s3_rule.svg` - A clean Input $\rightarrow$ Rule $\rightarrow$ Output diagram.

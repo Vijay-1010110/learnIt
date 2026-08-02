@@ -4,10 +4,11 @@ interface AssetProps {
   color?: string;
   svgContent?: string;
   url?: string;
+  opacity?: number;
   [key: string]: any;
 }
 
-export function RawSVGAsset({ color = '#cccccc', svgContent, url, ...props }: AssetProps) {
+export function RawSVGAsset({ color = '#cccccc', svgContent, url, opacity = 1, ...props }: AssetProps) {
   const [fetchedContent, setFetchedContent] = useState<string | null>(null);
 
   useEffect(() => {
@@ -26,6 +27,6 @@ export function RawSVGAsset({ color = '#cccccc', svgContent, url, ...props }: As
   }
   
   return (
-    <g fill={color} dangerouslySetInnerHTML={{ __html: finalContent }} />
+    <g fill={color} opacity={opacity} dangerouslySetInnerHTML={{ __html: finalContent }} />
   );
 }

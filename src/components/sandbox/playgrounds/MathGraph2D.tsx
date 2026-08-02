@@ -14,6 +14,7 @@ export default function MathGraph2D() {
   const regions = useSandboxStore((state) => state.regions);
   const points = useSandboxStore((state) => state.points);
   const domain = useSandboxStore((state) => state.domain);
+  const range = useSandboxStore((state) => state.range) || [-10, 10];
   const showGrid = useSandboxStore((state) => state.showGrid);
   const transformMatrix = useSandboxStore((state) => state.transformMatrix);
   const highlights = useSandboxStore((state) => state.highlights) || [];
@@ -21,10 +22,11 @@ export default function MathGraph2D() {
   const layout = useSandboxStore((state) => state.layout);
 
   const zoomTransformRef = useRef<d3.ZoomTransform>(d3.zoomIdentity);
+  const prevPointsRef = useRef<Record<string, number>>({});
 
   // We memoize the X-values based on the domain so we don't recalculate the array layout constantly
   const xValues = useMemo(() => {
-    return d3.range(domain[0] - 10, domain[1] + 10, (domain[1] - domain[0]) / 200); // Expanded range to allow panning outside initial domain
+    return d3.range(domain[0] - 10, domain[1] + 10, (domain[1] - domain[0]) / 1000); // Expanded range and 1000x resolution for high curvature precision
   }, [domain]);
 
   // Keep a ref to the latest variables so the D3 closure can read fresh values
@@ -70,7 +72,7 @@ export default function MathGraph2D() {
       .range([0, innerWidth]);
       
     const yScaleBase = d3.scaleLinear()
-      .domain([-10, 10]) 
+      .domain(range) 
       .range([innerHeight, 0]);
 
     // Axis groups (appended to clipped group so they don't bleed out)
@@ -166,6 +168,12 @@ export default function MathGraph2D() {
             finalX = matrixVals[0]*px + matrixVals[2]*py;
             finalY = matrixVals[1]*px + matrixVals[3]*py;
           }
+          
+          // Clamp to prevent GSAP/SVG from choking on Infinity and defaulting to 0 (which caused the point to stick to the top edge)
+          if (!isFinite(finalX)) finalX = finalX > 0 ? 10000 : -10000;
+          if (!isFinite(finalY)) finalY = finalY > 0 ? 10000 : -10000;
+          finalX = Math.max(-10000, Math.min(10000, finalX));
+          finalY = Math.max(-10000, Math.min(10000, finalY));
 
           pointData[p.id] = { 
             x: finalX, 
@@ -323,8 +331,14 @@ export default function MathGraph2D() {
       xAxisGroup.attr('transform', `translate(0, ${currentYScale(0)})`).call(xAxis as any).style('opacity', transformMatrix ? 0 : 1);
       yAxisGroup.attr('transform', `translate(${currentXScale(0)}, 0)`).call(yAxis as any).style('opacity', transformMatrix ? 0 : 1);
 
-      const lineGen = d3.line<[number, number]>().x(d => currentXScale(d[0])).y(d => currentYScale(d[1])).curve(d3.curveNatural);
-      const areaGen = d3.area<{ x: number, y0: number, y1: number }>().x(d => currentXScale(d.x)).y0(d => currentYScale(d.y0)).y1(d => currentYScale(d.y1)).curve(d3.curveNatural);
+      const yMin = (range[0] || -10) * 5;
+      const yMax = (range[1] || 10) * 5;
+      const lineGen = d3.line<[number, number]>()
+        .defined(d => !isNaN(d[1]) && d[1] > yMin && d[1] < yMax)
+        .x(d => currentXScale(d[0]))
+        .y(d => currentYScale(d[1]))
+        .curve(d3.curveLinear);
+      const areaGen = d3.area<{ x: number, y0: number, y1: number }>().x(d => currentXScale(d.x)).y0(d => currentYScale(d.y0)).y1(d => currentYScale(d.y1)).curve(d3.curveLinear);
 
       const dur = animate ? 0.3 : 0;
 
@@ -345,23 +359,27 @@ export default function MathGraph2D() {
       points.forEach(p => {
         const pd = data.pointData[p.id];
         if (!pd) return;
-        gsap.to(pointCircles[p.id].node(), { duration: dur, attr: { cx: currentXScale(pd.x), cy: currentYScale(pd.y) }, ease: 'power2.out' });
-        if (pointLabels[p.id]) gsap.to(pointLabels[p.id].node(), { duration: dur, attr: { x: currentXScale(pd.x) + 10, y: currentYScale(pd.y) - 10 }, ease: 'power2.out' });
+        // Points must track the mathematical curve perfectly without straight-line linear interpolation lag.
+        // Since sliders provide continuous dense updates, snapping instantly (dur=0) yields a perfect, lag-free curve trace.
+        const actualDur = 0;
+
+        gsap.to(pointCircles[p.id].node(), { duration: actualDur, attr: { cx: currentXScale(pd.x), cy: currentYScale(pd.y) }, ease: 'power2.out' });
+        if (pointLabels[p.id]) gsap.to(pointLabels[p.id].node(), { duration: actualDur, attr: { x: currentXScale(pd.x) + 10, y: currentYScale(pd.y) - 10 }, ease: 'power2.out' });
         
         if (p.showGuides && guidePaths[p.id]) {
-          gsap.to(guidePaths[p.id][0].node(), { duration: dur, attr: { x1: currentXScale(pd.x), y1: currentYScale(0), x2: currentXScale(pd.x), y2: currentYScale(pd.y) }, ease: 'power2.out' });
-          gsap.to(guidePaths[p.id][1].node(), { duration: dur, attr: { x1: currentXScale(0), y1: currentYScale(pd.y), x2: currentXScale(pd.x), y2: currentYScale(pd.y) }, ease: 'power2.out' });
+          gsap.to(guidePaths[p.id][0].node(), { duration: actualDur, attr: { x1: currentXScale(pd.x), y1: currentYScale(0), x2: currentXScale(pd.x), y2: currentYScale(pd.y) }, ease: 'power2.out' });
+          gsap.to(guidePaths[p.id][1].node(), { duration: actualDur, attr: { x1: currentXScale(0), y1: currentYScale(pd.y), x2: currentXScale(pd.x), y2: currentYScale(pd.y) }, ease: 'power2.out' });
           if (axisLabels[p.id]) {
              let labelIdx = 0;
              if (pd.xLabel) {
                const lbl = axisLabels[p.id][labelIdx++];
                lbl.text(pd.xLabel);
-               gsap.to(lbl.node(), { duration: dur, attr: { x: currentXScale(pd.x), y: currentYScale(0) + 20 }, ease: 'power2.out' });
+               gsap.to(lbl.node(), { duration: actualDur, attr: { x: currentXScale(pd.x), y: currentYScale(0) + 20 }, ease: 'power2.out' });
              }
              if (pd.yLabel) {
                const lbl = axisLabels[p.id][labelIdx++];
                lbl.text(pd.yLabel);
-               gsap.to(lbl.node(), { duration: dur, attr: { y: currentYScale(pd.y) + 5, x: currentXScale(0) - 10 }, ease: 'power2.out' });
+               gsap.to(lbl.node(), { duration: actualDur, attr: { y: currentYScale(pd.y) + 5, x: currentXScale(0) - 10 }, ease: 'power2.out' });
              }
           }
         }

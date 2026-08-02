@@ -22,6 +22,7 @@ export interface SandboxConfigV1 {
     targetVariableId?: string;
     actionExpr?: string;
     speed?: number;
+    hideValue?: boolean;
   }>;
   functions?: Array<{
     id: string;
