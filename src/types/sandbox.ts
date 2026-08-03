@@ -76,9 +76,10 @@ export interface SVGSandboxConfig {
   schemaVersion?: 2;
   playgroundType?: 'SVG_SCENE';
   viewBox: string; // e.g., "0 0 500 500"
+  requireCompletion?: boolean;
   objects: Array<{
     id: string;
-    assetType: 'gear' | 'cannon' | 'rocket' | 'ball' | 'custom_svg' | 'sprite_sequence';
+    assetType: 'gear' | 'cannon' | 'rocket' | 'ball' | 'custom_svg' | 'sprite_sequence' | 'raw_svg' | 'custom' | 'fraction' | 'text_input';
     assetUrl?: string; // e.g., '/assets/svg_animation/candle.svg'
     metaDataUrl?: string; // e.g., '/assets/svg_animation/candle.json'
     baseX: number;
@@ -87,7 +88,7 @@ export interface SVGSandboxConfig {
     baseColor: string;
     customProps?: Record<string, any>;
     bindings: Array<{
-      property: 'rotation' | 'x' | 'y' | 'scale' | 'color' | 'frame' | 'opacity';
+      property: 'rotation' | 'x' | 'y' | 'scale' | 'color' | 'frame' | 'opacity' | 'strokeDashoffset';
       expression: string; // mathematical expression tied to state variables
     }>;
   }>;

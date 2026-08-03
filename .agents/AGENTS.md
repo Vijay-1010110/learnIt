@@ -55,3 +55,49 @@ CRITICAL RULE: Every time you generate a visual, use text within a visual, creat
 - Ensure bounding boxes, background pills, and UI shapes are wide enough to accommodate the text they contain.
 - If necessary, run coordinate math to verify text will not intersect other shapes or get clipped by the viewBox.
 <!-- END:svg-visual-rules -->
+
+<!-- BEGIN:math-scannability-rules -->
+## Math Formatting & Scannability
+CRITICAL RULE: When writing explanations or feedback containing math expressions in markdown:
+- **Avoid Inline Math:** DO NOT embed equations or formulas inline within paragraphs if they contain fractions, variables, or complex operations (e.g., `$\\frac{2x}{2} = 5$`). It destroys scannability and readability.
+- **Use Block Math:** ALWAYS break equations out into their own lines using the block math syntax `$$ ... $$` so they are visually isolated.
+- **Block Math Syntax:** When using `$$`, the tags MUST be placed on entirely separate lines from the equation (e.g. `$$\n 2x = 6 \n$$`). If written on a single line (`$$ 2x = 6 $$`), the markdown parser will incorrectly treat it as inline math wrapped in a paragraph, which breaks global CSS styling.
+- **Provide Context:** Give proper spacing before and after the math blocks so users can quickly recognize the mathematical steps at first glance.
+<!-- END:math-scannability-rules -->
+
+<!-- BEGIN:interactive-storytelling-rules -->
+## Interactive Narrative & Visual Context
+CRITICAL RULE: When writing markdown text that accompanies an interactive sandbox (e.g. `getLessonConfig` text), NEVER write sparse, one-sentence instructions.
+- **Connect Text to Visuals:** Explicitly draw the user's attention to the visual elements (e.g., "Notice the 4 extra weights sitting on top of the boxes on the left?").
+- **Explain the 'Why':** Explain exactly *why* the user is about to take an action before they click the button. The text and visual must work together to tell a cohesive story.
+<!-- END:interactive-storytelling-rules -->
+
+<!-- BEGIN:svg-math-process-rules -->
+## Multi-line Mathematical Process in SVGs
+CRITICAL RULE: When demonstrating mathematical operations (like subtracting or dividing both sides) inside an SVG visual, DO NOT simply swap the old equation with the new equation.
+- **Show the Work:** Build a multi-line SVG that shows: (1) the original equation, (2) the operation occurring on both sides (e.g., `-4` highlighted in a distinct color like red `#ef4444`), (3) a horizontal divider line, and (4) the final result.
+- **Alignment:** Use `xml:space="preserve"` and precise `x` coordinates (often utilizing `text-anchor="middle"`) to ensure variables, operators, and constants are perfectly aligned in columns, simulating a textbook calculation.
+<!-- END:svg-math-process-rules -->
+
+<!-- BEGIN:sandbox-ui-state-rules -->
+## Sandbox Button State Management
+CRITICAL RULE: Action buttons (e.g., "Subtract 4", "Divide by 2") in the interactive sandboxes MUST NOT remain visible after the user has clicked them and advanced the state.
+- **Use visibleWhen:** Always attach a `visibleWhen` binding (e.g., `visibleWhen: "step == 0"`) to tools so they disappear elegantly once their action is completed, keeping the UI clean and preventing confusion.
+<!-- END:sandbox-ui-state-rules -->
+
+<!-- BEGIN:visual-storytelling-rules -->
+## Visual Storytelling & Self-Explanatory Visuals
+CRITICAL RULE: Rely less on dense, descriptive text in the markdown/lesson body. The interactive visual itself must tell half the story.
+- **Self-Explanatory:** Users should be able to understand the core concept and what they need to do simply by looking at the visual layout and available buttons.
+- **Minimal Text:** Use text to set the stage and point out subtle details, but avoid over-explaining what the user is already seeing in the SVG sandbox.
+<!-- END:visual-storytelling-rules -->
+
+<!-- BEGIN:content-formatting-scannability-rules -->
+## Mandatory Content Formatting & Paragraph Scannability
+CRITICAL RULE: Every single time you create, edit, or seed any lesson, chapter, or slide, you MUST enforce strict formatting, paragraph spacing, and line break hygiene:
+1. **No Walls of Text:** NEVER throw multiple thoughts or long explanations into a single dense paragraph. Break text into short 1–2 sentence blocks with clean double line breaks (`\n\n`).
+2. **Scannability First:** Use bullet points, bold key terms (e.g., **Substitution**, **Intersection**), and clear action instructions for interactive controls.
+3. **Accurate Tool Prompts:** ALWAYS verify that markdown instructions match the exact active UI tools (e.g., refer to "buttons" or "arrows", NEVER refer to a slider if buttons are rendered).
+4. **Block Math Formatting:** Put all equations on separate, dedicated block math lines (`$$\n...\n$$`) with double line breaks before and after. Never use single-line `$$ ... $$` inside paragraphs.
+5. **No Double Minus:** Always wrap negative evaluated terms in parentheses (e.g., `1 - (-1) = 2` instead of `1 - -1 = 2`).
+<!-- END:content-formatting-scannability-rules -->

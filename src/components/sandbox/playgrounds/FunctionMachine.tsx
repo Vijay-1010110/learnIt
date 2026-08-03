@@ -176,7 +176,7 @@ export default function FunctionMachine({ config }: { config: FunctionMachineCon
 
   if (machineType === 'REVERSIBLE') {
     // Lesson 4 Slide 3
-    const isReverse = getVar('reverse_mode', false) === true || getVar('reverse_mode', false) === 'true';
+    const isReverse = getVar('reverse_mode', 0) === 1 || getVar('reverse_mode', '0') === 'true';
 
     return (
       <div className="flex flex-col items-center justify-center min-h-[350px] w-full bg-slate-900 rounded-xl p-8">

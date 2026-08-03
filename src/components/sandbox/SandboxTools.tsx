@@ -3,6 +3,7 @@ import { useSandboxStore } from '@/store/sandboxStore';
 import styles from './sandbox.module.css';
 import { useState, useEffect, useRef } from 'react';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
+import * as math from 'mathjs';
 
 export default function SandboxTools() {
   const tools = useSandboxStore((state) => state.tools);
@@ -119,15 +120,26 @@ export default function SandboxTools() {
       <div className={styles.toolsList}>
         {groupedTools.map((toolGroup) => {
           if (toolGroup.type === 'BUTTON_GROUP') {
+            // Build variable scope for evaluating visibleWhen expressions
+            const scope: Record<string, number | boolean> = {};
+            Object.entries(variables).forEach(([k, v]) => { scope[k] = v.value as number | boolean; });
+
+            const visibleButtons = toolGroup.buttons.filter((tool: any) => {
+              if (!tool.visibleWhen) return true;
+              try { return !!math.evaluate(tool.visibleWhen, { ...scope }); } catch { return true; }
+            });
+
+            if (visibleButtons.length === 0) return null;
+
             return (
-              <div key={toolGroup.id} className={styles.toolItem} style={{ display: 'flex', flexDirection: 'row', gap: '1rem', justifyContent: 'center', alignItems: 'center' }}>
-                {toolGroup.buttons.map((tool: any) => (
+              <div key={toolGroup.id} className={styles.toolItem} style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center', alignItems: 'center' }}>
+                {visibleButtons.map((tool: any) => (
                   <button 
                     key={tool.id}
                     onClick={() => { if (tool.actionExpr) evaluateAction(tool.actionExpr); }}
                     style={{
                       padding: '0.6rem 1.2rem',
-                      background: 'var(--primary-color)',
+                      background: 'var(--accent-blue)',
                       color: 'white',
                       border: 'none',
                       borderRadius: '8px',
@@ -150,17 +162,27 @@ export default function SandboxTools() {
           if (!variable) return null;
 
           if (tool.type === 'SLIDER') {
+            const valNum = Number(variable.value);
+            const isInt = (tool.step !== undefined && Number.isInteger(tool.step)) || Number.isInteger(valNum);
+            const displayVal = isInt ? Math.round(valNum) : valNum.toFixed(1);
+
             return (
               <div key={tool.id} className={styles.toolItem}>
                 <div className={styles.toolHeader}>
-                  <label>{tool.label}</label>
-                  {!tool.hideValue && <span>{Number(variable.value).toFixed(1)}</span>}
+                  <span className={styles.toolLabel}>{tool.label}:</span>
+                  {!tool.hideValue && <span className={styles.toolValue}>{displayVal}</span>}
                 </div>
                 <div className={styles.sliderGroup}>
                   <button 
                     className={styles.stepButton} 
                     onClick={() => {
-                      setVariable(variable.id, Math.max(variable.min ?? -Infinity, (variable.value as number) - 0.1));
+                      const stepVal = tool.step ?? 0.1;
+                      const newVal = Math.max(variable.min ?? -Infinity, (variable.value as number) - stepVal);
+                      if (tool.actionExpr) {
+                        evaluateAction(tool.actionExpr.replace(/_val/g, newVal.toString()));
+                      } else {
+                        setVariable(variable.id, newVal);
+                      }
                       if (localStorage.getItem('learnit_haptics') !== 'false') {
                         Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
                       }
@@ -173,10 +195,15 @@ export default function SandboxTools() {
                     type="range"
                     min={variable.min ?? 0}
                     max={variable.max ?? 10}
-                    step={0.1}
+                    step={tool.step ?? 0.1}
                     value={variable.value as number}
                     onChange={(e) => {
-                      setVariable(variable.id, parseFloat(e.target.value));
+                      const newVal = parseFloat(e.target.value);
+                      if (tool.actionExpr) {
+                        evaluateAction(tool.actionExpr.replace(/_val/g, newVal.toString()));
+                      } else {
+                        setVariable(variable.id, newVal);
+                      }
                       if (localStorage.getItem('learnit_haptics') !== 'false') {
                         Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
                       }
@@ -186,7 +213,13 @@ export default function SandboxTools() {
                   <button 
                     className={styles.stepButton} 
                     onClick={() => {
-                      setVariable(variable.id, Math.min(variable.max ?? Infinity, (variable.value as number) + 0.1));
+                      const stepVal = tool.step ?? 0.1;
+                      const newVal = Math.min(variable.max ?? Infinity, (variable.value as number) + stepVal);
+                      if (tool.actionExpr) {
+                        evaluateAction(tool.actionExpr.replace(/_val/g, newVal.toString()));
+                      } else {
+                        setVariable(variable.id, newVal);
+                      }
                       if (localStorage.getItem('learnit_haptics') !== 'false') {
                         Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
                       }

@@ -109,6 +109,8 @@ export default async function LessonWrapperPage({ params }: { params: Promise<{ 
   const currentIndex = courseLessons.findIndex(l => l.id === decodedLessonId);
   const nextLesson = currentIndex !== -1 && currentIndex < courseLessons.length - 1 ? courseLessons[currentIndex + 1] : null;
   const nextLessonId = nextLesson ? nextLesson.id : null;
+  const prevLesson = currentIndex > 0 ? courseLessons[currentIndex - 1] : null;
+  const prevLessonId = prevLesson ? prevLesson.id : null;
   const isNextChapter = nextLesson ? nextLesson.chapterId !== lesson.chapterId : false;
 
   // Find Alternative Translations for this Lesson
@@ -150,6 +152,7 @@ export default async function LessonWrapperPage({ params }: { params: Promise<{ 
       <LessonPlayer 
         lesson={lesson} 
         nextLessonId={nextLessonId} 
+        prevLessonId={prevLessonId}
         isNextChapter={isNextChapter}
         alternateLessons={alternateLessons} 
       />

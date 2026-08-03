@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import * as math from 'mathjs';
 
 // Defines a generic sandbox state
 export type SandboxVariable = {
@@ -125,19 +126,25 @@ export const useSandboxStore = create<SandboxState>((set, get) => ({
         const scope: any = {};
         Object.values(state.variables).forEach(v => scope[v.id] = v.value);
         
-        // Let mathjs parse and evaluate the action string, modifying the scope object directly
-        const math = require('mathjs'); // We can require it dynamically for the store
+        // If expr contains semicolons, we need to split it or evaluate it directly
+        // math.evaluate evaluates multiple statements if passed as an array, or if it's a block it returns a ResultSet
+        // Let's just evaluate it directly and it will mutate the scope
         math.evaluate(expr, scope);
 
         // Map the mutated scope back to variables
         const newVariables = { ...state.variables };
+        let hasChanges = false;
         Object.keys(newVariables).forEach(key => {
           if (scope[key] !== undefined && scope[key] !== newVariables[key].value) {
             newVariables[key] = { ...newVariables[key], value: scope[key] };
+            hasChanges = true;
           }
         });
 
-        return { variables: newVariables };
+        if (hasChanges) {
+            return { variables: newVariables };
+        }
+        return state;
       } catch (e) {
         console.error('Failed to evaluate action:', e);
         return state;

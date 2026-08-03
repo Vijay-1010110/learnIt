@@ -65,10 +65,18 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
   }, [variables, config, setQuizCompleted]);
 
   // Compile math expressions for bindings based on variables
-  const getBindingValue = (expr: string, fallback: number = 0) => {
+  const getBindingValue = (expr: string, fallback: any = 0) => {
     try {
       const scope: any = {};
-      Object.values(variables).forEach(v => scope[v.id] = Number(v.value));
+      Object.values(variables).forEach(v => scope[v.id] = v.value);
+      
+      if (expr.includes("'") || expr.includes('"') || expr.includes('`')) {
+        const keys = Object.keys(scope);
+        const vals = Object.values(scope);
+        const fn = new Function(...keys, `return ${expr}`);
+        return fn(...vals);
+      }
+      
       return math.evaluate(expr, scope);
     } catch (e) {
       return fallback;
@@ -81,8 +89,8 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
   const flexStr = config.layout?.width === '100%' ? '1 1 100%' : '1 1 50%';
 
   return (
-    <div className="svg-sandbox-container" style={{ flex: flexStr, minHeight: '300px', display: 'flex', justifyContent: 'center', alignItems: 'flex-start' }}>
-      <svg width="100%" height="auto" viewBox={viewBox} preserveAspectRatio="xMidYMin meet" style={{ overflow: 'visible' }}>
+    <div className="svg-sandbox-container" style={{ flex: flexStr, minHeight: 'auto', display: 'flex', justifyContent: 'center', alignItems: 'flex-start' }}>
+      <svg width="100%" height="auto" viewBox={viewBox} preserveAspectRatio="xMidYMin meet" style={{ overflow: 'hidden', borderRadius: '8px' }}>
         {config.objects?.map((obj) => {
           const AssetComponent = AssetMap[obj.assetType];
           if (!AssetComponent) return null;
@@ -96,17 +104,25 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
           let frame = 0;
           let opacity = 1;
           let strokeDashoffset = 0;
+          let customProps = { ...(obj.customProps || {}) };
 
           obj.bindings?.forEach((binding) => {
-            const val = getBindingValue(binding.expression);
+            const val = getBindingValue(binding.expression, binding.property.startsWith('customProps.') ? '' : 0);
+            
+            if (binding.property.startsWith('customProps.')) {
+              const propName = binding.property.split('.')[1];
+              customProps[propName] = val;
+              return;
+            }
+
             switch (binding.property) {
-              case 'x': x += val; break;
-              case 'y': y += val; break;
-              case 'scale': scale *= val; break;
-              case 'rotation': rotation += val; break;
-              case 'frame': frame += val; break;
-              case 'opacity': opacity = val; break;
-              case 'strokeDashoffset': strokeDashoffset = val; break;
+              case 'x': x += Number(val); break;
+              case 'y': y += Number(val); break;
+              case 'scale': scale *= Number(val); break;
+              case 'rotation': rotation += Number(val); break;
+              case 'frame': frame += Number(val); break;
+              case 'opacity': opacity = Number(val); break;
+              case 'strokeDashoffset': strokeDashoffset = Number(val); break;
               case 'color': 
                 // Advanced color math could go here, but for now we'll stick to transforms
                 break;
@@ -114,8 +130,8 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
           });
 
           // Allow the JSON to define a pivot point for rotation (e.g., center of a wheel)
-          const pivotX = obj.customProps?.cx ?? 0;
-          const pivotY = obj.customProps?.cy ?? 0;
+          const pivotX = customProps.cx ?? 0;
+          const pivotY = customProps.cy ?? 0;
           const transformOrigin = `${pivotX}px ${pivotY}px`;
 
           return (
@@ -134,7 +150,7 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
                 strokeDashoffset={strokeDashoffset}
                 assetUrl={obj.assetUrl}
                 metaDataUrl={obj.metaDataUrl}
-                {...(obj.customProps || {})} 
+                {...customProps} 
               />
               </g>
             </g>

@@ -34,8 +34,7 @@ async function run() {
         "Why Equations Exist",
         "Solving Linear Equations",
         "Multi-Step Equations",
-        "Quadratic Equations",
-        "Introduction to Solution Sets"
+        "Quadratic Equations"
       ]
     },
     {

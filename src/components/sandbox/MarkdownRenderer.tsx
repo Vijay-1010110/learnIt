@@ -25,22 +25,61 @@ export default function MarkdownRenderer({ content, language }: MarkdownRenderer
     p: ({node, className, ...props}: any) => <p className={className} style={{ marginBottom: config.paragraphSpacing, lineHeight: config.lineHeight, wordSpacing: config.wordSpacing, letterSpacing: config.letterSpacing }} {...props} />,
   }), [config]);
 
-  // Process live equations {{ expression }}
+  // Process live equations {{ expression }} and conditional blocks [[if expr]] ... [[/if]]
   const processedContent = useMemo(() => {
-    return content.replace(/\{\{([\s\S]+?)\}\}/g, (match, expr) => {
+    const scope: Record<string, any> = {};
+    Object.values(variables).forEach(v => { scope[v.id] = v.value; });
+
+    // 1. Process conditional blocks [[if expr]] ... [[else if expr]] ... [[else]] ... [[/if]]
+    const evaluateCondition = (expr: string) => {
       try {
-        const scope: Record<string, number> = {};
-        Object.values(variables).forEach(v => { scope[v.id] = Number(v.value); });
-        const result = math.evaluate(expr, scope);
+        return Boolean(math.evaluate(expr, scope));
+      } catch (e) {
+        return false;
+      }
+    };
+
+    const processConditionals = (text: string): string => {
+      const ifRegex = /\[\[if\s+([\s\S]+?)\]\]([\s\S]*?)\[\[\/if\]\]/g;
+      return text.replace(ifRegex, (match, condition, body) => {
+        const parts = body.split(/\[\[else(?:\s+if\s+([\s\S]+?))?\]\]/);
         
+        if (evaluateCondition(condition)) {
+          return parts[0];
+        }
+
+        for (let i = 1; i < parts.length; i += 2) {
+          const branchCond = parts[i];
+          const branchContent = parts[i + 1] || '';
+
+          if (branchCond === undefined) {
+            // [[else]] branch
+            return branchContent;
+          } else if (evaluateCondition(branchCond)) {
+            return branchContent;
+          }
+        }
+
+        return '';
+      });
+    };
+
+    let text = processConditionals(content);
+
+    // 2. Process live equations {{ expression }}
+    text = text.replace(/\{\{([\s\S]+?)\}\}/g, (match, expr) => {
+      try {
+        const result = math.evaluate(expr, scope);
         if (typeof result === 'number') {
           return Number.isInteger(result) ? result.toString() : result.toFixed(2);
         }
         return String(result);
       } catch (e) {
-        return match; // If math evaluation fails, just render the original string
+        return match;
       }
     });
+
+    return text;
   }, [content, variables]);
 
   const wrapperClass = `markdown-body ${language ? `lang-${language}` : ''}`;
@@ -51,28 +90,48 @@ export default function MarkdownRenderer({ content, language }: MarkdownRenderer
       fontSize: '1.1rem',
       color: 'var(--foreground)'
     }}>
-      {config.hasDivider && (
-        <style>{`
-          .lang-${language} p { 
-            position: relative; 
-            padding-bottom: calc(${config.paragraphSpacing} / 2);
-            text-decoration: underline;
-            text-decoration-color: rgba(255, 255, 255, 0.1);
-            text-decoration-thickness: 1px;
-            text-underline-offset: 6px;
-          }
-          .lang-${language} p:not(:last-child)::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: ${config.dividerWidth || '50px'};
-            height: 1px;
-            background: ${config.dividerColor || 'rgba(255, 255, 255, 0.2)'};
-            filter: blur(0.5px);
-          }
-        `}</style>
-      )}
+      <style>{`
+        /* Scoped Markdown Styles */
+        .markdown-body .math-display,
+        .markdown-body .katex-display {
+          display: block !important;
+          background-color: rgba(0, 0, 0, 0.25) !important;
+          border: none !important;
+          border-radius: 8px !important;
+          padding: 0.5rem 1rem !important;
+          margin: 1rem 0 !important;
+          width: max-content !important;
+          max-width: 100% !important;
+          overflow-x: auto !important;
+          text-align: left !important;
+        }
+        
+        [data-theme='light'] .markdown-body .math-display,
+        [data-theme='light'] .markdown-body .katex-display {
+          background-color: rgba(0, 0, 0, 0.04) !important;
+        }
+
+        ${config.hasDivider ? `
+        .lang-${language} p { 
+          position: relative; 
+          padding-bottom: calc(${config.paragraphSpacing} / 2);
+          text-decoration: underline;
+          text-decoration-color: rgba(255, 255, 255, 0.1);
+          text-decoration-thickness: 1px;
+          text-underline-offset: 6px;
+        }
+        .lang-${language} p:not(:last-child)::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: ${config.dividerWidth || '50px'};
+          height: 1px;
+          background: ${config.dividerColor || 'rgba(255, 255, 255, 0.2)'};
+          filter: blur(0.5px);
+        }
+        ` : ''}
+      `}</style>
       <ReactMarkdown
         remarkPlugins={[remarkMath]}
         rehypePlugins={[rehypeKatex]}

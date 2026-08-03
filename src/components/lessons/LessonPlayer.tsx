@@ -29,7 +29,7 @@ type Lesson = {
   slides: Slide[];
 };
 
-export default function LessonPlayer({ lesson, nextLessonId, isNextChapter = false, alternateLessons = {} }: { lesson: Lesson, nextLessonId?: string | null, isNextChapter?: boolean, alternateLessons?: Record<string, string> }) {
+export default function LessonPlayer({ lesson, nextLessonId, prevLessonId, isNextChapter = false, alternateLessons = {} }: { lesson: Lesson, nextLessonId?: string | null, prevLessonId?: string | null, isNextChapter?: boolean, alternateLessons?: Record<string, string> }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isCompleting, setIsCompleting] = useState(false);
   const [showCompletion, setShowCompletion] = useState(false);
@@ -82,6 +82,10 @@ export default function LessonPlayer({ lesson, nextLessonId, isNextChapter = fal
   const handlePrev = () => {
     if (currentIndex > 0) {
       setCurrentIndex(prev => prev - 1);
+    } else if (prevLessonId) {
+      router.push(`/lessons/${prevLessonId}`);
+    } else {
+      router.push(`/courses/${lesson.chapter.course.id}`);
     }
   };
 
@@ -221,12 +225,11 @@ export default function LessonPlayer({ lesson, nextLessonId, isNextChapter = fal
           
           <button 
             onClick={handlePrev}
-            disabled={currentIndex === 0}
             className={styles.backButton}
             style={{
-              cursor: currentIndex === 0 ? 'not-allowed' : 'pointer',
-              color: currentIndex === 0 ? 'var(--text-secondary)' : 'var(--text-primary)',
-              opacity: currentIndex === 0 ? 0.5 : 1,
+              cursor: 'pointer',
+              color: 'var(--text-primary)',
+              opacity: 1,
             }}
           >
             &larr; Back
