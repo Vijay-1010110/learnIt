@@ -92,4 +92,11 @@ Whenever a lesson or chapter is audited, fixed, or approved by the user, we log:
 
 ---
 
+### Entry 12 — [Graphing Color System] Distinct Function Line Color Contrast
+- **Initial Flaw**: The graphed line $Y = X$ was rendered in green (`#34d399`), matching the green color of the Y-axis (`#10b981`), making it hard to distinguish the function line from the Y-axis line.
+- **Fix Applied**: Updated drawn function lines to use **Electric Amber Gold (`#f59e0b`)**, establishing a clear 3-color system: Blue X-axis (`#3b82f6`), Green Y-axis (`#10b981`), and Gold Function Line (`#f59e0b`).
+- **Distilled Rule**: Never color a graphed function line green when the Y-axis is green. Always use a high-contrast highlight color (such as Amber Gold `#f59e0b` or Coral Pink `#f43f5e`) so function lines stand out distinctly from coordinate axes.
+
+---
+
 *Note: As new chapters are approved or revised, append new entries above and update `.agents/AGENTS.md`.*

@@ -304,78 +304,78 @@ function getL3S1Config() {
         schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
         objects: [
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
-            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Graphing the Line Rule: Y = X</text>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 18, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Graphing the Line Rule: Y = X</text>` } },
             
-            { id: "grid_line_scene", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "grid_line_scene", assetType: "raw_svg", baseX: 370, baseY: 270, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
-                <!-- Grid Lines (Scoped to active quadrant) -->
-                <g stroke="#334155" stroke-width="1" stroke-dasharray="4,4">
-                    <line x1="40" y1="-140" x2="40" y2="40"/>
-                    <line x1="80" y1="-140" x2="80" y2="40"/>
-                    <line x1="120" y1="-140" x2="120" y2="40"/>
-                    <line x1="-40" y1="-140" x2="-40" y2="40"/>
-                    <line x1="-60" y1="-40" x2="160" y2="-40"/>
-                    <line x1="-60" y1="-80" x2="160" y2="-80"/>
-                    <line x1="-60" y1="-120" x2="160" y2="-120"/>
-                    <line x1="-60" y1="40" x2="160" y2="40"/>
+                <!-- Grid Lines (65px per unit) -->
+                <g stroke="#334155" stroke-width="1" stroke-dasharray="5,5">
+                    <line x1="65" y1="-235" x2="65" y2="70"/>
+                    <line x1="130" y1="-235" x2="130" y2="70"/>
+                    <line x1="195" y1="-235" x2="195" y2="70"/>
+                    <line x1="-65" y1="-235" x2="-65" y2="70"/>
+                    <line x1="-95" y1="-65" x2="235" y2="-65"/>
+                    <line x1="-95" y1="-130" x2="235" y2="-130"/>
+                    <line x1="-95" y1="-195" x2="235" y2="-195"/>
+                    <line x1="-95" y1="65" x2="235" y2="65"/>
                 </g>
 
-                <!-- Axes (Truncated to -1.5 on negative side) -->
-                <line x1="-60" y1="0" x2="160" y2="0" stroke="#3b82f6" stroke-width="3"/>
-                <line x1="0" y1="60" x2="0" y2="-160" stroke="#10b981" stroke-width="3"/>
-                <circle cx="0" cy="0" r="5" fill="#f59e0b"/>
-                <text x="-14" y="16" font-size="11" fill="#94a3b8">0</text>
+                <!-- Axes (Enlarged 65px per unit, truncated to -1.5) -->
+                <line x1="-95" y1="0" x2="235" y2="0" stroke="#3b82f6" stroke-width="4"/>
+                <line x1="0" y1="95" x2="0" y2="-235" stroke="#10b981" stroke-width="4"/>
+                <circle cx="0" cy="0" r="6" fill="#f59e0b"/>
+                <text x="-16" y="20" font-size="13" font-weight="bold" fill="#94a3b8">0</text>
 
                 <!-- X-Axis Unit Numbers 1, 2, 3 -->
-                <line x1="40" y1="-5" x2="40" y2="5" stroke="#3b82f6" stroke-width="2.5"/>
-                <text x="40" y="20" font-size="12" font-weight="bold" fill="#60a5fa" text-anchor="middle">1</text>
+                <line x1="65" y1="-7" x2="65" y2="7" stroke="#3b82f6" stroke-width="3"/>
+                <text x="65" y="24" font-size="14" font-weight="bold" fill="#60a5fa" text-anchor="middle">1</text>
 
-                <line x1="80" y1="-5" x2="80" y2="5" stroke="#3b82f6" stroke-width="2.5"/>
-                <text x="80" y="20" font-size="12" font-weight="bold" fill="#60a5fa" text-anchor="middle">2</text>
+                <line x1="130" y1="-7" x2="130" y2="7" stroke="#3b82f6" stroke-width="3"/>
+                <text x="130" y="24" font-size="14" font-weight="bold" fill="#60a5fa" text-anchor="middle">2</text>
 
-                <line x1="120" y1="-5" x2="120" y2="5" stroke="#3b82f6" stroke-width="2.5"/>
-                <text x="120" y="20" font-size="12" font-weight="bold" fill="#60a5fa" text-anchor="middle">3</text>
+                <line x1="195" y1="-7" x2="195" y2="7" stroke="#3b82f6" stroke-width="3"/>
+                <text x="195" y="24" font-size="14" font-weight="bold" fill="#60a5fa" text-anchor="middle">3</text>
 
-                <line x1="-40" y1="-5" x2="-40" y2="5" stroke="#3b82f6" stroke-width="2.5"/>
-                <text x="-40" y="20" font-size="12" font-weight="bold" fill="#94a3b8" text-anchor="middle">-1</text>
+                <line x1="-65" y1="-7" x2="-65" y2="7" stroke="#3b82f6" stroke-width="3"/>
+                <text x="-65" y="24" font-size="14" font-weight="bold" fill="#94a3b8" text-anchor="middle">-1</text>
 
                 <!-- Y-Axis Unit Numbers 1, 2, 3 -->
-                <line x1="-5" y1="-40" x2="5" y2="-40" stroke="#10b981" stroke-width="2.5"/>
-                <text x="-16" y="-36" font-size="12" font-weight="bold" fill="#34d399" text-anchor="middle">1</text>
+                <line x1="-7" y1="-65" x2="7" y2="-65" stroke="#10b981" stroke-width="3"/>
+                <text x="-20" y="-60" font-size="14" font-weight="bold" fill="#34d399" text-anchor="middle">1</text>
 
-                <line x1="-5" y1="-80" x2="5" y2="-80" stroke="#10b981" stroke-width="2.5"/>
-                <text x="-16" y="-76" font-size="12" font-weight="bold" fill="#34d399" text-anchor="middle">2</text>
+                <line x1="-7" y1="-130" x2="7" y2="-130" stroke="#10b981" stroke-width="3"/>
+                <text x="-20" y="-125" font-size="14" font-weight="bold" fill="#34d399" text-anchor="middle">2</text>
 
-                <line x1="-5" y1="-120" x2="5" y2="-120" stroke="#10b981" stroke-width="2.5"/>
-                <text x="-16" y="-116" font-size="12" font-weight="bold" fill="#34d399" text-anchor="middle">3</text>
+                <line x1="-7" y1="-195" x2="7" y2="-195" stroke="#10b981" stroke-width="3"/>
+                <text x="-20" y="-190" font-size="14" font-weight="bold" fill="#34d399" text-anchor="middle">3</text>
 
-                <line x1="-5" y1="40" x2="5" y2="40" stroke="#10b981" stroke-width="2.5"/>
-                <text x="-20" y="44" font-size="12" font-weight="bold" fill="#94a3b8" text-anchor="middle">-1</text>
+                <line x1="-7" y1="65" x2="7" y2="65" stroke="#10b981" stroke-width="3"/>
+                <text x="-24" y="70" font-size="14" font-weight="bold" fill="#94a3b8" text-anchor="middle">-1</text>
             </g>` } },
 
             // Point (1, 1) (State 2+)
-            { id: "pt1", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "pt1", assetType: "raw_svg", baseX: 370, baseY: 270, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
-                <circle cx="40" cy="-40" r="7" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
-                <text x="52" y="-36" font-size="12" font-weight="bold" fill="#60a5fa">(1, 1)</text>
+                <circle cx="65" cy="-65" r="9" fill="#60a5fa" stroke="#fff" stroke-width="2.5"/>
+                <text x="80" y="-60" font-size="14" font-weight="bold" fill="#60a5fa">(1, 1)</text>
             </g>` }, bindings: [{ property: "opacity", expression: "(state >= 2) * 1" }] },
 
             // Points (2, 2) and (3, 3) (State 3+)
-            { id: "pts23", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "pts23", assetType: "raw_svg", baseX: 370, baseY: 270, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
-                <circle cx="80" cy="-80" r="7" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
-                <text x="92" y="-76" font-size="12" font-weight="bold" fill="#60a5fa">(2, 2)</text>
+                <circle cx="130" cy="-130" r="9" fill="#60a5fa" stroke="#fff" stroke-width="2.5"/>
+                <text x="145" y="-125" font-size="14" font-weight="bold" fill="#60a5fa">(2, 2)</text>
 
-                <circle cx="120" cy="-120" r="7" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
-                <text x="132" y="-116" font-size="12" font-weight="bold" fill="#60a5fa">(3, 3)</text>
+                <circle cx="195" cy="-195" r="9" fill="#60a5fa" stroke="#fff" stroke-width="2.5"/>
+                <text x="210" y="-190" font-size="14" font-weight="bold" fill="#60a5fa">(3, 3)</text>
             </g>` }, bindings: [{ property: "opacity", expression: "(state >= 3) * 1" }] },
 
             // Drawn Line (State 4)
-            { id: "drawn_line", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "drawn_line", assetType: "raw_svg", baseX: 370, baseY: 270, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
-                <line x1="-120" y1="120" x2="150" y2="-150" stroke="#34d399" stroke-width="4"/>
-                <rect x="50" y="-170" width="100" height="24" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
-                <text x="100" y="-154" font-size="12" font-weight="bold" fill="#34d399" text-anchor="middle">Line Y = X</text>
+                <line x1="-80" y1="80" x2="225" y2="-225" stroke="#f59e0b" stroke-width="5"/>
+                <rect x="90" y="-250" width="115" height="28" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="147" y="-231" font-size="13" font-weight="bold" fill="#fbbf24" text-anchor="middle">Line Y = X</text>
             </g>` }, bindings: [{ property: "opacity", expression: "(state == 4) * 1" }] }
         ],
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
@@ -414,9 +414,9 @@ function getL3S2Config() {
                 <!-- Axes -->
                 <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
                 <line x1="0" y1="-120" x2="0" y2="120" stroke="#10b981" stroke-width="3"/>
-                <!-- Line Y = X -->
+                <!-- Line Y = X (Gold) -->
                 <line x1="-150" y1="150" x2="150" y2="-150" stroke="#475569" stroke-width="6"/>
-                <line x1="-150" y1="150" x2="150" y2="-150" stroke="#34d399" stroke-width="3" stroke-dasharray="8,4"/>
+                <line x1="-150" y1="150" x2="150" y2="-150" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="8,4"/>
             </g>` } },
 
             // Train position on line
