@@ -113,6 +113,8 @@ Whenever a lesson, visual, or chapter is audited, fixed, or approved by the user
    - **No Technical Jargon Leakage**: Never use CS/engineering jargon (e.g. Encryption, Ciphers, Bijections) in beginner lessons. Use everyday physical metaphors (e.g. Gift Wrapper).
    - **No Math Scrollbars**: Never write long horizontal math strings in a single `$$ ... $$`. Break into multi-line block math with `\Downarrow`.
    - **Thinking Delays**: Always include a 1.2s processing delay (`processingExpr`, `delayMs: 1200`) and glowing indicators on machine execution buttons.
-   - **Dual Slider Handlers**: Always bind `onInput` + `onChange` on range sliders for real-time dragging.
+   - **Control Proximity**: Always keep playground-to-tools gap at `0.75rem` and set SVG scene origins around `baseY: 245-250` so controls sit immediately below visuals with zero awkward whitespace.
+   - **Negative Axis Truncation**: Truncate unused negative axis spans to $-1.5$ units on positive-focused graphs to eliminate visual clutter.
+   - **Distinct Function Line Colors**: Never color a function line green when the Y-axis is green; use Amber Gold (`#f59e0b`) or Coral Pink (`#f43f5e`).
    - **No 0-Slide 404 Routes**: Never seed empty placeholder chapters in the database.
 <!-- END:continuous-learning-rules -->

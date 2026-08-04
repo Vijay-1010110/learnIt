@@ -10,10 +10,10 @@ function getL1S1Config() {
         schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
         objects: [
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
-            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">City Map: Locating Positions with Reference Points</text>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 18, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">City Map: Locating Positions with Reference Points</text>` } },
             
             // City Map (Buildings & Roads with Edge Direction Labels)
-            { id: "city_map", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "city_map", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- City Roads -->
                 <rect x="-350" y="-120" width="700" height="240" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
@@ -53,7 +53,7 @@ function getL1S1Config() {
             </g>` } },
 
             // Town Square Central Star (State >= 2)
-            { id: "town_square", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "town_square", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <circle cx="0" cy="0" r="22" fill="rgba(245, 158, 11, 0.2)" stroke="#f59e0b" stroke-width="2"/>
                 <text x="0" y="6" font-size="20" fill="#f59e0b" text-anchor="middle">⭐</text>
@@ -62,7 +62,7 @@ function getL1S1Config() {
             </g>` }, bindings: [{ property: "opacity", expression: "(state >= 2) * 1" }] },
 
             // Step 1: Path East (State >= 3)
-            { id: "path_east", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "path_east", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- Blue Dashed Path East: 135px -->
                 <path d="M 0 0 L 135 0" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6,4"/>
@@ -79,7 +79,7 @@ function getL1S1Config() {
             </g>` }, bindings: [{ property: "opacity", expression: "(state >= 3) * 1" }] },
 
             // Step 2: Path North (State >= 4)
-            { id: "path_north", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "path_north", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- Mint Green Dashed Path North: -70px -->
                 <path d="M 135 0 L 135 -70" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="6,4"/>
@@ -107,10 +107,10 @@ function getL1S2Config() {
         schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
         objects: [
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
-            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">The Origin (0,0) & The Grid</text>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 18, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">The Origin (0,0) & The Grid</text>` } },
             
             // City background with star at center
-            { id: "city_base", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "city_base", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <rect x="-350" y="-120" width="700" height="240" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
                 <circle cx="0" cy="0" r="18" fill="#f59e0b"/>
@@ -120,7 +120,7 @@ function getL1S2Config() {
             </g>` } },
 
             // Grid Overlay (State 2)
-            { id: "grid_lines", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "grid_lines", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g stroke="#38bdf8" stroke-width="1" opacity="0.6">
                 <line x1="-350" y1="-80" x2="350" y2="-80" stroke-dasharray="4,4"/>
                 <line x1="-350" y1="-40" x2="350" y2="-40" stroke-dasharray="4,4"/>
@@ -149,9 +149,9 @@ function getL1S3Config() {
         schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
         objects: [
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
-            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">The Coordinate Axes: X-axis & Y-axis</text>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 18, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">The Coordinate Axes: X-axis & Y-axis</text>` } },
             
-            { id: "axes_grid", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "axes_grid", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- Grid Lines -->
                 <g stroke="#334155" stroke-width="1" stroke-dasharray="4,4">
@@ -197,10 +197,10 @@ function getL2S1Config() {
         schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
         objects: [
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
-            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Plotting Ordered Pairs: Address (3, 4)</text>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 18, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Plotting Ordered Pairs: Address (3, 4)</text>` } },
             
             // Grid background
-            { id: "grid_base", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "grid_base", assetType: "raw_svg", baseX: 400, baseY: 250, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- Axes -->
                 <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
@@ -218,7 +218,7 @@ function getL2S1Config() {
             </g>` } },
 
             // Step 1: Walk X-axis Right (State >= 2)
-            { id: "walk_x", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "walk_x", assetType: "raw_svg", baseX: 400, baseY: 250, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- 3 steps Right along X-axis -->
                 <path d="M 0 0 L 120 0" stroke="#60a5fa" stroke-width="4" stroke-dasharray="6,4"/>
@@ -228,7 +228,7 @@ function getL2S1Config() {
             </g>` }, bindings: [{ property: "opacity", expression: "(state >= 2) * 1" }] },
 
             // Step 2: Walk Y-axis Up (State >= 3)
-            { id: "walk_y", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "walk_y", assetType: "raw_svg", baseX: 400, baseY: 250, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- 4 steps Up along Y-axis -->
                 <path d="M 120 0 L 120 -120" stroke="#34d399" stroke-width="4" stroke-dasharray="6,4"/>
@@ -238,7 +238,7 @@ function getL2S1Config() {
             </g>` }, bindings: [{ property: "opacity", expression: "(state >= 3) * 1" }] },
 
             // Step 3: Uncover Treasure Chest at (3, 4) (State 4)
-            { id: "treasure_chest", assetType: "raw_svg", baseX: 520, baseY: 100, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "treasure_chest", assetType: "raw_svg", baseX: 520, baseY: 130, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <circle cx="0" cy="0" r="22" fill="rgba(245, 158, 11, 0.25)" stroke="#f59e0b" stroke-width="2"/>
                 <rect x="-18" y="-14" width="36" height="28" rx="4" fill="#b45309" stroke="#f59e0b" stroke-width="2"/>
@@ -263,10 +263,10 @@ function getL2S2Config() {
         schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
         objects: [
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
-            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Negative Coordinates: Find the Key at (-2, -3)</text>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 18, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Negative Coordinates: Find the Key at (-2, -3)</text>` } },
             
             // Full 4-Quadrant Grid
-            { id: "grid_4quad", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "grid_4quad", assetType: "raw_svg", baseX: 400, baseY: 250, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- Axes -->
                 <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
@@ -279,10 +279,10 @@ function getL2S2Config() {
             </g>` } },
 
             // Marker position feedback
-            { id: "user_marker", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"><circle cx="0" cy="0" r="10" fill="#38bdf8" stroke="#fff" stroke-width="2"/></g>` }, bindings: [{ property: "customProps.svgContent", expression: "'<g font-family=\"sans-serif\"><circle cx=\"' + (x * 40) + '\" cy=\"' + (-y * 30) + '\" r=\"12\" fill=\"' + (x == -2 && y == -3 ? '#10b981' : '#38bdf8') + '\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"' + (x * 40) + '\" y=\"' + (-y * 30 - 18) + '\" font-size=\"13\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">(' + x + ', ' + y + ')</text></g>'" }] },
+            { id: "user_marker", assetType: "raw_svg", baseX: 400, baseY: 250, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"><circle cx="0" cy="0" r="10" fill="#38bdf8" stroke="#fff" stroke-width="2"/></g>` }, bindings: [{ property: "customProps.svgContent", expression: "'<g font-family=\"sans-serif\"><circle cx=\"' + (x * 40) + '\" cy=\"' + (-y * 30) + '\" r=\"12\" fill=\"' + (x == -2 && y == -3 ? '#10b981' : '#38bdf8') + '\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"' + (x * 40) + '\" y=\"' + (-y * 30 - 18) + '\" font-size=\"13\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">(' + x + ', ' + y + ')</text></g>'" }] },
 
             // Revealed Key Success Badge
-            { id: "key_revealed", assetType: "raw_svg", baseX: 320, baseY: 300, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "key_revealed", assetType: "raw_svg", baseX: 320, baseY: 330, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <rect x="-100" y="-18" width="200" height="36" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
                 <text x="0" y="5" font-size="13" font-weight="bold" fill="#34d399" text-anchor="middle">🔑 Found Key at (-2, -3)!</text>
@@ -463,10 +463,10 @@ function getL4S1Config() {
         schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
         objects: [
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
-            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Slope: Measuring Steepness (Rise over Run)</text>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 18, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Slope: Measuring Steepness (Rise over Run)</text>` } },
             
             // Comparison graphs (State 1)
-            { id: "state1_comp", assetType: "raw_svg", baseX: 400, baseY: 200, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "state1_comp", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- Flat Line Left -->
                 <rect x="-300" y="-70" width="220" height="140" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
@@ -480,7 +480,7 @@ function getL4S1Config() {
             </g>` }, bindings: [{ property: "opacity", expression: "(state == 1) * 1" }] },
 
             // Rise over Run concept (State 2)
-            { id: "state2_formula", assetType: "raw_svg", baseX: 400, baseY: 200, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "state2_formula", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <rect x="-180" y="-70" width="360" height="140" rx="14" fill="#1e293b" stroke="#3b82f6" stroke-width="3"/>
                 <text x="0" y="-25" font-size="22" font-weight="bold" fill="#60a5fa" text-anchor="middle">Slope = Rise / Run</text>
@@ -489,7 +489,7 @@ function getL4S1Config() {
             </g>` }, bindings: [{ property: "opacity", expression: "(state == 2) * 1" }] },
 
             // Build Stairs Animation (State 3)
-            { id: "state3_stairs", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "state3_stairs", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- Grid Axes -->
                 <line x1="-300" y1="80" x2="300" y2="80" stroke="#475569" stroke-width="3"/>
@@ -518,9 +518,9 @@ function getL4S2Config() {
         schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
         objects: [
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
-            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Interactive Hill Slope & Hiker Effort</text>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 18, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Interactive Hill Slope & Hiker Effort</text>` } },
             
-            { id: "slope_scene", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"><line x1="-300" y1="80" x2="300" y2="80" stroke="#475569" stroke-width="3"/></g>` }, bindings: [{ property: "customProps.svgContent", expression: "'<g font-family=\"sans-serif\"><line x1=\"-300\" y1=\"80\" x2=\"300\" y2=\"80\" stroke=\"#475569\" stroke-width=\"3\"/><line x1=\"-200\" y1=\"80\" x2=\"200\" y2=\"' + (80 - slope * 50) + '\" stroke=\"' + (slope == 0 ? '#38bdf8' : slope >= 3 ? '#ef4444' : '#10b981') + '\" stroke-width=\"5\"/><text x=\"0\" y=\"' + (40 - slope * 25) + '\" font-size=\"24\" text-anchor=\"middle\">' + (slope == 0 ? '🚶' : slope >= 3 ? '🧗' : '🏃') + '</text><rect x=\"-70\" y=\"-110\" width=\"140\" height=\"24\" rx=\"6\" fill=\"#1e293b\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/><text x=\"0\" y=\"-94\" font-size=\"12\" font-weight=\"bold\" fill=\"#60a5fa\" text-anchor=\"middle\">Current Slope = ' + slope + '</text></g>'" }] }
+            { id: "slope_scene", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"><line x1="-300" y1="80" x2="300" y2="80" stroke="#475569" stroke-width="3"/></g>` }, bindings: [{ property: "customProps.svgContent", expression: "'<g font-family=\"sans-serif\"><line x1=\"-300\" y1=\"80\" x2=\"300\" y2=\"80\" stroke=\"#475569\" stroke-width=\"3\"/><line x1=\"-200\" y1=\"80\" x2=\"200\" y2=\"' + (80 - slope * 50) + '\" stroke=\"' + (slope == 0 ? '#38bdf8' : slope >= 3 ? '#ef4444' : '#10b981') + '\" stroke-width=\"5\"/><text x=\"0\" y=\"' + (40 - slope * 25) + '\" font-size=\"24\" text-anchor=\"middle\">' + (slope == 0 ? '🚶' : slope >= 3 ? '🧗' : '🏃') + '</text><rect x=\"-70\" y=\"-110\" width=\"140\" height=\"24\" rx=\"6\" fill=\"#1e293b\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/><text x=\"0\" y=\"-94\" font-size=\"12\" font-weight=\"bold\" fill=\"#60a5fa\" text-anchor=\"middle\">Current Slope = ' + slope + '</text></g>'" }] }
         ],
         variables: [ { id: "slope", value: 1 }, { id: "_completed", value: false } ],
         tools: [
@@ -537,9 +537,9 @@ function getL5S1Config() {
         schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
         objects: [
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
-            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Parallel Lines & Head Start</text>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 18, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Parallel Lines & Head Start</text>` } },
             
-            { id: "race_track", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "race_track", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- Axes -->
                 <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
@@ -557,7 +557,7 @@ function getL5S1Config() {
             </g>` } },
 
             // Runners (State 3)
-            { id: "runners", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "runners", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <text x="100" y="-160" font-size="20">🏃‍♂️ (Blue Runner Ahead!)</text>
                 <text x="100" y="-100" font-size="20">🏃‍♀️ (Red Runner)</text>
@@ -576,9 +576,9 @@ function getL5S2Config() {
         schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
         objects: [
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
-            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Shifting Y-Intercept (Vertical Translation)</text>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 18, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Shifting Y-Intercept (Vertical Translation)</text>` } },
             
-            { id: "intercept_scene", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"><line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/><line x1="0" y1="-140" x2="0" y2="120" stroke="#10b981" stroke-width="3"/></g>` }, bindings: [{ property: "customProps.svgContent", expression: "'<g font-family=\"sans-serif\"><line x1=\"-350\" y1=\"0\" x2=\"350\" y2=\"0\" stroke=\"#3b82f6\" stroke-width=\"3\"/><line x1=\"0\" y1=\"-140\" x2=\"0\" y2=\"120\" stroke=\"#10b981\" stroke-width=\"3\"/><line x1=\"-200\" y1=\"' + (200 - headstart * 20) + '\" x2=\"200\" y2=\"' + (-200 - headstart * 20) + '\" stroke=\"#ef4444\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"' + (-headstart * 20) + '\" r=\"8\" fill=\"#f87171\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"15\" y=\"' + (-headstart * 20 - 12) + '\" width=\"130\" height=\"24\" rx=\"6\" fill=\"#1e293b\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"80\" y=\"' + (-headstart * 20 + 4) + '\" font-size=\"12\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">Y-Intercept (0, ' + headstart + ')</text></g>'" }] }
+            { id: "intercept_scene", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"><line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/><line x1="0" y1="-140" x2="0" y2="120" stroke="#10b981" stroke-width="3"/></g>` }, bindings: [{ property: "customProps.svgContent", expression: "'<g font-family=\"sans-serif\"><line x1=\"-350\" y1=\"0\" x2=\"350\" y2=\"0\" stroke=\"#3b82f6\" stroke-width=\"3\"/><line x1=\"0\" y1=\"-140\" x2=\"0\" y2=\"120\" stroke=\"#10b981\" stroke-width=\"3\"/><line x1=\"-200\" y1=\"' + (200 - headstart * 20) + '\" x2=\"200\" y2=\"' + (-200 - headstart * 20) + '\" stroke=\"#ef4444\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"' + (-headstart * 20) + '\" r=\"8\" fill=\"#f87171\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"15\" y=\"' + (-headstart * 20 - 12) + '\" width=\"130\" height=\"24\" rx=\"6\" fill=\"#1e293b\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"80\" y=\"' + (-headstart * 20 + 4) + '\" font-size=\"12\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">Y-Intercept (0, ' + headstart + ')</text></g>'" }] }
         ],
         variables: [ { id: "headstart", value: 0 }, { id: "_completed", value: false } ],
         tools: [

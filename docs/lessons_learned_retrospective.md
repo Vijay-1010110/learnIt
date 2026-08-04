@@ -106,4 +106,11 @@ Whenever a lesson or chapter is audited, fixed, or approved by the user, we log:
 
 ---
 
+### Entry 14 — [Global Layout] Chapter-Wide Visual Centering & Control Proximity
+- **Initial Flaw**: Interactive buttons and sliders across Chapter 8 were situated far below SVG visual scenes due to top-heavy SVG offsets (`baseY: 200-210`) and large `2rem` container flex gaps.
+- **Fix Applied**: Standardized playground-to-tools container flex gap to `0.75rem` (12px) in `DynamicSandboxLoader.tsx` and re-centered SVG scene origins to `baseY: 245-250` across all 11 slides in Chapter 8.
+- **Distilled Rule**: Always center SVG scene origins around `baseY: 245-250` inside $800 \times 400$ viewBox canvases and maintain a tight `0.75rem` flex gap so interactive controls remain closely connected to their visual targets.
+
+---
+
 *Note: As new chapters are approved or revised, append new entries above and update `.agents/AGENTS.md`.*
