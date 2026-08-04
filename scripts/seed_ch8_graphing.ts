@@ -12,7 +12,7 @@ function getL1S1Config() {
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
             { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">City Map: Locating Positions with Reference Points</text>` } },
             
-            // City Map (Buildings, Roads & Compass Rose)
+            // City Map (Buildings & Roads with Edge Direction Labels)
             { id: "city_map", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- City Roads -->
@@ -20,21 +20,26 @@ function getL1S1Config() {
                 <line x1="-350" y1="0" x2="350" y2="0" stroke="#475569" stroke-width="28"/>
                 <line x1="0" y1="-120" x2="0" y2="120" stroke="#475569" stroke-width="28"/>
                 
-                <!-- Compass Rose (Directions) -->
-                <g transform="translate(-275, -60)">
-                    <rect x="-48" y="-32" width="96" height="64" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-                    <text x="0" y="-16" font-size="10" font-weight="bold" fill="#ef4444" text-anchor="middle">N (North ↑)</text>
-                    <text x="0" y="24" font-size="10" font-weight="bold" fill="#94a3b8" text-anchor="middle">S (South ↓)</text>
-                    <text x="16" y="4" font-size="9" font-weight="bold" fill="#38bdf8" text-anchor="start">E →</text>
-                    <text x="-16" y="4" font-size="9" font-weight="bold" fill="#94a3b8" text-anchor="end">← W</text>
-                    <!-- Compass Needle -->
-                    <polygon points="0,-10 3,-2 0,0 -3,-2" fill="#ef4444"/>
-                    <polygon points="0,10 3,2 0,0 -3,2" fill="#94a3b8"/>
-                </g>
+                <!-- Road Direction Labels (East, West, North, South) -->
+                <!-- EAST (Right Edge) -->
+                <rect x="270" y="-14" width="70" height="28" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="305" y="4" font-size="11" font-weight="bold" fill="#38bdf8" text-anchor="middle">EAST →</text>
+
+                <!-- WEST (Left Edge) -->
+                <rect x="-340" y="-14" width="70" height="28" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="-305" y="4" font-size="11" font-weight="bold" fill="#94a3b8" text-anchor="middle">← WEST</text>
+
+                <!-- NORTH (Top Edge) -->
+                <rect x="-42" y="-115" width="84" height="24" rx="6" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
+                <text x="0" y="-99" font-size="11" font-weight="bold" fill="#ef4444" text-anchor="middle">NORTH ↑</text>
+
+                <!-- SOUTH (Bottom Edge) -->
+                <rect x="-42" y="91" width="84" height="24" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="0" y="107" font-size="11" font-weight="bold" fill="#94a3b8" text-anchor="middle">SOUTH ↓</text>
 
                 <!-- Buildings -->
-                <rect x="-160" y="-95" width="90" height="60" rx="6" fill="#334155" stroke="#475569" stroke-width="2"/>
-                <text x="-115" y="-60" font-size="11" fill="#94a3b8" text-anchor="middle">🏬 Library</text>
+                <rect x="-280" y="-95" width="100" height="60" rx="6" fill="#334155" stroke="#475569" stroke-width="2"/>
+                <text x="-230" y="-60" font-size="11" fill="#94a3b8" text-anchor="middle">🏬 Library</text>
                 
                 <rect x="220" y="-95" width="90" height="60" rx="6" fill="#334155" stroke="#475569" stroke-width="2"/>
                 <text x="265" y="-60" font-size="11" fill="#94a3b8" text-anchor="middle">🏫 School</text>
