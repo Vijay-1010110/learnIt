@@ -30,9 +30,9 @@ function getL1S1Config() {
                 <rect x="-280" y="25" width="100" height="70" rx="6" fill="#334155" stroke="#475569" stroke-width="2"/>
                 <text x="-230" y="65" font-size="12" fill="#94a3b8" text-anchor="middle">🏥 Hospital</text>
 
-                <!-- Coffee Shop Target (3 East, 2 North relative) -->
-                <rect x="150" y="-100" width="90" height="60" rx="8" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
-                <text x="195" y="-65" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">☕ Coffee Shop</text>
+                <!-- Coffee Shop Target (top right block, clear of school) -->
+                <rect x="60" y="-95" width="90" height="60" rx="8" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
+                <text x="105" y="-60" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">☕ Coffee Shop</text>
             </g>` } },
 
             // Town Square Central Star (State 2 & 3)
@@ -342,12 +342,12 @@ function getL4S1Config() {
                 <!-- Flat Line Left -->
                 <rect x="-300" y="-70" width="220" height="140" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
                 <line x1="-280" y1="30" x2="-100" y2="10" stroke="#38bdf8" stroke-width="4"/>
-                <text x="-190" y="-40" font-size="14" font-weight="bold" fill="#38bdf8" text-anchor="middle">Flat Slope (Gentle)</text>
+                <text x="-190" y="-45" font-size="14" font-weight="bold" fill="#38bdf8" text-anchor="middle">Flat Slope (Gentle)</text>
 
                 <!-- Steep Line Right -->
                 <rect x="80" y="-70" width="220" height="140" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-                <line x1="120" y1="50" x2="260" y2="-50" stroke="#ef4444" stroke-width="4"/>
-                <text x="190" y="-40" font-size="14" font-weight="bold" fill="#fca5a5" text-anchor="middle">Steep Slope (High Effort)</text>
+                <line x1="120" y1="50" x2="260" y2="-20" stroke="#ef4444" stroke-width="4"/>
+                <text x="190" y="-45" font-size="14" font-weight="bold" fill="#fca5a5" text-anchor="middle">Steep Slope (High Effort)</text>
             </g>` }, bindings: [{ property: "opacity", expression: "(state == 1) * 1" }] },
 
             // Rise over Run concept (State 2)
@@ -419,12 +419,12 @@ function getL5S1Config() {
                 <!-- Blue Line (Y-Intercept = 3 ➔ -60px) -->
                 <line x1="-200" y1="140" x2="200" y2="-260" stroke="#3b82f6" stroke-width="4"/>
                 <circle cx="0" cy="-60" r="7" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
-                <text x="15" y="-55" font-size="12" font-weight="bold" fill="#60a5fa">Blue Start (0, 3)</text>
+                <text x="-95" y="-55" font-size="12" font-weight="bold" fill="#60a5fa">Blue Start (0, 3)</text>
 
                 <!-- Red Line (Y-Intercept = 0) -->
                 <line x1="-200" y1="200" x2="200" y2="-200" stroke="#ef4444" stroke-width="4"/>
                 <circle cx="0" cy="0" r="7" fill="#fca5a5" stroke="#fff" stroke-width="2"/>
-                <text x="15" y="15" font-size="12" font-weight="bold" fill="#fca5a5">Red Start (0, 0)</text>
+                <text x="15" y="20" font-size="12" font-weight="bold" fill="#fca5a5">Red Start (0, 0)</text>
             </g>` } },
 
             // Runners (State 3)
@@ -480,9 +480,7 @@ const slideContentsEn = [
     ],
     // Lesson 4 (2 slides)
     [
-        "Not all lines look the same. Some are flat, and some are very steep. Think about walking up a hill!\n\nThe steepness of a line is called its **Slope**. We measure it by comparing how far the line goes UP (the **Rise**) to how far it goes RIGHT (the **Run**):\n$$\n\\text{Slope} = \\frac{\\text{Rise}}{\\text{Run}}\n$$\n\nClick **Build Stairs** below to build a path with a slope of 2!"
-    ],
-    [
+        "Not all lines look the same. Some are flat, and some are very steep. Think about walking up a hill!\n\nThe steepness of a line is called its **Slope**. We measure it by comparing how far the line goes UP (the **Rise**) to how far it goes RIGHT (the **Run**):\n$$\n\\text{Slope} = \\frac{\\text{Rise}}{\\text{Run}}\n$$\n\nClick **Build Stairs** below to build a path with a slope of 2!",
         "Let's experiment with steepness!\n\n- Slope of 3 means the hill goes UP 3 steps for every 1 step forward.\n- Slope of 0 means the hill is completely flat!\n\n$$\n\\text{Slope } m = \\frac{\\Delta Y}{\\Delta X}\n$$\n\nScrub the Slope slider below to change the hill steepness and observe the hiker's effort!"
     ],
     // Lesson 5 (2 slides)
@@ -511,9 +509,7 @@ const slideContentsHi = [
     ],
     // Lesson 4 (2 slides)
     [
-        "सभी रेखाएँ एक जैसी नहीं दिखतीं। कुछ सपाट (flat) होती हैं, और कुछ बहुत खड़ी (steep) होती हैं। किसी पहाड़ी पर चढ़ने के बारे में सोचें!\n\nएक रेखा के खड़ीपन को उसका **ढलान (Slope)** कहा जाता है। हम इसे यह तुलना करके मापते हैं कि रेखा कितनी ऊपर (**Rise**) जाती है और कितनी दाईं ओर (**Run**) जाती है:\n$$\n\\text{Slope (ढलान)} = \\frac{\\text{Rise}}{\\text{Run}}\n$$\n\n2 की ढलान वाला रास्ता बनाने के लिए नीचे **Build Stairs** पर क्लिक करें!"
-    ],
-    [
+        "सभी रेखाएँ एक जैसी नहीं दिखतीं। कुछ सपाट (flat) होती हैं, और कुछ बहुत खड़ी (steep) होती हैं। किसी पहाड़ी पर चढ़ने के बारे में सोचें!\n\nएक रेखा के खड़ीपन को उसका **ढलान (Slope)** कहा जाता है। हम इसे यह तुलना करके मापते हैं कि रेखा कितनी ऊपर (**Rise**) जाती है और कितनी दाईं ओर (**Run**) जाती है:\n$$\n\\text{Slope (ढलान)} = \\frac{\\text{Rise}}{\\text{Run}}\n$$\n\n2 की ढलान वाला रास्ता बनाने के लिए नीचे **Build Stairs** पर क्लिक करें!",
         "चलिए खड़ीपन के साथ थोड़ा प्रयोग करते हैं!\n\n- 3 की ढलान का मतलब है कि पहाड़ी हर 1 कदम आगे बढ़ने पर 3 कदम ऊपर जाती है।\n- 0 की ढलान का मतलब है कि पहाड़ी पूरी तरह से सपाट है!\n\n$$\n\\text{Slope } m = \\frac{\\Delta Y}{\\Delta X}\n$$\n\nपहाड़ी की ढलान बदलने और हाइकर के प्रयास को देखने के लिए ढलान स्लाइडर को खिसकाएं!"
     ],
     // Lesson 5 (2 slides)

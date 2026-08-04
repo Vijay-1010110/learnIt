@@ -57,4 +57,11 @@ Whenever a lesson or chapter is audited, fixed, or approved by the user, we log:
 
 ---
 
+### Entry 7 — [Chapter 8 / Puppeteer Visual Verification] Automated Snapshot Audit & SVG Text Clearance
+- **Initial Flaw**: An array grouping error in slide content arrays caused Lesson 5 Slide 1 to render text from Lesson 4. Furthermore, SVG labels (`Coffee Shop` in City Map, `Steep Slope` header, `Blue Start (0,3)` badge) crossed diagonal lines.
+- **Fix Applied**: Built `scripts/capture_snapshots.ts` using Puppeteer with admin JWT authentication to automatically capture screenshots of all lesson states into `artifacts/user_uploaded/`. Directly inspected PNG images, corrected slide array grouping, and adjusted SVG badge coordinates (`x="-95"`, `x="60"`).
+- **Distilled Rule**: Always run automated Puppeteer visual verification (`npx tsx scripts/capture_snapshots.ts`) after building new interactive chapters to visually inspect SVG clearance, math block scannability, and slide text alignment.
+
+---
+
 *Note: As new chapters are approved or revised, append new entries above and update `.agents/AGENTS.md`.*
