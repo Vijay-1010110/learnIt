@@ -707,6 +707,8 @@ async function seed() {
         let chapter = await prisma.chapter.findFirst({ where: { title: chapterTitle, courseId: c.db.id } });
         if (!chapter) {
             chapter = await prisma.chapter.create({ data: { title: chapterTitle, courseId: c.db.id, order: 8 } });
+        } else {
+            await prisma.chapter.update({ where: { id: chapter.id }, data: { order: 8 } });
         }
 
         const lessons = [
