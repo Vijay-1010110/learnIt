@@ -542,31 +542,70 @@ function getL5S1Config() {
             { id: "race_track", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- Axes -->
-                <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
-                <line x1="0" y1="-140" x2="0" y2="120" stroke="#10b981" stroke-width="3"/>
+                <line x1="-95" y1="0" x2="235" y2="0" stroke="#3b82f6" stroke-width="4"/>
+                <line x1="0" y1="95" x2="0" y2="-235" stroke="#10b981" stroke-width="4"/>
+                <circle cx="0" cy="0" r="6" fill="#f59e0b"/>
 
-                <!-- Blue Line (Y-Intercept = 3 ➔ -60px) -->
-                <line x1="-200" y1="140" x2="200" y2="-260" stroke="#3b82f6" stroke-width="4"/>
-                <circle cx="0" cy="-60" r="7" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
-                <text x="-95" y="-55" font-size="12" font-weight="bold" fill="#60a5fa">Blue Start (0, 3)</text>
+                <!-- Blue Line (Y-Intercept = 3 ➔ -120px at 40px/unit) -->
+                <line x1="-80" y1="-40" x2="225" y2="-345" stroke="#3b82f6" stroke-width="4"/>
+                <circle cx="0" cy="-120" r="7" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
+                <text x="-95" y="-115" font-size="12" font-weight="bold" fill="#60a5fa">Blue Start (0, 3)</text>
 
                 <!-- Red Line (Y-Intercept = 0) -->
-                <line x1="-200" y1="200" x2="200" y2="-200" stroke="#ef4444" stroke-width="4"/>
+                <line x1="-80" y1="80" x2="225" y2="-225" stroke="#ef4444" stroke-width="4"/>
                 <circle cx="0" cy="0" r="7" fill="#fca5a5" stroke="#fff" stroke-width="2"/>
                 <text x="15" y="20" font-size="12" font-weight="bold" fill="#fca5a5">Red Start (0, 0)</text>
             </g>` } },
 
-            // Runners (State 3)
-            { id: "runners", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
-            <g font-family="sans-serif">
-                <text x="100" y="-160" font-size="20">🏃‍♂️ (Blue Runner Ahead!)</text>
-                <text x="100" y="-100" font-size="20">🏃‍♀️ (Red Runner)</text>
-            </g>` }, bindings: [{ property: "opacity", expression: "(state == 3) * 1" }] }
+            // Animated Blue Runner (Glides along Y = X + 3 from state 2 to state 3)
+            { 
+                id: "blue_runner", assetType: "raw_svg", baseX: 400, baseY: 125, baseScale: 1, baseColor: "#fff", 
+                customProps: { svgContent: `
+                <g font-family="sans-serif">
+                    <circle cx="0" cy="0" r="15" fill="#3b82f6" stroke="#fff" stroke-width="2.5"/>
+                    <text x="0" y="5" font-size="16" text-anchor="middle">🏃‍♂️</text>
+                    <rect x="-45" y="-36" width="90" height="20" rx="5" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
+                    <text x="0" y="-22" font-size="11" font-weight="bold" fill="#60a5fa" text-anchor="middle">Blue Runner</text>
+                </g>` },
+                bindings: [
+                    { property: "baseX", expression: "400 + (state >= 3) * 120" },
+                    { property: "baseY", expression: "125 - (state >= 3) * 120" },
+                    { property: "opacity", expression: "(state >= 2) * 1" }
+                ] 
+            },
+
+            // Animated Red Runner (Glides along Y = X from state 2 to state 3)
+            { 
+                id: "red_runner", assetType: "raw_svg", baseX: 400, baseY: 245, baseScale: 1, baseColor: "#fff", 
+                customProps: { svgContent: `
+                <g font-family="sans-serif">
+                    <circle cx="0" cy="0" r="15" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>
+                    <text x="0" y="5" font-size="16" text-anchor="middle">🏃‍♀️</text>
+                    <rect x="-45" y="20" width="90" height="20" rx="5" fill="#0f172a" stroke="#fca5a5" stroke-width="1.5"/>
+                    <text x="0" y="34" font-size="11" font-weight="bold" fill="#fca5a5" text-anchor="middle">Red Runner</text>
+                </g>` },
+                bindings: [
+                    { property: "baseX", expression: "400 + (state >= 3) * 120" },
+                    { property: "baseY", expression: "245 - (state >= 3) * 120" },
+                    { property: "opacity", expression: "(state >= 2) * 1" }
+                ] 
+            },
+
+            // Race Result Banner (State 3)
+            {
+                id: "race_result", assetType: "raw_svg", baseX: 400, baseY: 345, baseScale: 1, baseColor: "#fff",
+                customProps: { svgContent: `
+                <g font-family="sans-serif">
+                    <rect x="-180" y="-18" width="360" height="36" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+                    <text x="0" y="5" font-size="12" font-weight="bold" fill="#f59e0b" text-anchor="middle">🏆 Parallel Lines! Blue runner started ahead and stays ahead!</text>
+                </g>` },
+                bindings: [{ property: "opacity", expression: "(state == 3) * 1" }]
+            }
         ],
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
         tools: [
-            { id: "btn1", type: "BUTTON", label: "Ready Runners", actionExpr: "state = 2", visibleWhen: "state == 1" },
-            { id: "btn2", type: "BUTTON", label: "Start Race!", delayMs: 800, actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
+            { id: "btn1", type: "BUTTON", label: "Ready Runners 🏃‍♂️🏃‍♀️", delayMs: 700, actionExpr: "state = 2", visibleWhen: "state == 1" },
+            { id: "btn2", type: "BUTTON", label: "Start Race! 🏁", delayMs: 1200, actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
         ]
     };
 }
