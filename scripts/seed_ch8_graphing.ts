@@ -12,7 +12,7 @@ function getL1S1Config() {
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
             { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">City Map: Locating Positions with Reference Points</text>` } },
             
-            // City Map (Buildings & Roads)
+            // City Map (Buildings, Roads & Compass Rose)
             { id: "city_map", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- City Roads -->
@@ -20,19 +20,31 @@ function getL1S1Config() {
                 <line x1="-350" y1="0" x2="350" y2="0" stroke="#475569" stroke-width="28"/>
                 <line x1="0" y1="-120" x2="0" y2="120" stroke="#475569" stroke-width="28"/>
                 
+                <!-- Compass Rose (Directions) -->
+                <g transform="translate(-275, -60)">
+                    <rect x="-48" y="-32" width="96" height="64" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="0" y="-16" font-size="10" font-weight="bold" fill="#ef4444" text-anchor="middle">N (North ↑)</text>
+                    <text x="0" y="24" font-size="10" font-weight="bold" fill="#94a3b8" text-anchor="middle">S (South ↓)</text>
+                    <text x="16" y="4" font-size="9" font-weight="bold" fill="#38bdf8" text-anchor="start">E →</text>
+                    <text x="-16" y="4" font-size="9" font-weight="bold" fill="#94a3b8" text-anchor="end">← W</text>
+                    <!-- Compass Needle -->
+                    <polygon points="0,-10 3,-2 0,0 -3,-2" fill="#ef4444"/>
+                    <polygon points="0,10 3,2 0,0 -3,2" fill="#94a3b8"/>
+                </g>
+
                 <!-- Buildings -->
-                <rect x="-280" y="-95" width="100" height="70" rx="6" fill="#334155" stroke="#475569" stroke-width="2"/>
-                <text x="-230" y="-55" font-size="12" fill="#94a3b8" text-anchor="middle">🏬 Library</text>
+                <rect x="-160" y="-95" width="90" height="60" rx="6" fill="#334155" stroke="#475569" stroke-width="2"/>
+                <text x="-115" y="-60" font-size="11" fill="#94a3b8" text-anchor="middle">🏬 Library</text>
                 
-                <rect x="180" y="-95" width="100" height="70" rx="6" fill="#334155" stroke="#475569" stroke-width="2"/>
-                <text x="230" y="-55" font-size="12" fill="#94a3b8" text-anchor="middle">🏫 School</text>
+                <rect x="220" y="-95" width="90" height="60" rx="6" fill="#334155" stroke="#475569" stroke-width="2"/>
+                <text x="265" y="-60" font-size="11" fill="#94a3b8" text-anchor="middle">🏫 School</text>
 
-                <rect x="-280" y="25" width="100" height="70" rx="6" fill="#334155" stroke="#475569" stroke-width="2"/>
-                <text x="-230" y="65" font-size="12" fill="#94a3b8" text-anchor="middle">🏥 Hospital</text>
+                <rect x="-280" y="25" width="100" height="60" rx="6" fill="#334155" stroke="#475569" stroke-width="2"/>
+                <text x="-230" y="60" font-size="11" fill="#94a3b8" text-anchor="middle">🏥 Hospital</text>
 
-                <!-- Coffee Shop Target (top right block, clear of school) -->
-                <rect x="60" y="-95" width="90" height="60" rx="8" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
-                <text x="105" y="-60" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">☕ Coffee Shop</text>
+                <!-- Coffee Shop Target at (3 East = 135px, 2 North = -70px) -->
+                <rect x="90" y="-118" width="90" height="42" rx="8" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
+                <text x="135" y="-92" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">☕ Coffee Shop</text>
             </g>` } },
 
             // Town Square Central Star (State 2 & 3)
@@ -44,14 +56,28 @@ function getL1S1Config() {
                 <text x="0" y="41" font-size="11" font-weight="bold" fill="#f59e0b" text-anchor="middle">Town Square (Center)</text>
             </g>` }, bindings: [{ property: "opacity", expression: "(state >= 2) * 1" }] },
 
-            // Path to Coffee Shop (State 3)
+            // Path to Coffee Shop with Step Waypoint Dots (State 3)
             { id: "path_nav", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
-                <!-- Dashed Line East 150px then North 70px -->
-                <path d="M 0 0 L 195 0 L 195 -70" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="6,4"/>
-                <circle cx="195" cy="-70" r="8" fill="#10b981"/>
-                <rect x="25" y="-20" width="140" height="20" rx="4" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
-                <text x="95" y="-6" font-size="11" font-weight="bold" fill="#34d399" text-anchor="middle">3 Blocks East ➔ 2 North</text>
+                <!-- Dashed Path: 3 blocks East (135px) then 2 blocks North (-70px) -->
+                <path d="M 0 0 L 135 0 L 135 -70" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="6,4"/>
+                
+                <!-- East Step Waypoint Dots (Right) -->
+                <circle cx="45" cy="0" r="5" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+                <text x="45" y="18" font-size="10" font-weight="bold" fill="#38bdf8" text-anchor="middle">1 East</text>
+
+                <circle cx="90" cy="0" r="5" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+                <text x="90" y="18" font-size="10" font-weight="bold" fill="#38bdf8" text-anchor="middle">2 East</text>
+
+                <circle cx="135" cy="0" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+                <text x="135" y="18" font-size="10" font-weight="bold" fill="#f59e0b" text-anchor="middle">3 East (Corner)</text>
+
+                <!-- North Step Waypoint Dots (Up) -->
+                <circle cx="135" cy="-35" r="5" fill="#34d399" stroke="#fff" stroke-width="1.5"/>
+                <text x="148" y="-31" font-size="10" font-weight="bold" fill="#34d399" text-anchor="start">1 North</text>
+
+                <circle cx="135" cy="-70" r="7" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+                <text x="148" y="-66" font-size="10" font-weight="bold" fill="#ef4444" text-anchor="start">2 North (Arrived! ☕)</text>
             </g>` }, bindings: [{ property: "opacity", expression: "(state == 3) * 1" }] }
         ],
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],

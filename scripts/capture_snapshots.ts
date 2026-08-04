@@ -12,25 +12,12 @@ async function main() {
         fs.mkdirSync(artifactDir, { recursive: true });
     }
 
-    // Find Chapter 8
-    const chapter = await prisma.chapter.findFirst({
-        where: { title: { contains: "Graphing" } },
-        include: {
-            lessons: {
-                orderBy: { order: 'asc' },
-                include: { slides: { orderBy: { order: 'asc' } } }
-            }
-        }
+    const lesson = await prisma.lesson.findFirst({
+        where: { title: { contains: "Grid" } }
     });
 
-    if (!chapter) {
-        console.error("Chapter 8 not found in database.");
-        return;
-    }
+    if (!lesson) return;
 
-    console.log(`Found Chapter: ${chapter.title} with ${chapter.lessons.length} lessons.`);
-
-    // Generate valid Auth JWT Token for admin access
     const adminUser = await prisma.user.findFirst();
     const userId = adminUser ? adminUser.id : 'admin_snapshot_id';
     const authToken = await signAuth({ userId, role: 'SUPER_ADMIN' });
@@ -43,7 +30,6 @@ async function main() {
     const page = await browser.newPage();
     await page.setViewport({ width: 1280, height: 800 });
 
-    // Set auth cookie
     await page.setCookie({
         name: 'auth_token',
         value: authToken,
@@ -53,56 +39,36 @@ async function main() {
         secure: false
     });
 
-    const snapshotSummary: string[] = [];
+    const url = `http://localhost:3000/lessons/${lesson.id}`;
+    console.log(`Navigating to Lesson 1 Page: ${url}`);
 
-    for (let i = 0; i < chapter.lessons.length; i++) {
-        const lesson = chapter.lessons[i];
-        const url = `http://localhost:3000/lessons/${lesson.id}`;
-        console.log(`\nNavigating to Lesson ${i+1}: ${lesson.title} (${url})`);
+    await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
+    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
 
-        try {
-            await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
+    // Click Show Town Square
+    const btn1 = await page.$('button');
+    if (btn1) {
+        await btn1.click();
+        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
+    }
+
+    // Click Walk 3 East, 2 North
+    const buttons = await page.$$('button');
+    for (const b of buttons) {
+        const txt = await page.evaluate(el => el.textContent, b);
+        if (txt && txt.includes('Walk 3 East')) {
+            console.log(`Clicking: ${txt.trim()}`);
+            await b.click();
             await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1500)));
-
-            const lNum = i + 1;
-
-            // Capture initial state
-            const fname1 = `ch8_l${lNum}_initial.png`;
-            const fpath1 = path.join(artifactDir, fname1);
-            await page.screenshot({ path: fpath1 });
-            snapshotSummary.push(`Lesson ${lNum} Initial: ${fpath1}`);
-            console.log(`Saved Initial: ${fname1}`);
-
-            // Find and click any action buttons on the page to trigger state transformations
-            const buttons = await page.$$('button');
-            for (let b = 0; b < Math.min(buttons.length, 3); b++) {
-                try {
-                    const btnText = await page.evaluate(el => el.textContent, buttons[b]);
-                    if (btnText && (btnText.includes('Show') || btnText.includes('Draw') || btnText.includes('Walk') || btnText.includes('Plot') || btnText.includes('Next') || btnText.includes('Build') || btnText.includes('Start'))) {
-                        console.log(`Clicking button: "${btnText.trim()}"`);
-                        await buttons[b].click();
-                        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1800)));
-
-                        const fnameState = `ch8_l${lNum}_btn${b+1}.png`;
-                        const fpathState = path.join(artifactDir, fnameState);
-                        await page.screenshot({ path: fpathState });
-                        snapshotSummary.push(`Lesson ${lNum} Button ${b+1} (${btnText.trim()}): ${fpathState}`);
-                        console.log(`Saved Button State: ${fnameState}`);
-                    }
-                } catch (e) {
-                    // Ignore non-clickable
-                }
-            }
-
-        } catch (err) {
-            console.error(`Failed to snapshot lesson ${lesson.title}:`, err);
+            break;
         }
     }
 
-    await browser.close();
+    const outPath = path.join(artifactDir, `ch8_l1_btn1.png`);
+    await page.screenshot({ path: outPath });
+    console.log(`Saved Lesson 1 snapshot to: ${outPath}`);
 
-    console.log("\n--- SNAPSHOT SUMMARY ---");
-    snapshotSummary.forEach(s => console.log(s));
+    await browser.close();
 }
 
 main().catch(console.error).finally(() => prisma.$disconnect());
