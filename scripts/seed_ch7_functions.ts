@@ -192,40 +192,88 @@ function getLesson5Config(slideIndex: number, text: string) {
 // ----------------------------------------------------
 // Lesson 6: Composite Functions g(f(x))
 // ----------------------------------------------------
+// ----------------------------------------------------
+// Lesson 6: Composite Functions g(f(x))
+// ----------------------------------------------------
 function getLesson6Config(slideIndex: number, text: string) {
     return {
         schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
         objects: [
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
-            { id: "factory_line", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "status_msg", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Composite Function: g(f(wood)) Assembly Line</text>` } },
+            { id: "factory_line", assetType: "raw_svg", baseX: 400, baseY: 230, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- Conveyor Belt -->
-                <rect x="-350" y="60" width="700" height="20" rx="6" fill="#334155" stroke="#475569" stroke-width="2"/>
+                <rect x="-360" y="30" width="720" height="16" rx="5" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                <line x1="-360" y1="38" x2="360" y2="38" stroke="#334155" stroke-width="2" stroke-dasharray="12,6"/>
                 
                 <!-- Machine f (Shaper) -->
-                <rect x="-250" y="-80" width="160" height="130" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-width="4"/>
-                <text x="-170" y="-40" font-size="22" font-weight="bold" fill="#60a5fa" text-anchor="middle">Machine f</text>
-                <text x="-170" y="-10" font-size="13" fill="#cbd5e1" text-anchor="middle">(Shapes Wood)</text>
+                <rect x="-230" y="-90" width="140" height="120" rx="14" fill="#0f172a" stroke="#3b82f6" stroke-width="4"/>
+                <text x="-160" y="-45" font-size="20" font-weight="bold" fill="#60a5fa" text-anchor="middle">Machine f</text>
+                <text x="-160" y="-20" font-size="12" fill="#cbd5e1" text-anchor="middle">🪚 Shapes Wood</text>
+
+                <!-- Arrow f -> g -->
+                <path d="M -70 -30 L -20 -30" stroke="#64748b" stroke-width="3" stroke-dasharray="4,4"/>
 
                 <!-- Machine g (Painter) -->
-                <rect x="90" y="-80" width="160" height="130" rx="12" fill="#1e293b" stroke="#ef4444" stroke-width="4"/>
-                <text x="170" y="-40" font-size="22" font-weight="bold" fill="#fca5a5" text-anchor="middle">Machine g</text>
-                <text x="170" y="-10" font-size="13" fill="#cbd5e1" text-anchor="middle">(Paints Red)</text>
+                <rect x="90" y="-90" width="140" height="120" rx="14" fill="#0f172a" stroke="#ef4444" stroke-width="4"/>
+                <text x="160" y="-45" font-size="20" font-weight="bold" fill="#fca5a5" text-anchor="middle">Machine g</text>
+                <text x="160" y="-20" font-size="12" fill="#cbd5e1" text-anchor="middle">🎨 Paints Red</text>
             </g>` } },
-            { id: "wood_input", assetType: "raw_svg", baseX: 90, baseY: 250, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "wood_input", assetType: "raw_svg", baseX: 95, baseY: 230, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
-                <rect x="-30" y="-20" width="60" height="40" rx="4" fill="#b45309" stroke="#d97706" stroke-width="2"/>
-                <text x="0" y="5" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">Wood</text>
+                <!-- Wood Log Cylinder Base -->
+                <rect x="-35" y="-16" width="60" height="32" rx="6" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+                <line x1="-25" y1="-7" x2="15" y2="-7" stroke="#92400e" stroke-width="2" stroke-dasharray="6,3"/>
+                <line x1="-20" y1="7" x2="20" y2="7" stroke="#92400e" stroke-width="2" stroke-dasharray="8,3"/>
+                <!-- Tree Rings (End Face) -->
+                <ellipse cx="25" cy="0" rx="9" ry="16" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+                <ellipse cx="25" cy="0" rx="5" ry="10" fill="none" stroke="#92400e" stroke-width="1.5"/>
+                <circle cx="25" cy="0" r="2" fill="#78350f"/>
+                <!-- Badge -->
+                <rect x="-65" y="26" width="130" height="22" rx="6" fill="#1e293b" stroke="#d97706" stroke-width="1.5"/>
+                <text x="0" y="41" font-size="11" font-weight="bold" fill="#f59e0b" text-anchor="middle">🪵 Input x = Wood</text>
             </g>` }, bindings: [{ property: "opacity", expression: "(state == 1) * 1" }] },
-            { id: "chair_unpainted", assetType: "raw_svg", baseX: 400, baseY: 240, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "chair_unpainted", assetType: "raw_svg", baseX: 400, baseY: 230, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
-                <path d="M-20,-20 L-20,20 M20,-20 L20,20 M-20,0 L20,0" stroke="#f59e0b" stroke-width="6"/>
-                <text x="0" y="-30" font-size="12" font-weight="bold" fill="#f59e0b" text-anchor="middle">f(wood) = Chair</text>
+                <!-- Chair Back Slats -->
+                <rect x="-20" y="-50" width="40" height="7" rx="2" fill="#d97706"/>
+                <line x1="-12" y1="-43" x2="-12" y2="-12" stroke="#b45309" stroke-width="3"/>
+                <line x1="0" y1="-43" x2="0" y2="-12" stroke="#b45309" stroke-width="3"/>
+                <line x1="12" y1="-43" x2="12" y2="-12" stroke="#b45309" stroke-width="3"/>
+                <!-- Chair Seat -->
+                <rect x="-24" y="-12" width="48" height="7" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+                <!-- Chair Legs -->
+                <line x1="-18" y1="-5" x2="-20" y2="24" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+                <line x1="18" y1="-5" x2="20" y2="24" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+                <line x1="-9" y1="-5" x2="-11" y2="18" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="9" y1="-5" x2="11" y2="18" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="-18" y1="9" x2="18" y2="9" stroke="#92400e" stroke-width="2"/>
+                <!-- Badge -->
+                <rect x="-65" y="26" width="130" height="22" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="0" y="41" font-size="11" font-weight="bold" fill="#f59e0b" text-anchor="middle">🪑 f(wood) = Chair</text>
             </g>` }, bindings: [{ property: "opacity", expression: "(state == 2) * 1" }] },
-            { id: "chair_painted", assetType: "raw_svg", baseX: 700, baseY: 240, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "chair_painted", assetType: "raw_svg", baseX: 705, baseY: 230, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
-                <path d="M-20,-20 L-20,20 M20,-20 L20,20 M-20,0 L20,0" stroke="#ef4444" stroke-width="8"/>
-                <text x="0" y="-30" font-size="14" font-weight="bold" fill="#ef4444" text-anchor="middle">g(f(wood)) = Red Chair!</text>
+                <!-- Chair Back Slats -->
+                <rect x="-20" y="-50" width="40" height="7" rx="2" fill="#ef4444"/>
+                <line x1="-12" y1="-43" x2="-12" y2="-12" stroke="#dc2626" stroke-width="3"/>
+                <line x1="0" y1="-43" x2="0" y2="-12" stroke="#dc2626" stroke-width="3"/>
+                <line x1="12" y1="-43" x2="12" y2="-12" stroke="#dc2626" stroke-width="3"/>
+                <!-- Chair Seat -->
+                <rect x="-24" y="-12" width="48" height="7" rx="3" fill="#f87171" stroke="#dc2626" stroke-width="1.5"/>
+                <!-- Chair Legs -->
+                <line x1="-18" y1="-5" x2="-20" y2="24" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+                <line x1="18" y1="-5" x2="20" y2="24" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+                <line x1="-9" y1="-5" x2="-11" y2="18" stroke="#991b1b" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="9" y1="-5" x2="11" y2="18" stroke="#991b1b" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="-18" y1="9" x2="18" y2="9" stroke="#b91c1c" stroke-width="2"/>
+                <!-- Sparkles -->
+                <text x="-30" y="-30" font-size="12" fill="#fca5a5">✨</text>
+                <text x="20" y="-30" font-size="12" fill="#fca5a5">✨</text>
+                <!-- Badge -->
+                <rect x="-80" y="26" width="160" height="22" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+                <text x="0" y="41" font-size="11" font-weight="bold" fill="#fca5a5" text-anchor="middle">✨ g(f(wood)) = Red Chair!</text>
             </g>` }, bindings: [{ property: "opacity", expression: "(state == 3) * 1" }] }
         ],
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
