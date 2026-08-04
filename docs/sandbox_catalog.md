@@ -160,6 +160,15 @@ The following highly illustrative static SVGs are used as visual centerpieces fo
 - `getL4S1Config`: 2D Boundary Line toggle switching between Solid Line ($y \le x + 1$) and Dashed Line ($y < x + 1$).
 - `getL4S2Config`: Half-Plane solution region shading animator for 2D inequalities.
 
+### Chapter 10: Trigonometry Basics
+- `getL1S1Config`: Interactive Right-Angled Triangle side identifier highlighting Hypotenuse, Opposite, and Adjacent.
+- `getL2S1Config`: Pythagoras Theorem Area Combiner ($a^2 + b^2 = c^2$) joining 3² and 4² squares into 5² hypotenuse square.
+- `getL3S1Config`: Sine Ratio locking animator ($\sin 30^\circ = 0.5$) with 2x triangle scaling.
+- `getL4S1Config`: Three Fundamental Ratios visualizer switching between Sine (SOH), Cosine (CAH), and Tangent (TOA).
+- `getL5S1Config`: SOH CAH TOA solver isolating missing side ($\tan 40^\circ = \text{Opp}/10 \implies \text{Opp} \approx 8.39$).
+- `getL6S1Config`: Inverse Trigonometry angle lookup calculator ($\sin^{-1} 0.6 \approx 36.9^\circ$).
+- `getL7S1Config`: Pythagorean Identity substitution step-by-step solver ($\sin^2\theta + \cos^2\theta = 1$).
+
 ---
 
 ## Maintenance Rules

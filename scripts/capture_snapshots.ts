@@ -13,12 +13,12 @@ async function main() {
     }
 
     const chapter = await prisma.chapter.findFirst({
-        where: { order: 9, title: { contains: "Inequalities" } },
+        where: { order: 10, title: { contains: "Trigonometry" } },
         include: { lessons: { include: { slides: true }, orderBy: { order: 'asc' } } }
     });
 
     if (!chapter || !chapter.lessons.length) {
-        console.error("Chapter 9 Inequalities not found or has no lessons.");
+        console.error("Chapter 10 Trigonometry Basics not found or has no lessons.");
         return;
     }
 
@@ -43,7 +43,7 @@ async function main() {
         secure: false
     });
 
-    console.log(`Starting Visual Snapshots Audit for Chapter 9 Inequalities (${chapter.lessons.length} lessons)...`);
+    console.log(`Starting Visual Snapshots Audit for Chapter 10 Trigonometry (${chapter.lessons.length} lessons)...`);
 
     for (let lIdx = 0; lIdx < chapter.lessons.length; lIdx++) {
         const lesson = chapter.lessons[lIdx];
@@ -53,13 +53,13 @@ async function main() {
         await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
         await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
 
-        const outPath = path.join(artifactDir, `ch9_inequalities_l${lIdx + 1}_snapshot.png`);
+        const outPath = path.join(artifactDir, `ch10_trig_l${lIdx + 1}_snapshot.png`);
         await page.screenshot({ path: outPath });
         console.log(`Captured Lesson ${lIdx + 1} snapshot to: ${outPath}`);
     }
 
     await browser.close();
-    console.log("All Chapter 9 Inequalities visual snapshots captured successfully!");
+    console.log("All Chapter 10 Trigonometry visual snapshots captured successfully!");
 }
 
 main().catch(console.error).finally(() => prisma.$disconnect());
