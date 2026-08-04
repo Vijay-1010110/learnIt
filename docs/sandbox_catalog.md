@@ -150,6 +150,16 @@ The following highly illustrative static SVGs are used as visual centerpieces fo
 - `getL5S1Config`: Parallel lines race track with CSS cubic-bezier animated runners on $Y = X + 3$ and $Y = X$.
 - `getL5S2Config`: Vertical translation slider shifting Red line Y-intercept up and down.
 
+### Chapter 9: Inequalities (Rules and Boundaries)
+- `getL1S1Config`: Interactive Height Requirement Gate ($H \ge 4$) with rider height slider, limit line, and allowed/denied status pill.
+- `getL1S2Config`: 4-Symbol Inequality Card grid ($<, >, \le, \ge$) highlighting strict vs inclusive bounds.
+- `getL2S1Config`: Dynamic Number Line toggling between hollow circle ($x > 3$) and solid circle ($x \ge 3$).
+- `getL2S2Config`: Compound Inequality Bounded Zone slider ($2 < x \le 7$) highlighting range segment.
+- `getL3S1Config`: Equation shifting balance card for isolating variable ($x + 3 > 7 \implies x > 4$).
+- `getL3S2Config`: Negative Flip Rule machine (`-2x > 6` $\implies$ `x < -3`) with dynamic sign flipper.
+- `getL4S1Config`: 2D Boundary Line toggle switching between Solid Line ($y \le x + 1$) and Dashed Line ($y < x + 1$).
+- `getL4S2Config`: Half-Plane solution region shading animator for 2D inequalities.
+
 ---
 
 ## Maintenance Rules
