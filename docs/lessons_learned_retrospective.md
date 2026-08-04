@@ -1,0 +1,60 @@
+# LearnIt Continuous Learning & Retrospective Audit Journal
+
+## Purpose
+This document serves as LearnIt's **Self-Improving Memory Engine**. 
+
+Whenever a lesson or chapter is audited, fixed, or approved by the user, we log:
+1. **Initial Flaw / Mistake**: What broke visually, textually, or interactively.
+2. **Exact Fix Applied**: How the issue was resolved in code/config.
+3. **Generalized Rule Extracted**: The distilled rule added to `.agents/AGENTS.md` and `docs/learning_curve_progression.md` so that future AI agents and developers **never repeat the same mistake**.
+
+---
+
+## Retrospective Log
+
+### Entry 1 — [Chapter 7 / Lesson 1 & 7] KaTeX Horizontal Scrollbar on Mobile/Desktop
+- **Initial Flaw**: A long single-line block math string `$$ f(\text{HELLO}) = \text{KHOOR} \implies f^{-1}(\text{KHOOR}) = \text{HELLO} $$` exceeded the max width of the markdown content column, triggering an ugly horizontal scrollbar.
+- **Fix Applied**: Split the single-line string into 3 separate vertically stacked block math lines:
+  $$\n f(\text{HELLO}) = \text{KHOOR} \n$$
+  $$\n \Downarrow \n$$
+  $$\n f^{-1}(\text{KHOOR}) = \text{HELLO} \n$$
+- **Distilled Rule**: Never write long horizontal math strings inside a single `$$ ... $$` block. Break multi-step math into stacked, single-concept block lines separated by `\Downarrow` or double line breaks.
+
+---
+
+### Entry 2 — [Chapter 7 / Lesson 7] Overly Technical Jargon for Beginners
+- **Initial Flaw**: Introductory Inverse Function lesson used *Caesar Cipher Shift Encryption (+3) & Decryption (-3)*, which alienated beginner learners who don't know computer science cryptography.
+- **Fix Applied**: Replaced encryption cipher with a universally intuitive physical everyday metaphor: 🎁 **Gift Wrapper Machine ($f$) & Unwrapper Machine ($f^{-1}$)** (Input 🧸 Toy $\to$ 🎁 Gift Box $\to$ 🧸 Original Toy).
+- **Distilled Rule**: Never use advanced computer science, engineering, or university-level terms (e.g., Encryption, Ciphers, Bijections, Surjections) in beginner lessons. Always ground concepts in everyday physical objects.
+
+---
+
+### Entry 3 — [Sandbox Engine / All Lessons] Instant Results Without Processing Time
+- **Initial Flaw**: Clicking machine action buttons updated state instantly, robbing the learner of time to anticipate and observe the transformation.
+- **Fix Applied**: Updated `SandboxTools.tsx` to support `processingExpr` and `delayMs: 1200`. Buttons disable on click, display `⚙️ Processing...` with a haptic pulse, wait 1.2s while showing glowing intermediate states, then complete.
+- **Distilled Rule**: Function machine interactive tools must include a 1.2s processing delay and glowing intermediate indicator to encourage learner reflection.
+
+---
+
+### Entry 4 — [Chapter 7 / Lesson 1] SVG Text & Header Clearance Collisions
+- **Initial Flaw**: Top title text in SVG scene overlapped with the vending machine box because vertical spacing was hardcoded too close (`baseY: 100`).
+- **Fix Applied**: Shifted SVG title header to `baseY: 25` and main machine objects down to `baseY: 230`, ensuring a minimum 35px vertical clearance zone.
+- **Distilled Rule**: Maintain at least 35px vertical clearance between SVG top headers and interactive machine objects. Bounding boxes and badges must have explicit padding for dynamic text.
+
+---
+
+### Entry 5 — [Sandbox Engine / Sliders] Range Slider Dragging Lockup
+- **Initial Flaw**: Range sliders only updated when released, not while actively dragging on touchscreens/mice, because only `onChange` was bound.
+- **Fix Applied**: Bound both `onInput` and `onChange` event handlers in `SandboxTools.tsx`, prioritized `tool.min`/`max` bounds, and added `touch-action: pan-x;` in CSS.
+- **Distilled Rule**: Always attach dual `onInput` + `onChange` handlers and `touch-action: pan-x;` CSS to range sliders for real-time touch/mouse dragging.
+
+---
+
+### Entry 6 — [Routing & DB] 0-Slide Dummy Chapter 404 Errors
+- **Initial Flaw**: Creating empty placeholder chapters in the database caused syllabus cards to navigate to 404 error routes.
+- **Fix Applied**: Created `fix_ch7_404.ts` script to delete 0-slide dummy chapters so the syllabus links directly to populated chapters.
+- **Distilled Rule**: Never seed empty 0-slide placeholder chapters in production/staging databases. Every chapter listed in the syllabus must have active slides.
+
+---
+
+*Note: As new chapters are approved or revised, append new entries above and update `.agents/AGENTS.md`.*

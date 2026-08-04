@@ -102,3 +102,17 @@ CRITICAL RULE: Every single time you create, edit, or seed any lesson, chapter, 
 4. **Block Math Formatting:** Put all equations on separate, dedicated block math lines (`$$\n...\n$$`) with double line breaks before and after. Never use single-line `$$ ... $$` inside paragraphs.
 5. **No Double Minus:** Always wrap negative evaluated terms in parentheses (e.g., `1 - (-1) = 2` instead of `1 - -1 = 2`).
 <!-- END:content-formatting-scannability-rules -->
+
+<!-- BEGIN:continuous-learning-rules -->
+## Continuous Learning & Retrospective Audit Protocol
+CRITICAL RULE: We maintain a self-improving memory engine in `docs/lessons_learned_retrospective.md`.
+Whenever a lesson, visual, or chapter is audited, fixed, or approved by the user:
+1. **Log Retrospective**: Record (a) Initial Flaw/Mistake, (b) Fix Applied, and (c) Distilled Generalized Rule in `docs/lessons_learned_retrospective.md`.
+2. **Update Rules**: Immediately update `.agents/AGENTS.md` and `docs/learning_curve_progression.md` with any new rules so future agents/conversations inherit the learning.
+3. **Enforce Master Learnings**:
+   - **No Technical Jargon Leakage**: Never use CS/engineering jargon (e.g. Encryption, Ciphers, Bijections) in beginner lessons. Use everyday physical metaphors (e.g. Gift Wrapper).
+   - **No Math Scrollbars**: Never write long horizontal math strings in a single `$$ ... $$`. Break into multi-line block math with `\Downarrow`.
+   - **Thinking Delays**: Always include a 1.2s processing delay (`processingExpr`, `delayMs: 1200`) and glowing indicators on machine execution buttons.
+   - **Dual Slider Handlers**: Always bind `onInput` + `onChange` on range sliders for real-time dragging.
+   - **No 0-Slide 404 Routes**: Never seed empty placeholder chapters in the database.
+<!-- END:continuous-learning-rules -->
