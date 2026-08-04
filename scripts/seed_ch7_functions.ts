@@ -303,33 +303,118 @@ function getLesson6Config(slideIndex: number, text: string) {
 // ----------------------------------------------------
 // Lesson 7: Inverse Functions f⁻¹(x)
 // ----------------------------------------------------
+// ----------------------------------------------------
+// Lesson 7: Inverse Functions f⁻¹(x)
+// ----------------------------------------------------
 function getLesson7Config(slideIndex: number, text: string) {
     return {
         schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
         objects: [
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
-            { id: "forward_machine", assetType: "raw_svg", baseX: 250, baseY: 200, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "status_msg", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Inverse Function: Undo the Action of Machine f</text>` } },
+            { id: "factory_conveyor", assetType: "raw_svg", baseX: 400, baseY: 230, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
-                <rect x="-100" y="-60" width="200" height="120" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-width="4"/>
-                <text x="0" y="-15" font-size="22" font-weight="bold" fill="#60a5fa" text-anchor="middle">Machine f</text>
-                <text x="0" y="20" font-size="14" fill="#cbd5e1" text-anchor="middle">(Encrypt: Shift +3)</text>
+                <!-- Conveyor Belt -->
+                <rect x="-360" y="30" width="720" height="16" rx="5" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                <line x1="-360" y1="38" x2="360" y2="38" stroke="#334155" stroke-width="2" stroke-dasharray="12,6"/>
+                
+                <!-- Forward Machine f (Wrapper) -->
+                <rect x="-230" y="-90" width="140" height="120" rx="14" fill="#0f172a" stroke="#3b82f6" stroke-width="4"/>
+                <text x="-160" y="-45" font-size="20" font-weight="bold" fill="#60a5fa" text-anchor="middle">Machine f</text>
+                <text x="-160" y="-20" font-size="12" fill="#cbd5e1" text-anchor="middle">🎁 Wraps Gift</text>
+
+                <!-- Arrow f -> f⁻¹ -->
+                <path d="M -70 -30 L -20 -30" stroke="#64748b" stroke-width="3" stroke-dasharray="4,4"/>
+
+                <!-- Inverse Machine f⁻¹ (Unwrapper) -->
+                <rect x="90" y="-90" width="140" height="120" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="4"/>
+                <text x="160" y="-45" font-size="20" font-weight="bold" fill="#34d399" text-anchor="middle">Inverse f⁻¹</text>
+                <text x="160" y="-20" font-size="12" fill="#cbd5e1" text-anchor="middle">🎀 Unwraps Gift</text>
             </g>` } },
-            { id: "inverse_machine", assetType: "raw_svg", baseX: 550, baseY: 200, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            
+            // State 1: Toy Input
+            { id: "toy_input", assetType: "raw_svg", baseX: 95, baseY: 230, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
-                <rect x="-100" y="-60" width="200" height="120" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="4"/>
-                <text x="0" y="-15" font-size="22" font-weight="bold" fill="#34d399" text-anchor="middle">Inverse f⁻¹</text>
-                <text x="0" y="20" font-size="14" fill="#cbd5e1" text-anchor="middle">(Decrypt: Shift -3)</text>
-            </g>` } },
-            { id: "state1_msg", assetType: "raw_svg", baseX: 250, baseY: 310, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="monospace" font-size="18" font-weight="bold" fill="#60a5fa" text-anchor="middle">Input: "HELLO"</text>` }, bindings: [{ property: "opacity", expression: "(state == 1) * 1" }] },
-            { id: "processing15_msg", assetType: "raw_svg", baseX: 250, baseY: 310, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="monospace" font-size="16" font-weight="bold" fill="#f59e0b" text-anchor="middle">🔐 Encrypting Shift (+3)...</text>` }, bindings: [{ property: "opacity", expression: "(state == 15) * 1" }] },
-            { id: "state2_msg", assetType: "raw_svg", baseX: 400, baseY: 310, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="monospace" font-size="18" font-weight="bold" fill="#ef4444" text-anchor="middle">Encrypted Output f("HELLO") = "KHOOR"</text>` }, bindings: [{ property: "opacity", expression: "(state == 2) * 1" }] },
-            { id: "processing25_msg", assetType: "raw_svg", baseX: 550, baseY: 310, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="monospace" font-size="16" font-weight="bold" fill="#38bdf8" text-anchor="middle">🔓 Decrypting Shift (-3)...</text>` }, bindings: [{ property: "opacity", expression: "(state == 25) * 1" }] },
-            { id: "state3_msg", assetType: "raw_svg", baseX: 550, baseY: 310, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="monospace" font-size="18" font-weight="bold" fill="#34d399" text-anchor="middle">Decrypted Output f⁻¹("KHOOR") = "HELLO"!</text>` }, bindings: [{ property: "opacity", expression: "(state == 3) * 1" }] }
+                <!-- Teddy Bear Head & Ears -->
+                <circle cx="-12" cy="-28" r="7" fill="#b45309"/>
+                <circle cx="12" cy="-28" r="7" fill="#b45309"/>
+                <circle cx="0" cy="-18" r="16" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+                <!-- Snout & Eyes -->
+                <circle cx="-5" cy="-20" r="2" fill="#1e293b"/>
+                <circle cx="5" cy="-20" r="2" fill="#1e293b"/>
+                <ellipse cx="0" cy="-14" rx="6" ry="4" fill="#fef3c7"/>
+                <circle cx="0" cy="-15" r="2" fill="#78350f"/>
+                <!-- Body -->
+                <circle cx="0" cy="8" r="18" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+                <ellipse cx="0" cy="8" rx="10" ry="11" fill="#fef3c7"/>
+                <!-- Badge -->
+                <rect x="-65" y="26" width="130" height="22" rx="6" fill="#1e293b" stroke="#d97706" stroke-width="1.5"/>
+                <text x="0" y="41" font-size="11" font-weight="bold" fill="#f59e0b" text-anchor="middle">🧸 Input x = Toy</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 1) * 1" }] },
+
+            // State 15: Processing Wrap
+            { id: "processing_wrap", assetType: "raw_svg", baseX: 240, baseY: 230, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <rect x="-70" y="-90" width="140" height="120" rx="14" fill="#0f172a" stroke="#60a5fa" stroke-width="4"/>
+                <text x="0" y="-45" font-size="20" font-weight="bold" fill="#60a5fa" text-anchor="middle">Machine f</text>
+                <text x="0" y="-15" font-size="12" font-weight="bold" fill="#f59e0b" text-anchor="middle">🎁 Wrapping Box...</text>
+                <text x="0" y="15" font-size="14" font-weight="bold" fill="#38bdf8" text-anchor="middle">Processing...</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 15) * 1" }] },
+
+            // State 2: Wrapped Gift Box
+            { id: "gift_wrapped", assetType: "raw_svg", baseX: 400, baseY: 230, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <!-- Gift Box Body -->
+                <rect x="-24" y="-30" width="48" height="44" rx="4" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+                <rect x="-27" y="-36" width="54" height="10" rx="2" fill="#2563eb"/>
+                <!-- Red Ribbon Vertical & Horizontal -->
+                <rect x="-6" y="-36" width="12" height="50" fill="#ef4444"/>
+                <rect x="-24" y="-12" width="48" height="10" fill="#ef4444"/>
+                <!-- Ribbon Bow -->
+                <circle cx="-6" cy="-40" r="5" fill="#fca5a5" stroke="#ef4444" stroke-width="1.5"/>
+                <circle cx="6" cy="-40" r="5" fill="#fca5a5" stroke="#ef4444" stroke-width="1.5"/>
+                <!-- Badge -->
+                <rect x="-75" y="26" width="150" height="22" rx="6" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+                <text x="0" y="41" font-size="11" font-weight="bold" fill="#60a5fa" text-anchor="middle">🎁 f(Toy) = Wrapped Gift</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 2) * 1" }] },
+
+            // State 25: Processing Unwrap
+            { id: "processing_unwrap", assetType: "raw_svg", baseX: 560, baseY: 230, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <rect x="-70" y="-90" width="140" height="120" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="4"/>
+                <text x="0" y="-45" font-size="20" font-weight="bold" fill="#34d399" text-anchor="middle">Inverse f⁻¹</text>
+                <text x="0" y="-15" font-size="12" font-weight="bold" fill="#34d399" text-anchor="middle">🎀 Unwrapping Bow...</text>
+                <text x="0" y="15" font-size="14" font-weight="bold" fill="#6ee7b7" text-anchor="middle">Processing...</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 25) * 1" }] },
+
+            // State 3: Unwrapped Toy Returned
+            { id: "toy_returned", assetType: "raw_svg", baseX: 705, baseY: 230, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <!-- Teddy Bear Head & Ears -->
+                <circle cx="-12" cy="-28" r="7" fill="#b45309"/>
+                <circle cx="12" cy="-28" r="7" fill="#b45309"/>
+                <circle cx="0" cy="-18" r="16" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+                <!-- Snout & Eyes -->
+                <circle cx="-5" cy="-20" r="2" fill="#1e293b"/>
+                <circle cx="5" cy="-20" r="2" fill="#1e293b"/>
+                <ellipse cx="0" cy="-14" rx="6" ry="4" fill="#fef3c7"/>
+                <circle cx="0" cy="-15" r="2" fill="#78350f"/>
+                <!-- Body -->
+                <circle cx="0" cy="8" r="18" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+                <ellipse cx="0" cy="8" rx="10" ry="11" fill="#fef3c7"/>
+                <!-- Sparkles -->
+                <text x="-30" y="-20" font-size="12" fill="#34d399">✨</text>
+                <text x="20" y="-20" font-size="12" fill="#34d399">✨</text>
+                <!-- Badge -->
+                <rect x="-85" y="26" width="170" height="22" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+                <text x="0" y="41" font-size="11" font-weight="bold" fill="#34d399" text-anchor="middle">✨ f⁻¹(Gift) = Original Toy!</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 3) * 1" }] }
         ],
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
         tools: [
-            { id: "btn1", type: "BUTTON", label: "Encrypt 'HELLO'", processingExpr: "state = 15", delayMs: 1200, actionExpr: "state = 2", visibleWhen: "state == 1" },
-            { id: "btn2", type: "BUTTON", label: "Run Inverse f⁻¹", processingExpr: "state = 25", delayMs: 1200, actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
+            { id: "btn1", type: "BUTTON", label: "Wrap Present (Run Machine f)", processingExpr: "state = 15", delayMs: 1200, actionExpr: "state = 2", visibleWhen: "state == 1" },
+            { id: "btn2", type: "BUTTON", label: "Unwrap Present (Run Inverse f⁻¹)", processingExpr: "state = 25", delayMs: 1200, actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" },
+            { id: "btn3", type: "BUTTON", label: "Reset Stage", actionExpr: "state = 1", visibleWhen: "state == 3" }
         ],
         _developerNotes: text
     };
@@ -406,7 +491,7 @@ const slideContentsEn = [
     ],
     [
         // Lesson 7
-        "If you know the output of a machine, can you work backwards to find the original input?\n\nAn **Inverse Function** ($f^{-1}$) runs the original machine backwards to undo its action:\n\n$$\nf(\\text{HELLO}) = \\text{KHOOR}\n$$\n$$\n\\Downarrow\n$$\n$$\nf^{-1}(\\text{KHOOR}) = \\text{HELLO}\n$$\n\nClick **Encrypt** then **Run Inverse f⁻¹** to decode the message!"
+        "If you know the result of a machine, can you work backwards to find what was put inside?\n\nAn **Inverse Function** ($f^{-1}$) runs the original machine in reverse to undo its action:\n- Machine $f$ wraps a toy into a gift box.\n- Inverse Machine $f^{-1}$ unwraps the gift box to return the original toy!\n\n$$\nf(\\text{Toy}) = \\text{Present}\n$$\n$$\n\\Downarrow\n$$\n$$\nf^{-1}(\\text{Present}) = \\text{Toy}\n$$\n\nClick **Wrap Present** then **Unwrap Present** to see the inverse machine in action!"
     ],
     [
         // Lesson 8
@@ -441,7 +526,7 @@ const slideContentsHi = [
     ],
     [
         // Lesson 7
-        "यदि आप किसी मशीन का आउटपुट जानते हैं, तो क्या आप शुरुआती इनपुट खोजने के लिए पीछे की ओर काम कर सकते हैं?\n\nएक **व्युत्क्रम फलन (Inverse Function)** ($f^{-1}$) अपने कार्य को पूर्ववत (undo) करने के लिए मूल मशीन को रिवर्स में चलाता है:\n\n$$\nf(\\text{HELLO}) = \\text{KHOOR}\n$$\n$$\n\\Downarrow\n$$\n$$\nf^{-1}(\\text{KHOOR}) = \\text{HELLO}\n$$\n\nसंदेश को डिकोड करने के लिए **Encrypt** फिर **Run Inverse f⁻¹** पर क्लिक करें!"
+        "यदि आप किसी मशीन का परिणाम जानते हैं, तो क्या आप अंदर रखी गई वस्तु को खोजने के लिए उल्टी दिशा में काम कर सकते हैं?\n\nएक **व्युत्क्रम फलन (Inverse Function)** ($f^{-1}$) अपने कार्य को पूर्ववत (undo) करने के लिए मूल मशीन को रिवर्स में चलाता है:\n- मशीन $f$ एक खिलौने को उपहार (Gift Box) में पैक करती है।\n- व्युत्क्रम मशीन $f^{-1}$ उपहार को खोलकर मूल खिलौना वापस देती है!\n\n$$\nf(\\text{खिलौना}) = \\text{उपहार}\n$$\n$$\n\\Downarrow\n$$\n$$\nf^{-1}(\\text{उपहार}) = \\text{खिलौना}\n$$\n\nउपहार को पैक करने और खोलने के लिए नीचे दिए गए बटनों पर क्लिक करें!"
     ],
     [
         // Lesson 8
