@@ -79,6 +79,7 @@
   appearance: none;
   -webkit-appearance: none;
   outline: none;
+  touch-action: pan-x;
 }
 
 .slider::-webkit-slider-thumb {
