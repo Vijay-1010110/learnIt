@@ -406,7 +406,7 @@ const slideContentsEn = [
     ],
     [
         // Lesson 7
-        "If you know the output of a machine, can you work backwards to find the original input?\n\nAn **Inverse Function** ($f^{-1}$) runs the original machine backwards to undo its action:\n$$\nf(\\text{HELLO}) = \\text{KHOOR} \\implies f^{-1}(\\text{KHOOR}) = \\text{HELLO}\n$$\n\nClick **Encrypt** then **Run Inverse f⁻¹** to decode the message!"
+        "If you know the output of a machine, can you work backwards to find the original input?\n\nAn **Inverse Function** ($f^{-1}$) runs the original machine backwards to undo its action:\n\n$$\nf(\\text{HELLO}) = \\text{KHOOR}\n$$\n$$\n\\Downarrow\n$$\n$$\nf^{-1}(\\text{KHOOR}) = \\text{HELLO}\n$$\n\nClick **Encrypt** then **Run Inverse f⁻¹** to decode the message!"
     ],
     [
         // Lesson 8
@@ -441,7 +441,7 @@ const slideContentsHi = [
     ],
     [
         // Lesson 7
-        "यदि आप किसी मशीन का आउटपुट जानते हैं, तो क्या आप शुरुआती इनपुट खोजने के लिए पीछे की ओर काम कर सकते हैं?\n\nएक **व्युत्क्रम फलन (Inverse Function)** ($f^{-1}$) अपने कार्य को पूर्ववत (undo) करने के लिए मूल मशीन को रिवर्स में चलाता है:\n$$\nf(\\text{HELLO}) = \\text{KHOOR} \\implies f^{-1}(\\text{KHOOR}) = \\text{HELLO}\n$$\n\nसंदेश को डिकोड करने के लिए **Encrypt** फिर **Run Inverse f⁻¹** पर क्लिक करें!"
+        "यदि आप किसी मशीन का आउटपुट जानते हैं, तो क्या आप शुरुआती इनपुट खोजने के लिए पीछे की ओर काम कर सकते हैं?\n\nएक **व्युत्क्रम फलन (Inverse Function)** ($f^{-1}$) अपने कार्य को पूर्ववत (undo) करने के लिए मूल मशीन को रिवर्स में चलाता है:\n\n$$\nf(\\text{HELLO}) = \\text{KHOOR}\n$$\n$$\n\\Downarrow\n$$\n$$\nf^{-1}(\\text{KHOOR}) = \\text{HELLO}\n$$\n\nसंदेश को डिकोड करने के लिए **Encrypt** फिर **Run Inverse f⁻¹** पर क्लिक करें!"
     ],
     [
         // Lesson 8
