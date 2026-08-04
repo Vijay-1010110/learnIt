@@ -12,11 +12,15 @@ async function main() {
         fs.mkdirSync(artifactDir, { recursive: true });
     }
 
-    const lesson = await prisma.lesson.findFirst({
-        where: { title: { contains: "Graphing a Line" } }
+    const chapter = await prisma.chapter.findFirst({
+        where: { order: 9, title: { contains: "Graphing" } },
+        include: { lessons: { include: { slides: true }, orderBy: { order: 'asc' } } }
     });
 
-    if (!lesson) return;
+    if (!chapter || !chapter.lessons.length) {
+        console.error("Chapter 9 not found or has no lessons.");
+        return;
+    }
 
     const adminUser = await prisma.user.findFirst();
     const userId = adminUser ? adminUser.id : 'admin_snapshot_id';
@@ -39,51 +43,23 @@ async function main() {
         secure: false
     });
 
-    const url = `http://localhost:3000/lessons/${lesson.id}`;
-    console.log(`Navigating to Lesson 3 Page: ${url}`);
+    console.log(`Starting Visual Snapshots Audit for Chapter 9 (${chapter.lessons.length} lessons)...`);
 
-    await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
-    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1000)));
+    for (let lIdx = 0; lIdx < chapter.lessons.length; lIdx++) {
+        const lesson = chapter.lessons[lIdx];
+        const url = `http://localhost:3000/lessons/${lesson.id}`;
+        console.log(`Navigating to Lesson ${lIdx + 1}: ${lesson.title}`);
 
-    // Click Plot Point (1, 1)
-    const btn1 = await page.$('button');
-    if (btn1) {
-        await btn1.click();
-        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1000)));
+        await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
+        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
+
+        const outPath = path.join(artifactDir, `ch9_l${lIdx + 1}_snapshot.png`);
+        await page.screenshot({ path: outPath });
+        console.log(`Captured Lesson ${lIdx + 1} snapshot to: ${outPath}`);
     }
-
-    // Click Plot (2, 2) & (3, 3)
-    const buttons2 = await page.$$('button');
-    for (const b of buttons2) {
-        const txt = await page.evaluate(el => el.textContent, b);
-        if (txt && txt.includes('Plot (2, 2)')) {
-            console.log(`Clicking: ${txt.trim()}`);
-            await b.click();
-            await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1000)));
-            break;
-        }
-    }
-
-    const outStep = path.join(artifactDir, `ch8_l3_slide1_units.png`);
-    await page.screenshot({ path: outStep });
-    console.log(`Saved Lesson 3 Slide 1 snapshot with unit numbers to: ${outStep}`);
-
-    // Click Continue to go to Slide 2
-    const contButtons = await page.$$('button');
-    for (const b of contButtons) {
-        const txt = await page.evaluate(el => el.textContent, b);
-        if (txt && txt.includes('Continue')) {
-            await b.click();
-            await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1500)));
-            break;
-        }
-    }
-
-    const outSlide2 = path.join(artifactDir, `ch8_l3_slide2_units.png`);
-    await page.screenshot({ path: outSlide2 });
-    console.log(`Saved Lesson 3 Slide 2 snapshot to: ${outSlide2}`);
 
     await browser.close();
+    console.log("All Chapter 9 visual snapshots captured successfully!");
 }
 
 main().catch(console.error).finally(() => prisma.$disconnect());

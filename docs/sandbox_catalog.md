@@ -137,6 +137,19 @@ The following highly illustrative static SVGs are used as visual centerpieces fo
 - `/assets/images/ch4/ch4_l3_s1_whiteboard.svg` - A person exhaustedly writing a long paragraph on a whiteboard.
 - `/assets/images/ch4/ch4_l3_s2_fx.svg` - The formal $f(x)$ notation visualized as a machine.
 
+### Chapter 8 & 9: Graphing & The Coordinate Plane
+- `getL1S1Config`: City Map visual with Town Square star and animated vector path (3 East, 2 North).
+- `getL1S2Config`: Origin $(0, 0)$ reference badge overlaid on Cartesian grid lines.
+- `getL1S3Config`: High-contrast Blue X-Axis and Green Y-Axis meeting at Origin.
+- `getL2S1Config`: Step-by-step ordered pair walking path $(3, 4)$ leading to treasure chest.
+- `getL2S2Config`: 4-quadrant coordinate plane with interactive marker sliders to find hidden key at $(-2, -3)$.
+- `getL3S1Config`: Graphing line rule $Y = X$ with sequential point plotting buttons.
+- `getL3S2Config`: Interactive train runner gliding along line $Y = X$ with real-time coordinate badge.
+- `getL4S1Config`: Rise over Run stair-step building animation with slope $= 2$.
+- `getL4S2Config`: Slope steepness slider ($0$ to $4$) with dynamic hiker posture (flat 🚶, normal 🏃, climb 🧗) and Right Triangle highlight.
+- `getL5S1Config`: Parallel lines race track with CSS cubic-bezier animated runners on $Y = X + 3$ and $Y = X$.
+- `getL5S2Config`: Vertical translation slider shifting Red line Y-intercept up and down.
+
 ---
 
 ## Maintenance Rules
