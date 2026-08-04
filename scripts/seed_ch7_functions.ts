@@ -193,9 +193,6 @@ function getLesson5Config(slideIndex: number, text: string) {
 // ----------------------------------------------------
 // Lesson 6: Composite Functions g(f(x))
 // ----------------------------------------------------
-// ----------------------------------------------------
-// Lesson 6: Composite Functions g(f(x))
-// ----------------------------------------------------
 function getLesson6Config(slideIndex: number, text: string) {
     return {
         schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
@@ -300,9 +297,6 @@ function getLesson6Config(slideIndex: number, text: string) {
     };
 }
 
-// ----------------------------------------------------
-// Lesson 7: Inverse Functions f⁻¹(x)
-// ----------------------------------------------------
 // ----------------------------------------------------
 // Lesson 7: Inverse Functions f⁻¹(x)
 // ----------------------------------------------------
