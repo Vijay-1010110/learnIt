@@ -10,24 +10,25 @@ function getLesson1Config(slideIndex: number, text: string) {
         schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
         objects: [
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
-            { id: "machine", assetType: "raw_svg", baseX: 400, baseY: 200, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "status_msg", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Vending Machine: Input 'A1' ➔ Predictable Output</text>` } },
+            { id: "machine", assetType: "raw_svg", baseX: 400, baseY: 230, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- Vending Machine Body -->
-                <rect x="-180" y="-160" width="360" height="320" rx="16" fill="#1e293b" stroke="#3b82f6" stroke-width="4"/>
+                <rect x="-180" y="-160" width="360" height="300" rx="16" fill="#1e293b" stroke="#3b82f6" stroke-width="4"/>
                 <!-- Glass Window -->
-                <rect x="-150" y="-130" width="220" height="200" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                <rect x="-150" y="-130" width="220" height="180" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2"/>
                 
                 <!-- Shelf A1 (Chocolate) -->
-                <line x1="-150" y1="-30" x2="70" y2="-30" stroke="#475569" stroke-width="3"/>
-                <rect x="-120" y="-80" width="70" height="40" rx="4" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
-                <text x="-85" y="-55" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">CHOC (A1)</text>
+                <line x1="-150" y1="-40" x2="70" y2="-40" stroke="#475569" stroke-width="3"/>
+                <rect x="-120" y="-90" width="70" height="40" rx="4" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
+                <text x="-85" y="-65" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">CHOC (A1)</text>
                 
                 <!-- Shelf A2 (Apple) -->
-                <rect x="-30" y="-80" width="70" height="40" rx="4" fill="#dc2626" stroke="#ef4444" stroke-width="2"/>
-                <text x="5" y="-55" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">APPLE (A2)</text>
+                <rect x="-30" y="-90" width="70" height="40" rx="4" fill="#dc2626" stroke="#ef4444" stroke-width="2"/>
+                <text x="5" y="-65" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">APPLE (A2)</text>
 
                 <!-- Control Panel -->
-                <rect x="90" y="-130" width="70" height="200" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                <rect x="90" y="-130" width="70" height="180" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2"/>
                 <rect x="100" y="-110" width="50" height="30" rx="4" fill="#3b82f6"/>
                 <text x="125" y="-90" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">A1</text>
                 
@@ -36,15 +37,14 @@ function getLesson1Config(slideIndex: number, text: string) {
                 <text x="125" y="-40" font-size="10" fill="#94a3b8" text-anchor="middle">COIN</text>
 
                 <!-- Dispenser Bin -->
-                <rect x="-150" y="90" width="220" height="50" rx="6" fill="#0f172a" stroke="#475569" stroke-width="2"/>
-                <text x="-40" y="120" font-size="12" fill="#64748b" text-anchor="middle">Delivery Bin</text>
+                <rect x="-150" y="70" width="220" height="50" rx="6" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+                <text x="-40" y="100" font-size="12" fill="#64748b" text-anchor="middle">Delivery Bin</text>
             </g>` } },
-            { id: "chocolate_dispensed", assetType: "raw_svg", baseX: 360, baseY: 310, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "chocolate_dispensed", assetType: "raw_svg", baseX: 360, baseY: 330, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <rect x="-50" y="-20" width="100" height="40" rx="6" fill="#78350f" stroke="#f59e0b" stroke-width="3"/>
                 <text x="0" y="5" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">🍫 Chocolate</text>
-            </g>` }, bindings: [{ property: "opacity", expression: "(state == 2) * 1" }] },
-            { id: "status_msg", assetType: "raw_svg", baseX: 400, baseY: 50, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="18" font-weight="bold" fill="#60a5fa" text-anchor="middle">Vending Machine Ready: Input 'A1' ➔ Predictable Output</text>` } }
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 2) * 1" }] }
         ],
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
         tools: [
@@ -317,7 +317,7 @@ function getLesson8Config(slideIndex: number, text: string) {
 const slideContentsEn = [
     // Lesson 1
     [
-        "Have you ever wondered how a vending machine always knows exactly what to give you when you press a specific button?\n\nThink of a **function** like a predictable machine. You provide an input, the machine executes its job, and it produces a specific output.\n\n$$\n\\text{Input (Button A1)} \\implies \\text{Output (Chocolate Bar)}\n$$\n\nClick **Insert Coin & Press A1** below to test the machine!"
+        "Have you ever wondered how a vending machine always knows exactly what to give you when you press a specific button?\n\nThink of a **function** like a predictable machine. You provide an input, the machine executes its job, and it produces a specific output.\n\n$$\n\\text{Input (A1)} \\implies \\text{Output (Chocolate)}\n$$\n\nClick **Insert Coin & Press A1** below to test the machine!"
     ],
     // Lesson 2
     [
@@ -352,7 +352,7 @@ const slideContentsEn = [
 const slideContentsHi = [
     // Lesson 1
     [
-        "क्या आपने कभी सोचा है कि जब आप एक विशेष बटन दबाते हैं तो वेंडिंग मशीन (vending machine) को हमेशा कैसे पता होता है कि आपको क्या देना है?\n\nएक **फलन (Function)** को एक अनुमानित (predictable) मशीन की तरह सोचें। आप एक इनपुट (Input) देते हैं, मशीन अपना काम करती है, और एक विशिष्ट आउटपुट (Output) देती है।\n\n$$\n\\text{इनपुट (Button A1)} \\implies \\text{आउटपुट (चॉकलेट बार)}\n$$\n\nमशीन का परीक्षण करने के लिए नीचे **Insert Coin & Press A1** पर क्लिक करें!"
+        "क्या आपने कभी सोचा है कि जब आप एक विशेष बटन दबाते हैं तो वेंडिंग मशीन (vending machine) को हमेशा कैसे पता होता है कि आपको क्या देना है?\n\nएक **फलन (Function)** को एक अनुमानित (predictable) मशीन की तरह सोचें। आप एक इनपुट (Input) देते हैं, मशीन अपना काम करती है, और एक विशिष्ट आउटपुट (Output) देती है।\n\n$$\n\\text{Input (A1)} \\implies \\text{Output (चॉकलेट)}\n$$\n\nमशीन का परीक्षण करने के लिए नीचे **Insert Coin & Press A1** पर क्लिक करें!"
     ],
     // Lesson 2
     [
