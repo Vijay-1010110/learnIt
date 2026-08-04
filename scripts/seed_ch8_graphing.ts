@@ -1,0 +1,633 @@
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
+// ----------------------------------------------------
+// Lesson 1: The Grid (Cartesian Plane)
+// ----------------------------------------------------
+function getL1S1Config() {
+    return {
+        schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
+        objects: [
+            { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">City Map: Locating Positions with Reference Points</text>` } },
+            
+            // City Map (Buildings & Roads)
+            { id: "city_map", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <!-- City Roads -->
+                <rect x="-350" y="-120" width="700" height="240" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                <line x1="-350" y1="0" x2="350" y2="0" stroke="#475569" stroke-width="28"/>
+                <line x1="0" y1="-120" x2="0" y2="120" stroke="#475569" stroke-width="28"/>
+                
+                <!-- Buildings -->
+                <rect x="-280" y="-95" width="100" height="70" rx="6" fill="#334155" stroke="#475569" stroke-width="2"/>
+                <text x="-230" y="-55" font-size="12" fill="#94a3b8" text-anchor="middle">🏬 Library</text>
+                
+                <rect x="180" y="-95" width="100" height="70" rx="6" fill="#334155" stroke="#475569" stroke-width="2"/>
+                <text x="230" y="-55" font-size="12" fill="#94a3b8" text-anchor="middle">🏫 School</text>
+
+                <rect x="-280" y="25" width="100" height="70" rx="6" fill="#334155" stroke="#475569" stroke-width="2"/>
+                <text x="-230" y="65" font-size="12" fill="#94a3b8" text-anchor="middle">🏥 Hospital</text>
+
+                <!-- Coffee Shop Target (3 East, 2 North relative) -->
+                <rect x="150" y="-100" width="90" height="60" rx="8" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
+                <text x="195" y="-65" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">☕ Coffee Shop</text>
+            </g>` } },
+
+            // Town Square Central Star (State 2 & 3)
+            { id: "town_square", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <circle cx="0" cy="0" r="22" fill="rgba(245, 158, 11, 0.2)" stroke="#f59e0b" stroke-width="2"/>
+                <text x="0" y="6" font-size="20" fill="#f59e0b" text-anchor="middle">⭐</text>
+                <rect x="-60" y="26" width="120" height="22" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="0" y="41" font-size="11" font-weight="bold" fill="#f59e0b" text-anchor="middle">Town Square (Center)</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state >= 2) * 1" }] },
+
+            // Path to Coffee Shop (State 3)
+            { id: "path_nav", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <!-- Dashed Line East 150px then North 70px -->
+                <path d="M 0 0 L 195 0 L 195 -70" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="6,4"/>
+                <circle cx="195" cy="-70" r="8" fill="#10b981"/>
+                <rect x="25" y="-20" width="140" height="20" rx="4" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+                <text x="95" y="-6" font-size="11" font-weight="bold" fill="#34d399" text-anchor="middle">3 Blocks East ➔ 2 North</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 3) * 1" }] }
+        ],
+        variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
+        tools: [
+            { id: "btn1", type: "BUTTON", label: "Show Town Square", processingExpr: "state = 15", delayMs: 800, actionExpr: "state = 2", visibleWhen: "state == 1" },
+            { id: "btn2", type: "BUTTON", label: "Walk 3 East, 2 North", processingExpr: "state = 25", delayMs: 800, actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" },
+            { id: "btn_reset", type: "BUTTON", label: "Reset Map", actionExpr: "state = 1", visibleWhen: "state == 3" }
+        ]
+    };
+}
+
+function getL1S2Config() {
+    return {
+        schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
+        objects: [
+            { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">The Origin (0,0) & The Grid</text>` } },
+            
+            // City background with star at center
+            { id: "city_base", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <rect x="-350" y="-120" width="700" height="240" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                <circle cx="0" cy="0" r="18" fill="#f59e0b"/>
+                <text x="0" y="6" font-size="16" fill="#0f172a" text-anchor="middle">⭐</text>
+                <rect x="-65" y="24" width="130" height="22" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="0" y="39" font-size="11" font-weight="bold" fill="#f59e0b" text-anchor="middle">Origin (0,0)</text>
+            </g>` } },
+
+            // Grid Overlay (State 2)
+            { id: "grid_lines", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g stroke="#38bdf8" stroke-width="1" opacity="0.6">
+                <line x1="-350" y1="-80" x2="350" y2="-80" stroke-dasharray="4,4"/>
+                <line x1="-350" y1="-40" x2="350" y2="-40" stroke-dasharray="4,4"/>
+                <line x1="-350" y1="40" x2="350" y2="40" stroke-dasharray="4,4"/>
+                <line x1="-350" y1="80" x2="350" y2="80" stroke-dasharray="4,4"/>
+                
+                <line x1="-240" y1="-120" x2="-240" y2="120" stroke-dasharray="4,4"/>
+                <line x1="-120" y1="-120" x2="-120" y2="120" stroke-dasharray="4,4"/>
+                <line x1="120" y1="-120" x2="120" y2="120" stroke-dasharray="4,4"/>
+                <line x1="240" y1="-120" x2="240" y2="120" stroke-dasharray="4,4"/>
+
+                <!-- Main Axes Highlighted -->
+                <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
+                <line x1="0" y1="-120" x2="0" y2="120" stroke="#10b981" stroke-width="3"/>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 2) * 1" }] }
+        ],
+        variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
+        tools: [
+            { id: "btn1", type: "BUTTON", label: "Draw Grid", processingExpr: "state = 15", delayMs: 1000, actionExpr: "state = 2; _completed = true", visibleWhen: "state == 1" }
+        ]
+    };
+}
+
+function getL1S3Config() {
+    return {
+        schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
+        objects: [
+            { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">The Coordinate Axes: X-axis & Y-axis</text>` } },
+            
+            { id: "axes_grid", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <!-- Grid Lines -->
+                <g stroke="#334155" stroke-width="1" stroke-dasharray="4,4">
+                    <line x1="-350" y1="-80" x2="350" y2="-80"/>
+                    <line x1="-350" y1="-40" x2="350" y2="-40"/>
+                    <line x1="-350" y1="40" x2="350" y2="40"/>
+                    <line x1="-350" y1="80" x2="350" y2="80"/>
+                    <line x1="-240" y1="-120" x2="-240" y2="120"/>
+                    <line x1="-120" y1="-120" x2="-120" y2="120"/>
+                    <line x1="120" y1="-120" x2="120" y2="120"/>
+                    <line x1="240" y1="-120" x2="240" y2="120"/>
+                </g>
+
+                <!-- X-Axis (Blue) -->
+                <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="5"/>
+                <polygon points="350,-6 362,0 350,6" fill="#3b82f6"/>
+                <polygon points="-350,-6 -362,0 -350,6" fill="#3b82f6"/>
+                <rect x="250" y="-32" width="100" height="24" rx="6" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+                <text x="300" y="-16" font-size="12" font-weight="bold" fill="#60a5fa" text-anchor="middle">X-axis (Horizontal)</text>
+
+                <!-- Y-Axis (Green) -->
+                <line x1="0" y1="-120" x2="0" y2="120" stroke="#10b981" stroke-width="5"/>
+                <polygon points="-6,-120 0,-132 6,-120" fill="#10b981"/>
+                <polygon points="-6,120 0,132 6,120" fill="#10b981"/>
+                <rect x="15" y="-120" width="100" height="24" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+                <text x="65" y="-104" font-size="12" font-weight="bold" fill="#34d399" text-anchor="middle">Y-axis (Vertical)</text>
+
+                <!-- Origin Center -->
+                <circle cx="0" cy="0" r="8" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+                <text x="-15" y="22" font-size="13" font-weight="bold" fill="#f59e0b">Origin (0,0)</text>
+            </g>` } }
+        ],
+        variables: [ { id: "state", value: 1 }, { id: "_completed", value: true } ],
+        tools: []
+    };
+}
+
+// ----------------------------------------------------
+// Lesson 2: Plotting Points (X and Y)
+// ----------------------------------------------------
+function getL2S1Config() {
+    return {
+        schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
+        objects: [
+            { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Plotting Ordered Pairs: Address (3, 4)</text>` } },
+            
+            // Grid background
+            { id: "grid_base", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <!-- Axes -->
+                <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
+                <line x1="0" y1="-140" x2="0" y2="120" stroke="#10b981" stroke-width="3"/>
+                <circle cx="0" cy="0" r="6" fill="#f59e0b"/>
+                <text x="-15" y="20" font-size="12" fill="#94a3b8">Origin (0,0)</text>
+
+                <!-- Ticks on X (3 units right = 120px) -->
+                <line x1="120" y1="-6" x2="120" y2="6" stroke="#3b82f6" stroke-width="3"/>
+                <text x="120" y="24" font-size="14" font-weight="bold" fill="#60a5fa" text-anchor="middle">X = 3</text>
+
+                <!-- Ticks on Y (4 units up = 120px) -->
+                <line x1="-6" y1="-120" x2="6" y2="-120" stroke="#10b981" stroke-width="3"/>
+                <text x="-35" y="-115" font-size="14" font-weight="bold" fill="#34d399" text-anchor="middle">Y = 4</text>
+            </g>` } },
+
+            // Walk Path (State 2 & 3)
+            { id: "walk_path", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <!-- 3 steps Right -->
+                <path d="M 0 0 L 120 0" stroke="#60a5fa" stroke-width="4" stroke-dasharray="6,4"/>
+                <text x="60" y="-10" font-size="12" font-weight="bold" fill="#60a5fa" text-anchor="middle">1. Walk 3 Right</text>
+                
+                <!-- 4 steps Up -->
+                <path d="M 120 0 L 120 -120" stroke="#34d399" stroke-width="4" stroke-dasharray="6,4"/>
+                <text x="180" y="-60" font-size="12" font-weight="bold" fill="#34d399" text-anchor="middle">2. Walk 4 Up</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state >= 2) * 1" }] },
+
+            // Treasure Chest at (3, 4) (State 3)
+            { id: "treasure_chest", assetType: "raw_svg", baseX: 520, baseY: 100, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <circle cx="0" cy="0" r="22" fill="rgba(245, 158, 11, 0.25)" stroke="#f59e0b" stroke-width="2"/>
+                <rect x="-18" y="-14" width="36" height="28" rx="4" fill="#b45309" stroke="#f59e0b" stroke-width="2"/>
+                <rect x="-20" y="-18" width="40" height="10" rx="3" fill="#d97706"/>
+                <circle cx="0" cy="0" r="4" fill="#fef3c7"/>
+                <rect x="-65" y="24" width="130" height="22" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="0" y="39" font-size="11" font-weight="bold" fill="#f59e0b" text-anchor="middle">🏴‍☠️ Treasure at (3, 4)!</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 3) * 1" }] }
+        ],
+        variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
+        tools: [
+            { id: "btn1", type: "BUTTON", label: "Next: Walk to (3, 4)", processingExpr: "state = 15", delayMs: 1000, actionExpr: "state = 2", visibleWhen: "state == 1" },
+            { id: "btn2", type: "BUTTON", label: "Open Treasure Chest", actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
+        ]
+    };
+}
+
+function getL2S2Config() {
+    return {
+        schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
+        objects: [
+            { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Negative Coordinates: Find the Key at (-2, -3)</text>` } },
+            
+            // Full 4-Quadrant Grid
+            { id: "grid_4quad", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <!-- Axes -->
+                <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
+                <line x1="0" y1="-120" x2="0" y2="120" stroke="#10b981" stroke-width="3"/>
+                <circle cx="0" cy="0" r="5" fill="#f59e0b"/>
+
+                <!-- Target marker ring at (-2, -3) = (-80, 90) -->
+                <circle cx="-80" cy="90" r="16" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,4"/>
+                <text x="-80" y="122" font-size="11" font-weight="bold" fill="#fca5a5" text-anchor="middle">Target (-2, -3)</text>
+            </g>` } },
+
+            // Marker position feedback
+            { id: "user_marker", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"><circle cx="0" cy="0" r="10" fill="#38bdf8" stroke="#fff" stroke-width="2"/></g>` }, bindings: [{ property: "customProps.svgContent", expression: "'<g font-family=\"sans-serif\"><circle cx=\"' + (x * 40) + '\" cy=\"' + (-y * 30) + '\" r=\"12\" fill=\"' + (x == -2 && y == -3 ? '#10b981' : '#38bdf8') + '\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"' + (x * 40) + '\" y=\"' + (-y * 30 - 18) + '\" font-size=\"13\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">(' + x + ', ' + y + ')</text></g>'" }] },
+
+            // Revealed Key Success Badge
+            { id: "key_revealed", assetType: "raw_svg", baseX: 320, baseY: 300, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <rect x="-100" y="-18" width="200" height="36" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                <text x="0" y="5" font-size="13" font-weight="bold" fill="#34d399" text-anchor="middle">🔑 Found Key at (-2, -3)!</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(x == -2 && y == -3) * 1" }] }
+        ],
+        variables: [ { id: "x", value: 0 }, { id: "y", value: 0 }, { id: "_completed", value: false } ],
+        tools: [
+            { id: "slider_x", type: "SLIDER", targetVariableId: "x", label: "X Position (Left / Right)", min: -5, max: 5, step: 1, defaultValue: 0, actionExpr: "x = _val; _completed = (x == -2 && y == -3) ? true : _completed" },
+            { id: "slider_y", type: "SLIDER", targetVariableId: "y", label: "Y Position (Down / Up)", min: -5, max: 5, step: 1, defaultValue: 0, actionExpr: "y = _val; _completed = (x == -2 && y == -3) ? true : _completed" }
+        ]
+    };
+}
+
+// ----------------------------------------------------
+// Lesson 3: Graphing a Line
+// ----------------------------------------------------
+function getL3S1Config() {
+    return {
+        schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
+        objects: [
+            { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Graphing the Line Rule: Y = X</text>` } },
+            
+            { id: "grid_line_scene", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <!-- Axes -->
+                <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
+                <line x1="0" y1="-140" x2="0" y2="120" stroke="#10b981" stroke-width="3"/>
+                <circle cx="0" cy="0" r="5" fill="#f59e0b"/>
+            </g>` } },
+
+            // Point (1, 1) (State 2+)
+            { id: "pt1", assetType: "raw_svg", baseX: 440, baseY: 180, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <circle cx="0" cy="0" r="7" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
+                <text x="12" y="4" font-size="12" font-weight="bold" fill="#60a5fa">(1, 1)</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state >= 2) * 1" }] },
+
+            // Points (2, 2) and (3, 3) (State 3+)
+            { id: "pts23", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <circle cx="80" cy="-80" r="7" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
+                <text x="92" y="-76" font-size="12" font-weight="bold" fill="#60a5fa">(2, 2)</text>
+
+                <circle cx="120" cy="-120" r="7" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
+                <text x="132" y="-116" font-size="12" font-weight="bold" fill="#60a5fa">(3, 3)</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state >= 3) * 1" }] },
+
+            // Drawn Line (State 4)
+            { id: "drawn_line", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <line x1="-120" y1="120" x2="150" y2="-150" stroke="#34d399" stroke-width="4"/>
+                <rect x="50" y="-170" width="100" height="24" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+                <text x="100" y="-154" font-size="12" font-weight="bold" fill="#34d399" text-anchor="middle">Line Y = X</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 4) * 1" }] }
+        ],
+        variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
+        tools: [
+            { id: "btn1", type: "BUTTON", label: "Plot Point (1, 1)", actionExpr: "state = 2", visibleWhen: "state == 1" },
+            { id: "btn2", type: "BUTTON", label: "Plot (2, 2) & (3, 3)", actionExpr: "state = 3", visibleWhen: "state == 2" },
+            { id: "btn3", type: "BUTTON", label: "Draw Continuous Line", actionExpr: "state = 4; _completed = true", visibleWhen: "state == 3" }
+        ]
+    };
+}
+
+function getL3S2Config() {
+    return {
+        schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
+        objects: [
+            { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Infinite Points: Train Moving Along Line Y = X</text>` } },
+            
+            { id: "line_track", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <!-- Axes -->
+                <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
+                <line x1="0" y1="-120" x2="0" y2="120" stroke="#10b981" stroke-width="3"/>
+                <!-- Line Y = X -->
+                <line x1="-150" y1="150" x2="150" y2="-150" stroke="#475569" stroke-width="6"/>
+                <line x1="-150" y1="150" x2="150" y2="-150" stroke="#34d399" stroke-width="3" stroke-dasharray="8,4"/>
+            </g>` } },
+
+            // Train position on line
+            { id: "train_obj", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"><circle cx="0" cy="0" r="12" fill="#f59e0b"/></g>` }, bindings: [{ property: "customProps.svgContent", expression: "'<g font-family=\"sans-serif\"><rect x=\"' + (pos * 30 - 18) + '\" y=\"' + (-pos * 30 - 12) + '\" width=\"36\" height=\"24\" rx=\"6\" fill=\"#f59e0b\" stroke=\"#78350f\" stroke-width=\"2\"/><text x=\"' + (pos * 30) + '\" y=\"' + (-pos * 30 + 4) + '\" font-size=\"14\" text-anchor=\"middle\">🚂</text><rect x=\"' + (pos * 30 - 50) + '\" y=\"' + (-pos * 30 - 36) + '\" width=\"100\" height=\"20\" rx=\"4\" fill=\"#0f172a\" stroke=\"#f59e0b\" stroke-width=\"1.5\"/><text x=\"' + (pos * 30) + '\" y=\"' + (-pos * 30 - 22) + '\" font-size=\"11\" font-weight=\"bold\" fill=\"#f59e0b\" text-anchor=\"middle\">Pos: (' + pos + ', ' + pos + ')</text></g>'" }] }
+        ],
+        variables: [ { id: "pos", value: 0 }, { id: "_completed", value: false } ],
+        tools: [
+            { id: "slider", type: "SLIDER", targetVariableId: "pos", label: "Move Train Along Track", min: -4, max: 4, step: 1, defaultValue: 0, actionExpr: "pos = _val; _completed = (pos >= 3) ? true : _completed" }
+        ]
+    };
+}
+
+// ----------------------------------------------------
+// Lesson 4: Slope (Steepness)
+// ----------------------------------------------------
+function getL4S1Config() {
+    return {
+        schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
+        objects: [
+            { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Slope: Measuring Steepness (Rise over Run)</text>` } },
+            
+            // Comparison graphs (State 1)
+            { id: "state1_comp", assetType: "raw_svg", baseX: 400, baseY: 200, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <!-- Flat Line Left -->
+                <rect x="-300" y="-70" width="220" height="140" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                <line x1="-280" y1="30" x2="-100" y2="10" stroke="#38bdf8" stroke-width="4"/>
+                <text x="-190" y="-40" font-size="14" font-weight="bold" fill="#38bdf8" text-anchor="middle">Flat Slope (Gentle)</text>
+
+                <!-- Steep Line Right -->
+                <rect x="80" y="-70" width="220" height="140" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                <line x1="120" y1="50" x2="260" y2="-50" stroke="#ef4444" stroke-width="4"/>
+                <text x="190" y="-40" font-size="14" font-weight="bold" fill="#fca5a5" text-anchor="middle">Steep Slope (High Effort)</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 1) * 1" }] },
+
+            // Rise over Run concept (State 2)
+            { id: "state2_formula", assetType: "raw_svg", baseX: 400, baseY: 200, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <rect x="-180" y="-70" width="360" height="140" rx="14" fill="#1e293b" stroke="#3b82f6" stroke-width="3"/>
+                <text x="0" y="-25" font-size="22" font-weight="bold" fill="#60a5fa" text-anchor="middle">Slope = Rise / Run</text>
+                <text x="0" y="15" font-size="14" fill="#cbd5e1" text-anchor="middle">Rise = Vertical Change (Up)</text>
+                <text x="0" y="40" font-size="14" fill="#cbd5e1" text-anchor="middle">Run = Horizontal Change (Right)</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 2) * 1" }] },
+
+            // Build Stairs Animation (State 3)
+            { id: "state3_stairs", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <!-- Grid Axes -->
+                <line x1="-300" y1="80" x2="300" y2="80" stroke="#475569" stroke-width="3"/>
+                <line x1="-200" y1="-140" x2="-200" y2="100" stroke="#475569" stroke-width="3"/>
+
+                <!-- Stair steps: Run 40px (1 unit), Rise 80px (2 units) -->
+                <path d="M -200 80 L -160 80 L -160 0 L -120 0 L -120 -80 L -80 -80" stroke="#f59e0b" stroke-width="3" fill="none"/>
+                <!-- Line through stair tips -->
+                <line x1="-200" y1="80" x2="-60" y2="-120" stroke="#10b981" stroke-width="4"/>
+
+                <!-- Labels -->
+                <rect x="-80" y="10" width="160" height="24" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+                <text x="0" y="26" font-size="12" font-weight="bold" fill="#34d399" text-anchor="middle">Slope = 2 / 1 = 2</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 3) * 1" }] }
+        ],
+        variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
+        tools: [
+            { id: "btn1", type: "BUTTON", label: "See Rise over Run", actionExpr: "state = 2", visibleWhen: "state == 1" },
+            { id: "btn2", type: "BUTTON", label: "Build Stairs (Rise 2 / Run 1)", processingExpr: "state = 15", delayMs: 1000, actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
+        ]
+    };
+}
+
+function getL4S2Config() {
+    return {
+        schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
+        objects: [
+            { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Interactive Hill Slope & Hiker Effort</text>` } },
+            
+            { id: "slope_scene", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"><line x1="-300" y1="80" x2="300" y2="80" stroke="#475569" stroke-width="3"/></g>` }, bindings: [{ property: "customProps.svgContent", expression: "'<g font-family=\"sans-serif\"><line x1=\"-300\" y1=\"80\" x2=\"300\" y2=\"80\" stroke=\"#475569\" stroke-width=\"3\"/><line x1=\"-200\" y1=\"80\" x2=\"200\" y2=\"' + (80 - slope * 50) + '\" stroke=\"' + (slope == 0 ? '#38bdf8' : slope >= 3 ? '#ef4444' : '#10b981') + '\" stroke-width=\"5\"/><text x=\"0\" y=\"' + (40 - slope * 25) + '\" font-size=\"24\" text-anchor=\"middle\">' + (slope == 0 ? '🚶' : slope >= 3 ? '🧗' : '🏃') + '</text><rect x=\"-70\" y=\"-110\" width=\"140\" height=\"24\" rx=\"6\" fill=\"#1e293b\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/><text x=\"0\" y=\"-94\" font-size=\"12\" font-weight=\"bold\" fill=\"#60a5fa\" text-anchor=\"middle\">Current Slope = ' + slope + '</text></g>'" }] }
+        ],
+        variables: [ { id: "slope", value: 1 }, { id: "_completed", value: false } ],
+        tools: [
+            { id: "slider", type: "SLIDER", targetVariableId: "slope", label: "Hill Slope (Steepness)", min: 0, max: 4, step: 1, defaultValue: 1, actionExpr: "slope = _val; _completed = (slope >= 3) ? true : _completed" }
+        ]
+    };
+}
+
+// ----------------------------------------------------
+// Lesson 5: The Y-Intercept (Starting Point)
+// ----------------------------------------------------
+function getL5S1Config() {
+    return {
+        schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
+        objects: [
+            { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Parallel Lines & Head Start</text>` } },
+            
+            { id: "race_track", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <!-- Axes -->
+                <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
+                <line x1="0" y1="-140" x2="0" y2="120" stroke="#10b981" stroke-width="3"/>
+
+                <!-- Blue Line (Y-Intercept = 3 ➔ -60px) -->
+                <line x1="-200" y1="140" x2="200" y2="-260" stroke="#3b82f6" stroke-width="4"/>
+                <circle cx="0" cy="-60" r="7" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
+                <text x="15" y="-55" font-size="12" font-weight="bold" fill="#60a5fa">Blue Start (0, 3)</text>
+
+                <!-- Red Line (Y-Intercept = 0) -->
+                <line x1="-200" y1="200" x2="200" y2="-200" stroke="#ef4444" stroke-width="4"/>
+                <circle cx="0" cy="0" r="7" fill="#fca5a5" stroke="#fff" stroke-width="2"/>
+                <text x="15" y="15" font-size="12" font-weight="bold" fill="#fca5a5">Red Start (0, 0)</text>
+            </g>` } },
+
+            // Runners (State 3)
+            { id: "runners", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <text x="100" y="-160" font-size="20">🏃‍♂️ (Blue Runner Ahead!)</text>
+                <text x="100" y="-100" font-size="20">🏃‍♀️ (Red Runner)</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 3) * 1" }] }
+        ],
+        variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
+        tools: [
+            { id: "btn1", type: "BUTTON", label: "Ready Runners", actionExpr: "state = 2", visibleWhen: "state == 1" },
+            { id: "btn2", type: "BUTTON", label: "Start Race!", processingExpr: "state = 15", delayMs: 1200, actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
+        ]
+    };
+}
+
+function getL5S2Config() {
+    return {
+        schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
+        objects: [
+            { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Shifting Y-Intercept (Vertical Translation)</text>` } },
+            
+            { id: "intercept_scene", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"><line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/><line x1="0" y1="-140" x2="0" y2="120" stroke="#10b981" stroke-width="3"/></g>` }, bindings: [{ property: "customProps.svgContent", expression: "'<g font-family=\"sans-serif\"><line x1=\"-350\" y1=\"0\" x2=\"350\" y2=\"0\" stroke=\"#3b82f6\" stroke-width=\"3\"/><line x1=\"0\" y1=\"-140\" x2=\"0\" y2=\"120\" stroke=\"#10b981\" stroke-width=\"3\"/><line x1=\"-200\" y1=\"' + (200 - headstart * 20) + '\" x2=\"200\" y2=\"' + (-200 - headstart * 20) + '\" stroke=\"#ef4444\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"' + (-headstart * 20) + '\" r=\"8\" fill=\"#f87171\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"15\" y=\"' + (-headstart * 20 - 12) + '\" width=\"130\" height=\"24\" rx=\"6\" fill=\"#1e293b\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"80\" y=\"' + (-headstart * 20 + 4) + '\" font-size=\"12\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">Y-Intercept (0, ' + headstart + ')</text></g>'" }] }
+        ],
+        variables: [ { id: "headstart", value: 0 }, { id: "_completed", value: false } ],
+        tools: [
+            { id: "slider", type: "SLIDER", targetVariableId: "headstart", label: "Red Runner Head Start (Y-Intercept)", min: -3, max: 5, step: 1, defaultValue: 0, actionExpr: "headstart = _val; _completed = (headstart >= 3) ? true : _completed" }
+        ]
+    };
+}
+
+// ----------------------------------------------------
+// Bilingual Slide Markdown Contents
+// ----------------------------------------------------
+const slideContentsEn = [
+    // Lesson 1 (3 slides)
+    [
+        "Imagine you need to tell a friend where you are in a large city. If you just say \"I am at the coffee shop,\" they might not know which one.\n\nHow do you describe a precise location?\n\nWe use reference points! Let's start at a central location we both know, like the town square.\n\nClick **Show Town Square** below to establish our starting point!",
+        "This idea of starting from a center point and moving in two directions (side-to-side, then up-and-down) is the foundation of graphing.\n\nIn mathematics, we call this center point the **Origin** ($0,0$). It is where our journey always begins.\n\n$$\n\\text{Origin} = (0, 0)\n$$\n\nClick **Draw Grid** below to see how mathematicians map the city!",
+        "Now the city looks like a grid!\n\nThe horizontal road passing through the origin is called the **X-axis**, and the vertical road is the **Y-axis**.\n\n$$\n\\text{Horizontal Road} \\implies \\text{X-axis}\n$$\n$$\n\\text{Vertical Road} \\implies \\text{Y-axis}\n$$\n\nObserve how the two axes meet right at the Origin!"
+    ],
+    // Lesson 2 (2 slides)
+    [
+        "Now that we have our grid, how do we write down an exact address? We use a pair of numbers called an **Ordered Pair**.\n\nWe always list the horizontal movement (along the X-axis) first, followed by the vertical movement (along the Y-axis):\n$$\n(X, Y) = (3, 4)\n$$\n\nClick **Next: Walk to (3, 4)** to follow the path to the treasure chest!",
+        "What if we want to go left or down? We use negative numbers!\n\n- Moving Left $\\implies$ Negative X\n- Moving Down $\\implies$ Negative Y\n\n$$\n\\text{Target Address} = (-2, -3)\n$$\n\nScrub the sliders below to drag the marker to $(-2, -3)$ and uncover the hidden key!"
+    ],
+    // Lesson 3 (2 slides)
+    [
+        "We know how to plot single points. But what happens if we plot a series of points that follow a specific rule?\n\nLet's test the rule: *\"The Y value is exactly equal to the X value.\"*\n$$\n Y = X \n$$\n\nClick the buttons below to plot points and discover the pattern they create!",
+        "A line isn't just three points; it is made up of **infinite points** that follow the rule — even the fractions between whole numbers!\n\n$$\n\\text{Line} = \\{ \\text{Infinite Points Following Rule } Y = X \\}\n$$\n\nScrub the slider below to move the train along our line and watch its coordinates update in real time!"
+    ],
+    // Lesson 4 (2 slides)
+    [
+        "Not all lines look the same. Some are flat, and some are very steep. Think about walking up a hill!\n\nThe steepness of a line is called its **Slope**. We measure it by comparing how far the line goes UP (the **Rise**) to how far it goes RIGHT (the **Run**):\n$$\n\\text{Slope} = \\frac{\\text{Rise}}{\\text{Run}}\n$$\n\nClick **Build Stairs** below to build a path with a slope of 2!"
+    ],
+    [
+        "Let's experiment with steepness!\n\n- Slope of 3 means the hill goes UP 3 steps for every 1 step forward.\n- Slope of 0 means the hill is completely flat!\n\n$$\n\\text{Slope } m = \\frac{\\Delta Y}{\\Delta X}\n$$\n\nScrub the Slope slider below to change the hill steepness and observe the hiker's effort!"
+    ],
+    // Lesson 5 (2 slides)
+    [
+        "We've seen how the slope changes the steepness of a line. But what if two lines have the exact same steepness?\n\nImagine two runners running at the exact same speed:\n$$\n\\text{Same Slope} \\implies \\text{Parallel Lines}\n$$\n\nClick **Ready Runners** then **Start Race!** to see why the blue runner stays ahead!",
+        "The blue runner is ahead because they got a **head start**! They started their race at 3 on the Y-axis instead of 0.\n\nThe point where a line crosses the vertical Y-axis is called the **Y-Intercept**. It's the starting position when $X = 0$:\n$$\n\\text{Y-Intercept} = (0, Y_{\\text{start}})\n$$\n\nScrub the slider below to give the red runner a different head start and shift the line vertically!"
+    ]
+];
+
+const slideContentsHi = [
+    // Lesson 1 (3 slides)
+    [
+        "कल्पना करें कि आपको किसी दोस्त को बताना है कि आप एक बड़े शहर में कहाँ हैं। यदि आप सिर्फ यह कहते हैं कि \"मैं कॉफी शॉप पर हूँ,\" तो शायद उन्हें पता न चले कि कौन सी वाली।\n\nआप एक सटीक लोकेशन (precise location) कैसे बताएंगे?\n\nहम रेफ़रेंस पॉइंट्स (reference points) का उपयोग करते हैं! आइए एक ऐसी केंद्रीय जगह से शुरू करें जिसे हम दोनों जानते हैं, जैसे कि टाउन स्क्वायर।\n\nहमारा शुरुआती बिंदु तय करने के लिए नीचे **Show Town Square** पर क्लिक करें!",
+        "एक केंद्र बिंदु से शुरू करने और दो दिशाओं (दाएं-बाएं, फिर ऊपर-नीचे) में चलने का यह विचार ग्राफिंग (graphing) की नींव है।\n\nगणित में, हम इस केंद्र बिंदु को **मूल बिंदु (Origin)** ($0,0$) कहते हैं। यहीं से हमारी यात्रा हमेशा शुरू होती है।\n\n$$\n\\text{Origin (मूल बिंदु)} = (0, 0)\n$$\n\nगणितज्ञ शहर का मैप कैसे बनाते हैं, यह देखने के लिए नीचे **Draw Grid** पर क्लिक करें!",
+        "अब शहर एक ग्रिड (grid) जैसा दिखता है!\n\nमूल बिंदु से गुजरने वाली हॉरिजॉन्टल (horizontal) सड़क को **एक्स-अक्ष (X-axis)** कहा जाता है, और वर्टिकल (vertical) सड़क को **वाई-अक्ष (Y-axis)** कहा जाता है।\n\n$$\n\\text{Horizontal Line} \\implies \\text{X-axis}\n$$\n$$\n\\text{Vertical Line} \\implies \\text{Y-axis}\n$$\n\nध्यान दें कि दोनों अक्ष मूल बिंदु (Origin) पर एक दूसरे से मिलते हैं!"
+    ],
+    // Lesson 2 (2 slides)
+    [
+        "अब जब हमारे पास ग्रिड है, तो हम एक सटीक एड्रेस (address) कैसे लिखते हैं? हम नंबरों के एक जोड़े का उपयोग करते हैं जिसे **Ordered Pair** कहा जाता है।\n\nहम हमेशा पहले हॉरिजॉन्टल मूवमेंट (एक्स-अक्ष के साथ) लिखते हैं, उसके बाद वर्टिकल मूवमेंट (वाई-अक्ष के साथ):\n$$\n(X, Y) = (3, 4)\n$$\n\nखजाने के संदूक तक का रास्ता देखने के लिए **Next: Walk to (3, 4)** पर क्लिक करें!",
+        "क्या होगा यदि हम बाईं ओर या नीचे जाना चाहते हैं? हम नेगेटिव नंबरों (negative numbers) का उपयोग करते हैं!\n\n- बाईं ओर चलना $\\implies$ नेगेटिव X\n- नीचे जाना $\\implies$ नेगेटिव Y\n\n$$\n\\text{Target Address} = (-2, -3)\n$$\n\nमार्कर को $(-2, -3)$ पर ड्रैग करने और छिपी हुई चाबी खोजने के लिए नीचे दिए गए स्लाइडर को खिसकाएं!"
+    ],
+    // Lesson 3 (2 slides)
+    [
+        "हम सिंगल पॉइंट्स को प्लॉट करना जानते हैं। लेकिन क्या होगा यदि हम कई पॉइंट्स प्लॉट करें जो एक विशेष नियम (rule) का पालन करते हैं?\n\nआइए इस नियम को आज़माएँ: *\"Y की वैल्यू X की वैल्यू के बिल्कुल बराबर है।\"*\n$$\n Y = X \n$$\n\nपॉइंट्स प्लॉट करने और उनके द्वारा बनाए गए पैटर्न की खोज के लिए नीचे दिए गए बटनों पर क्लिक करें!",
+        "एक रेखा सिर्फ तीन पॉइंट्स नहीं होती; यह **अनंत (infinite) पॉइंट्स** से बनी होती है जो नियम का पालन करते हैं — यहाँ तक कि पूर्ण संख्याओं के बीच के भिन्न (fractions) भी!\n\n$$\n\\text{Line} = \\{ \\text{अनंत पॉइंट्स जो नियम } Y = X \\text{ का पालन करते हैं} \\}\n$$\n\nहमारी रेखा पर ट्रेन को आगे बढ़ाने और इसके कोऑर्डिनेट्स को लाइव देखने के लिए स्लाइडर को खिसकाएं!"
+    ],
+    // Lesson 4 (2 slides)
+    [
+        "सभी रेखाएँ एक जैसी नहीं दिखतीं। कुछ सपाट (flat) होती हैं, और कुछ बहुत खड़ी (steep) होती हैं। किसी पहाड़ी पर चढ़ने के बारे में सोचें!\n\nएक रेखा के खड़ीपन को उसका **ढलान (Slope)** कहा जाता है। हम इसे यह तुलना करके मापते हैं कि रेखा कितनी ऊपर (**Rise**) जाती है और कितनी दाईं ओर (**Run**) जाती है:\n$$\n\\text{Slope (ढलान)} = \\frac{\\text{Rise}}{\\text{Run}}\n$$\n\n2 की ढलान वाला रास्ता बनाने के लिए नीचे **Build Stairs** पर क्लिक करें!"
+    ],
+    [
+        "चलिए खड़ीपन के साथ थोड़ा प्रयोग करते हैं!\n\n- 3 की ढलान का मतलब है कि पहाड़ी हर 1 कदम आगे बढ़ने पर 3 कदम ऊपर जाती है।\n- 0 की ढलान का मतलब है कि पहाड़ी पूरी तरह से सपाट है!\n\n$$\n\\text{Slope } m = \\frac{\\Delta Y}{\\Delta X}\n$$\n\nपहाड़ी की ढलान बदलने और हाइकर के प्रयास को देखने के लिए ढलान स्लाइडर को खिसकाएं!"
+    ],
+    // Lesson 5 (2 slides)
+    [
+        "हमने देखा है कि ढलान एक रेखा के खड़ीपन को कैसे बदलती है। लेकिन क्या होगा यदि दो रेखाओं की खड़ीपन बिल्कुल एक समान हो?\n\nकल्पना करें कि दो धावक (runners) बिल्कुल एक ही गति से दौड़ रहे हैं:\n$$\n\\text{समान ढलान} \\implies \\text{समानांतर रेखाएँ (Parallel Lines)}\n$$\n\nनीला धावक हमेशा आगे क्यों रहता है, यह देखने के लिए **Ready Runners** फिर **Start Race!** पर क्लिक करें!",
+        "नीला धावक इसलिए आगे है क्योंकि उसे दौड़ में पहले शुरुआत (**head start**) मिली थी! उन्होंने अपनी दौड़ Y-अक्ष पर 0 के बजाय 3 से शुरू की।\n\nवह बिंदु जहाँ एक रेखा वर्टिकल Y-अक्ष को काटती है, उसे **वाई-इंटरसेप्ट (Y-Intercept)** कहा जाता है। यह हमारी रेखा की शुरुआती पोज़िशन है जब $X = 0$ होता है:\n$$\n\\text{Y-Intercept} = (0, Y_{\\text{start}})\n$$\n\nलाल धावक को एक अलग हेड स्टार्ट देने और रेखा को ऊपर-नीचे खिसकाने के लिए स्लाइडर का उपयोग करें!"
+    ]
+];
+
+async function seed() {
+    console.log("Seeding Chapter 8: Graphing & The Coordinate Plane...");
+    const enCourse = await prisma.course.findFirst({ where: { title: "Mathematical Foundations" } });
+    const hiCourse = await prisma.course.findFirst({ where: { title: "गणितीय नींव (Mathematical Foundations)" } });
+
+    if (!enCourse || !hiCourse) {
+        console.error("Courses not found. Run previous seeds first.");
+        return;
+    }
+
+    const courses = [
+        { db: enCourse, isHindi: false },
+        { db: hiCourse, isHindi: true }
+    ];
+
+    for (const c of courses) {
+        const chapterTitle = c.isHindi ? "ग्राफिंग और निर्देशांक समतल (Graphing & The Coordinate Plane)" : "Graphing & The Coordinate Plane";
+        let chapter = await prisma.chapter.findFirst({ where: { title: chapterTitle, courseId: c.db.id } });
+        if (!chapter) {
+            chapter = await prisma.chapter.create({ data: { title: chapterTitle, courseId: c.db.id, order: 8 } });
+        }
+
+        const lessons = [
+            {
+                title: "The Grid (Cartesian Plane)",
+                hiTitle: "ग्रिड (The Cartesian Plane)",
+                slides: [
+                    { configGen: getL1S1Config, title: "City Map" },
+                    { configGen: getL1S2Config, title: "The Origin" },
+                    { configGen: getL1S3Config, title: "X and Y Axes" }
+                ]
+            },
+            {
+                title: "Plotting Points (X and Y)",
+                hiTitle: "पॉइंट्स प्लॉट करना (Plotting Points)",
+                slides: [
+                    { configGen: getL2S1Config, title: "Ordered Pairs" },
+                    { configGen: getL2S2Config, title: "Negative Coordinates" }
+                ]
+            },
+            {
+                title: "Graphing a Line",
+                hiTitle: "रेखा का ग्राफ बनाना (Graphing a Line)",
+                slides: [
+                    { configGen: getL3S1Config, title: "Line Rule Y = X" },
+                    { configGen: getL3S2Config, title: "Infinite Points Line" }
+                ]
+            },
+            {
+                title: "Slope (Steepness)",
+                hiTitle: "ढलान (Slope)",
+                slides: [
+                    { configGen: getL4S1Config, title: "Rise over Run" },
+                    { configGen: getL4S2Config, title: "Steepness Slider" }
+                ]
+            },
+            {
+                title: "The Y-Intercept (Starting Point)",
+                hiTitle: "वाई-इंटरसेप्ट (The Y-Intercept)",
+                slides: [
+                    { configGen: getL5S1Config, title: "Parallel Lines Race" },
+                    { configGen: getL5S2Config, title: "Y-Intercept Shift" }
+                ]
+            }
+        ];
+
+        for (let i = 0; i < lessons.length; i++) {
+            const lData = lessons[i];
+            const lTitle = c.isHindi ? lData.hiTitle : lData.title;
+            let lesson = await prisma.lesson.findFirst({ where: { title: lTitle, chapterId: chapter.id } });
+            if (!lesson) {
+                lesson = await prisma.lesson.create({ data: { title: lTitle, chapterId: chapter.id, order: i } });
+            }
+
+            for (let j = 0; j < lData.slides.length; j++) {
+                const sData = lData.slides[j];
+                const configStr = JSON.stringify(sData.configGen());
+                const slideContent = c.isHindi ? slideContentsHi[i][j] : slideContentsEn[i][j];
+
+                let slide = await prisma.slide.findFirst({ where: { lessonId: lesson.id, order: j } });
+                if (!slide) {
+                    await prisma.slide.create({
+                        data: {
+                            lessonId: lesson.id,
+                            order: j,
+                            title: c.isHindi ? `स्लाइड ${j + 1}` : `Slide ${j + 1}`,
+                            content: slideContent,
+                            sandboxConfigJson: configStr
+                        }
+                    });
+                } else {
+                    await prisma.slide.update({
+                        where: { id: slide.id },
+                        data: { content: slideContent, sandboxConfigJson: configStr }
+                    });
+                }
+            }
+        }
+    }
+    console.log("Chapter 8 seeded successfully.");
+}
+
+seed().catch(e => {
+    console.error(e);
+    process.exit(1);
+}).finally(async () => {
+    await prisma.$disconnect();
+});
