@@ -94,9 +94,9 @@ function getL1S1Config() {
         ],
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
         tools: [
-            { id: "btn1", type: "BUTTON", label: "Show Town Square", processingExpr: "state = 15", delayMs: 800, actionExpr: "state = 2", visibleWhen: "state == 1" },
-            { id: "btn2", type: "BUTTON", label: "Step 1: Walk 3 Blocks East ➔", processingExpr: "state = 25", delayMs: 1000, actionExpr: "state = 3", visibleWhen: "state == 2" },
-            { id: "btn3", type: "BUTTON", label: "Step 2: Turn & Walk 2 Blocks North ↑", processingExpr: "state = 35", delayMs: 1000, actionExpr: "state = 4; _completed = true", visibleWhen: "state == 3" },
+            { id: "btn1", type: "BUTTON", label: "Show Town Square", delayMs: 700, actionExpr: "state = 2", visibleWhen: "state == 1" },
+            { id: "btn2", type: "BUTTON", label: "Step 1: Walk 3 Blocks East ➔", delayMs: 800, actionExpr: "state = 3", visibleWhen: "state == 2" },
+            { id: "btn3", type: "BUTTON", label: "Step 2: Turn & Walk 2 Blocks North ↑", delayMs: 800, actionExpr: "state = 4; _completed = true", visibleWhen: "state == 3" },
             { id: "btn_reset", type: "BUTTON", label: "Reset Map", actionExpr: "state = 1", visibleWhen: "state == 4" }
         ]
     };
@@ -139,7 +139,7 @@ function getL1S2Config() {
         ],
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
         tools: [
-            { id: "btn1", type: "BUTTON", label: "Draw Grid", processingExpr: "state = 15", delayMs: 1000, actionExpr: "state = 2; _completed = true", visibleWhen: "state == 1" }
+            { id: "btn1", type: "BUTTON", label: "Draw Grid", delayMs: 800, actionExpr: "state = 2; _completed = true", visibleWhen: "state == 1" }
         ]
     };
 }
@@ -242,7 +242,7 @@ function getL2S1Config() {
         ],
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
         tools: [
-            { id: "btn1", type: "BUTTON", label: "Next: Walk to (3, 4)", processingExpr: "state = 15", delayMs: 1000, actionExpr: "state = 2", visibleWhen: "state == 1" },
+            { id: "btn1", type: "BUTTON", label: "Next: Walk to (3, 4)", delayMs: 1000, actionExpr: "state = 2", visibleWhen: "state == 1" },
             { id: "btn2", type: "BUTTON", label: "Open Treasure Chest", actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
         ]
     };
@@ -418,7 +418,7 @@ function getL4S1Config() {
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
         tools: [
             { id: "btn1", type: "BUTTON", label: "See Rise over Run", actionExpr: "state = 2", visibleWhen: "state == 1" },
-            { id: "btn2", type: "BUTTON", label: "Build Stairs (Rise 2 / Run 1)", processingExpr: "state = 15", delayMs: 1000, actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
+            { id: "btn2", type: "BUTTON", label: "Build Stairs (Rise 2 / Run 1)", delayMs: 800, actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
         ]
     };
 }
@@ -476,7 +476,7 @@ function getL5S1Config() {
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
         tools: [
             { id: "btn1", type: "BUTTON", label: "Ready Runners", actionExpr: "state = 2", visibleWhen: "state == 1" },
-            { id: "btn2", type: "BUTTON", label: "Start Race!", processingExpr: "state = 15", delayMs: 1200, actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
+            { id: "btn2", type: "BUTTON", label: "Start Race!", delayMs: 800, actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
         ]
     };
 }

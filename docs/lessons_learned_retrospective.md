@@ -64,4 +64,11 @@ Whenever a lesson or chapter is audited, fixed, or approved by the user, we log:
 
 ---
 
+### Entry 8 — [Sandbox Button Processing] State-Mutating `processingExpr` Unmounting Glitch
+- **Initial Flaw**: Mutating `state` inside `processingExpr` (e.g. `processingExpr: "state = 15"`) to trigger loading states immediately invalidated the button's `visibleWhen` rule (e.g. `visibleWhen: "state == 1"`), causing the active button to unmount abruptly for 1 second before the target state button mounted.
+- **Fix Applied**: Removed intermediate `state` assignments from `processingExpr` across all seed scripts. Relied on `delayMs: 800` to hold the button smoothly in its mounted `⚙️ Processing...` disabled state until `actionExpr` transitions state.
+- **Distilled Rule**: Never mutate `state` inside `processingExpr` when the button's visibility depends on `visibleWhen: "state == X"`. Use `delayMs` alone to display the disabled `⚙️ Processing...` spinner smoothly without unmounting the button.
+
+---
+
 *Note: As new chapters are approved or revised, append new entries above and update `.agents/AGENTS.md`.*
