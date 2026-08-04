@@ -113,4 +113,11 @@ Whenever a lesson or chapter is audited, fixed, or approved by the user, we log:
 
 ---
 
+### Entry 15 — [Sandbox Evaluator] Binding Property Evaluation for Animated Objects
+- **Initial Flaw**: Runner pointers did not move when state transitioned because the evaluator in `SVGSandbox2D.tsx` only evaluated `'x'` and `'y'` property bindings, causing `'baseX'`/`'baseY'` bindings to fall through unhandled.
+- **Fix Applied**: Added explicit `'baseX'` and `'baseY'` case handlers to `SVGSandbox2D.tsx` and updated object bindings in `seed_ch8_graphing.ts` to use relative `'x'` and `'y'` offsets (`{ property: "x", expression: "(state >= 3) * 120" }`, `{ property: "y", expression: "-(state >= 3) * 120" }`).
+- **Distilled Rule**: Use relative `'x'` and `'y'` property bindings for moving pointer objects so CSS transitions (`0.6s cubic-bezier`) automatically render smooth animated movement across coordinates.
+
+---
+
 *Note: As new chapters are approved or revised, append new entries above and update `.agents/AGENTS.md`.*

@@ -568,8 +568,8 @@ function getL5S1Config() {
                     <text x="0" y="-22" font-size="11" font-weight="bold" fill="#60a5fa" text-anchor="middle">Blue Runner</text>
                 </g>` },
                 bindings: [
-                    { property: "baseX", expression: "400 + (state >= 3) * 120" },
-                    { property: "baseY", expression: "125 - (state >= 3) * 120" },
+                    { property: "x", expression: "(state >= 3) * 120" },
+                    { property: "y", expression: "-(state >= 3) * 120" },
                     { property: "opacity", expression: "(state >= 2) * 1" }
                 ] 
             },
@@ -585,8 +585,8 @@ function getL5S1Config() {
                     <text x="0" y="34" font-size="11" font-weight="bold" fill="#fca5a5" text-anchor="middle">Red Runner</text>
                 </g>` },
                 bindings: [
-                    { property: "baseX", expression: "400 + (state >= 3) * 120" },
-                    { property: "baseY", expression: "245 - (state >= 3) * 120" },
+                    { property: "x", expression: "(state >= 3) * 120" },
+                    { property: "y", expression: "-(state >= 3) * 120" },
                     { property: "opacity", expression: "(state >= 2) * 1" }
                 ] 
             },

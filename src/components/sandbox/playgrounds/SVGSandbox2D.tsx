@@ -122,6 +122,8 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
             }
 
             switch (binding.property) {
+              case 'baseX': x = Number(val); break;
+              case 'baseY': y = Number(val); break;
               case 'x': x += Number(val); break;
               case 'y': y += Number(val); break;
               case 'scale': scale *= Number(val); break;
