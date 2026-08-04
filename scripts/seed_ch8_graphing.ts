@@ -206,44 +206,54 @@ function getL2S1Config() {
                 <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
                 <line x1="0" y1="-140" x2="0" y2="120" stroke="#10b981" stroke-width="3"/>
                 <circle cx="0" cy="0" r="6" fill="#f59e0b"/>
-                <text x="-15" y="20" font-size="12" fill="#94a3b8">Origin (0,0)</text>
+                <text x="-65" y="20" font-size="12" fill="#94a3b8">Origin (0,0)</text>
 
                 <!-- Ticks on X (3 units right = 120px) -->
                 <line x1="120" y1="-6" x2="120" y2="6" stroke="#3b82f6" stroke-width="3"/>
-                <text x="120" y="24" font-size="14" font-weight="bold" fill="#60a5fa" text-anchor="middle">X = 3</text>
+                <text x="120" y="46" font-size="13" font-weight="bold" fill="#60a5fa" text-anchor="middle">X = 3</text>
 
                 <!-- Ticks on Y (4 units up = 120px) -->
                 <line x1="-6" y1="-120" x2="6" y2="-120" stroke="#10b981" stroke-width="3"/>
-                <text x="-35" y="-115" font-size="14" font-weight="bold" fill="#34d399" text-anchor="middle">Y = 4</text>
+                <text x="-35" y="-115" font-size="13" font-weight="bold" fill="#34d399" text-anchor="middle">Y = 4</text>
             </g>` } },
 
-            // Walk Path (State 2 & 3)
-            { id: "walk_path", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            // Step 1: Walk X-axis Right (State >= 2)
+            { id: "walk_x", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
-                <!-- 3 steps Right -->
+                <!-- 3 steps Right along X-axis -->
                 <path d="M 0 0 L 120 0" stroke="#60a5fa" stroke-width="4" stroke-dasharray="6,4"/>
-                <text x="60" y="-10" font-size="12" font-weight="bold" fill="#60a5fa" text-anchor="middle">1. Walk 3 Right</text>
-                
-                <!-- 4 steps Up -->
-                <path d="M 120 0 L 120 -120" stroke="#34d399" stroke-width="4" stroke-dasharray="6,4"/>
-                <text x="180" y="-60" font-size="12" font-weight="bold" fill="#34d399" text-anchor="middle">2. Walk 4 Up</text>
+                <circle cx="120" cy="0" r="5" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+                <rect x="10" y="10" width="115" height="20" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="67" y="24" font-size="11" font-weight="bold" fill="#60a5fa" text-anchor="middle">Step 1: Walk 3 Right ➔</text>
             </g>` }, bindings: [{ property: "opacity", expression: "(state >= 2) * 1" }] },
 
-            // Treasure Chest at (3, 4) (State 3)
+            // Step 2: Walk Y-axis Up (State >= 3)
+            { id: "walk_y", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <!-- 4 steps Up along Y-axis -->
+                <path d="M 120 0 L 120 -120" stroke="#34d399" stroke-width="4" stroke-dasharray="6,4"/>
+                <circle cx="120" cy="-120" r="5" fill="#34d399" stroke="#fff" stroke-width="1.5"/>
+                <rect x="135" y="-65" width="95" height="20" rx="4" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+                <text x="182" y="-51" font-size="11" font-weight="bold" fill="#34d399" text-anchor="middle">Step 2: Walk 4 Up ↑</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state >= 3) * 1" }] },
+
+            // Step 3: Uncover Treasure Chest at (3, 4) (State 4)
             { id: "treasure_chest", assetType: "raw_svg", baseX: 520, baseY: 100, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <circle cx="0" cy="0" r="22" fill="rgba(245, 158, 11, 0.25)" stroke="#f59e0b" stroke-width="2"/>
                 <rect x="-18" y="-14" width="36" height="28" rx="4" fill="#b45309" stroke="#f59e0b" stroke-width="2"/>
                 <rect x="-20" y="-18" width="40" height="10" rx="3" fill="#d97706"/>
                 <circle cx="0" cy="0" r="4" fill="#fef3c7"/>
-                <rect x="-65" y="24" width="130" height="22" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+                <rect x="-70" y="24" width="140" height="22" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
                 <text x="0" y="39" font-size="11" font-weight="bold" fill="#f59e0b" text-anchor="middle">🏴‍☠️ Treasure at (3, 4)!</text>
-            </g>` }, bindings: [{ property: "opacity", expression: "(state == 3) * 1" }] }
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 4) * 1" }] }
         ],
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
         tools: [
-            { id: "btn1", type: "BUTTON", label: "Next: Walk to (3, 4)", delayMs: 1000, actionExpr: "state = 2", visibleWhen: "state == 1" },
-            { id: "btn2", type: "BUTTON", label: "Open Treasure Chest", actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
+            { id: "btn1", type: "BUTTON", label: "Step 1: Walk X = 3 Right ➔", delayMs: 800, actionExpr: "state = 2", visibleWhen: "state == 1" },
+            { id: "btn2", type: "BUTTON", label: "Step 2: Turn & Walk Y = 4 Up ↑", delayMs: 800, actionExpr: "state = 3", visibleWhen: "state == 2" },
+            { id: "btn3", type: "BUTTON", label: "Open Treasure Chest 🏴‍☠️", delayMs: 600, actionExpr: "state = 4; _completed = true", visibleWhen: "state == 3" },
+            { id: "btn_reset", type: "BUTTON", label: "Reset Marker", actionExpr: "state = 1", visibleWhen: "state == 4" }
         ]
     };
 }
@@ -331,9 +341,9 @@ function getL3S1Config() {
         ],
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
         tools: [
-            { id: "btn1", type: "BUTTON", label: "Plot Point (1, 1)", actionExpr: "state = 2", visibleWhen: "state == 1" },
-            { id: "btn2", type: "BUTTON", label: "Plot (2, 2) & (3, 3)", actionExpr: "state = 3", visibleWhen: "state == 2" },
-            { id: "btn3", type: "BUTTON", label: "Draw Continuous Line", actionExpr: "state = 4; _completed = true", visibleWhen: "state == 3" }
+            { id: "btn1", type: "BUTTON", label: "Plot Point (1, 1)", delayMs: 600, actionExpr: "state = 2", visibleWhen: "state == 1" },
+            { id: "btn2", type: "BUTTON", label: "Plot (2, 2) & (3, 3)", delayMs: 700, actionExpr: "state = 3", visibleWhen: "state == 2" },
+            { id: "btn3", type: "BUTTON", label: "Draw Continuous Line", delayMs: 800, actionExpr: "state = 4; _completed = true", visibleWhen: "state == 3" }
         ]
     };
 }

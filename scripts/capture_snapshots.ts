@@ -13,7 +13,7 @@ async function main() {
     }
 
     const lesson = await prisma.lesson.findFirst({
-        where: { title: { contains: "Grid" } }
+        where: { title: { contains: "Plotting Points" } }
     });
 
     if (!lesson) return;
@@ -40,49 +40,42 @@ async function main() {
     });
 
     const url = `http://localhost:3000/lessons/${lesson.id}`;
-    console.log(`Navigating to Lesson 1 Page: ${url}`);
+    console.log(`Navigating to Lesson 2 Page: ${url}`);
 
     await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
     await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1000)));
 
-    // Click Show Town Square
-    const btn1 = await page.$('button');
-    if (btn1) {
-        await btn1.click();
-        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1000)));
-    }
-
-    // Click Step 1: Walk 3 Blocks East
+    // Click Step 1: Walk X = 3 Right ➔
     const buttons1 = await page.$$('button');
     for (const b of buttons1) {
         const txt = await page.evaluate(el => el.textContent, b);
         if (txt && txt.includes('Step 1')) {
             console.log(`Clicking: ${txt.trim()}`);
             await b.click();
-            await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1500)));
+            await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
             break;
         }
     }
 
-    const outStep1 = path.join(artifactDir, `ch8_l1_step1_east.png`);
+    const outStep1 = path.join(artifactDir, `ch8_l2_step1_x.png`);
     await page.screenshot({ path: outStep1 });
-    console.log(`Saved Step 1 (East) snapshot to: ${outStep1}`);
+    console.log(`Saved Lesson 2 Step 1 (X=3) snapshot to: ${outStep1}`);
 
-    // Click Step 2: Turn & Walk 2 Blocks North
+    // Click Step 2: Turn & Walk Y = 4 Up ↑
     const buttons2 = await page.$$('button');
     for (const b of buttons2) {
         const txt = await page.evaluate(el => el.textContent, b);
         if (txt && txt.includes('Step 2')) {
             console.log(`Clicking: ${txt.trim()}`);
             await b.click();
-            await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1500)));
+            await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
             break;
         }
     }
 
-    const outStep2 = path.join(artifactDir, `ch8_l1_step2_north.png`);
+    const outStep2 = path.join(artifactDir, `ch8_l2_step2_y.png`);
     await page.screenshot({ path: outStep2 });
-    console.log(`Saved Step 2 (North) snapshot to: ${outStep2}`);
+    console.log(`Saved Lesson 2 Step 2 (Y=4) snapshot to: ${outStep2}`);
 
     await browser.close();
 }
