@@ -308,21 +308,21 @@ function getL3S1Config() {
             
             { id: "grid_line_scene", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
-                <!-- Grid Lines -->
+                <!-- Grid Lines (Scoped to active quadrant) -->
                 <g stroke="#334155" stroke-width="1" stroke-dasharray="4,4">
-                    <line x1="40" y1="-140" x2="40" y2="120"/>
-                    <line x1="80" y1="-140" x2="80" y2="120"/>
-                    <line x1="120" y1="-140" x2="120" y2="120"/>
-                    <line x1="-40" y1="-140" x2="-40" y2="120"/>
-                    <line x1="-350" y1="-40" x2="350" y2="-40"/>
-                    <line x1="-350" y1="-80" x2="350" y2="-80"/>
-                    <line x1="-350" y1="-120" x2="350" y2="-120"/>
-                    <line x1="-350" y1="40" x2="350" y2="40"/>
+                    <line x1="40" y1="-140" x2="40" y2="40"/>
+                    <line x1="80" y1="-140" x2="80" y2="40"/>
+                    <line x1="120" y1="-140" x2="120" y2="40"/>
+                    <line x1="-40" y1="-140" x2="-40" y2="40"/>
+                    <line x1="-60" y1="-40" x2="160" y2="-40"/>
+                    <line x1="-60" y1="-80" x2="160" y2="-80"/>
+                    <line x1="-60" y1="-120" x2="160" y2="-120"/>
+                    <line x1="-60" y1="40" x2="160" y2="40"/>
                 </g>
 
-                <!-- Axes -->
-                <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
-                <line x1="0" y1="-140" x2="0" y2="120" stroke="#10b981" stroke-width="3"/>
+                <!-- Axes (Truncated to -1.5 on negative side) -->
+                <line x1="-60" y1="0" x2="160" y2="0" stroke="#3b82f6" stroke-width="3"/>
+                <line x1="0" y1="60" x2="0" y2="-160" stroke="#10b981" stroke-width="3"/>
                 <circle cx="0" cy="0" r="5" fill="#f59e0b"/>
                 <text x="-14" y="16" font-size="11" fill="#94a3b8">0</text>
 

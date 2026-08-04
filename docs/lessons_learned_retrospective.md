@@ -85,4 +85,11 @@ Whenever a lesson or chapter is audited, fixed, or approved by the user, we log:
 
 ---
 
+### Entry 11 — [Graphing Layout] Truncating Unused Negative Axis Lines
+- **Initial Flaw**: Axis lines and grid lines stretched across the entire SVG width ($350\text{px}$ to the left), creating excessive visual clutter on the negative side where no data points existed.
+- **Fix Applied**: Truncated both Blue X-axis and Green Y-axis lines to extend only up to $-1.5$ units ($-60\text{px}$) on the negative side, and scoped dashed grid lines strictly within the active quadrant scope.
+- **Distilled Rule**: Truncate unused negative axis spans to $-1.5$ units on positive-focused graphs to eliminate visual clutter and maintain clean visual hierarchy.
+
+---
+
 *Note: As new chapters are approved or revised, append new entries above and update `.agents/AGENTS.md`.*
