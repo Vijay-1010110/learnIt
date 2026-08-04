@@ -13,7 +13,7 @@ async function main() {
     }
 
     const lesson = await prisma.lesson.findFirst({
-        where: { title: { contains: "Plotting Points" } }
+        where: { title: { contains: "Graphing a Line" } }
     });
 
     if (!lesson) return;
@@ -40,42 +40,33 @@ async function main() {
     });
 
     const url = `http://localhost:3000/lessons/${lesson.id}`;
-    console.log(`Navigating to Lesson 2 Page: ${url}`);
+    console.log(`Navigating to Lesson 3 Page: ${url}`);
 
     await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
     await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1000)));
 
-    // Click Step 1: Walk X = 3 Right ➔
-    const buttons1 = await page.$$('button');
-    for (const b of buttons1) {
-        const txt = await page.evaluate(el => el.textContent, b);
-        if (txt && txt.includes('Step 1')) {
-            console.log(`Clicking: ${txt.trim()}`);
-            await b.click();
-            await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
-            break;
-        }
+    // Click Plot Point (1, 1)
+    const btn1 = await page.$('button');
+    if (btn1) {
+        await btn1.click();
+        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1000)));
     }
 
-    const outStep1 = path.join(artifactDir, `ch8_l2_step1_x.png`);
-    await page.screenshot({ path: outStep1 });
-    console.log(`Saved Lesson 2 Step 1 (X=3) snapshot to: ${outStep1}`);
-
-    // Click Step 2: Turn & Walk Y = 4 Up ↑
+    // Click Plot (2, 2) & (3, 3)
     const buttons2 = await page.$$('button');
     for (const b of buttons2) {
         const txt = await page.evaluate(el => el.textContent, b);
-        if (txt && txt.includes('Step 2')) {
+        if (txt && txt.includes('Plot (2, 2)')) {
             console.log(`Clicking: ${txt.trim()}`);
             await b.click();
-            await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
+            await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1000)));
             break;
         }
     }
 
-    const outStep2 = path.join(artifactDir, `ch8_l2_step2_y.png`);
-    await page.screenshot({ path: outStep2 });
-    console.log(`Saved Lesson 2 Step 2 (Y=4) snapshot to: ${outStep2}`);
+    const outStep = path.join(artifactDir, `ch8_l3_slide1_units.png`);
+    await page.screenshot({ path: outStep });
+    console.log(`Saved Lesson 3 Slide 1 snapshot with unit numbers to: ${outStep}`);
 
     await browser.close();
 }

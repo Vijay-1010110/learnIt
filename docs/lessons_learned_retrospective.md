@@ -78,4 +78,11 @@ Whenever a lesson or chapter is audited, fixed, or approved by the user, we log:
 
 ---
 
+### Entry 10 — [Graphing Axes] Explicit Unit Numbers (1, 2, 3) on Ticks
+- **Initial Flaw**: Coordinate plane axes rendered lines and points without explicit tick marks or unit numbers (`1`, `2`, `3`), making it hard for learners to visually connect coordinates like `(1, 1)` to axis values.
+- **Fix Applied**: Added explicit tick marks and unit labels (`1`, `2`, `3`, `-1`) with subtle dashed grid lines on both X-axis and Y-axis in `getL3S1Config` and `getL3S2Config`.
+- **Distilled Rule**: Always render explicit tick marks and unit numbers (`1`, `2`, `3`) on both X and Y axes whenever plotting points or demonstrating line equations.
+
+---
+
 *Note: As new chapters are approved or revised, append new entries above and update `.agents/AGENTS.md`.*

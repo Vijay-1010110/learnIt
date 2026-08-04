@@ -308,17 +308,56 @@ function getL3S1Config() {
             
             { id: "grid_line_scene", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
+                <!-- Grid Lines -->
+                <g stroke="#334155" stroke-width="1" stroke-dasharray="4,4">
+                    <line x1="40" y1="-140" x2="40" y2="120"/>
+                    <line x1="80" y1="-140" x2="80" y2="120"/>
+                    <line x1="120" y1="-140" x2="120" y2="120"/>
+                    <line x1="-40" y1="-140" x2="-40" y2="120"/>
+                    <line x1="-350" y1="-40" x2="350" y2="-40"/>
+                    <line x1="-350" y1="-80" x2="350" y2="-80"/>
+                    <line x1="-350" y1="-120" x2="350" y2="-120"/>
+                    <line x1="-350" y1="40" x2="350" y2="40"/>
+                </g>
+
                 <!-- Axes -->
                 <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
                 <line x1="0" y1="-140" x2="0" y2="120" stroke="#10b981" stroke-width="3"/>
                 <circle cx="0" cy="0" r="5" fill="#f59e0b"/>
+                <text x="-14" y="16" font-size="11" fill="#94a3b8">0</text>
+
+                <!-- X-Axis Unit Numbers 1, 2, 3 -->
+                <line x1="40" y1="-5" x2="40" y2="5" stroke="#3b82f6" stroke-width="2.5"/>
+                <text x="40" y="20" font-size="12" font-weight="bold" fill="#60a5fa" text-anchor="middle">1</text>
+
+                <line x1="80" y1="-5" x2="80" y2="5" stroke="#3b82f6" stroke-width="2.5"/>
+                <text x="80" y="20" font-size="12" font-weight="bold" fill="#60a5fa" text-anchor="middle">2</text>
+
+                <line x1="120" y1="-5" x2="120" y2="5" stroke="#3b82f6" stroke-width="2.5"/>
+                <text x="120" y="20" font-size="12" font-weight="bold" fill="#60a5fa" text-anchor="middle">3</text>
+
+                <line x1="-40" y1="-5" x2="-40" y2="5" stroke="#3b82f6" stroke-width="2.5"/>
+                <text x="-40" y="20" font-size="12" font-weight="bold" fill="#94a3b8" text-anchor="middle">-1</text>
+
+                <!-- Y-Axis Unit Numbers 1, 2, 3 -->
+                <line x1="-5" y1="-40" x2="5" y2="-40" stroke="#10b981" stroke-width="2.5"/>
+                <text x="-16" y="-36" font-size="12" font-weight="bold" fill="#34d399" text-anchor="middle">1</text>
+
+                <line x1="-5" y1="-80" x2="5" y2="-80" stroke="#10b981" stroke-width="2.5"/>
+                <text x="-16" y="-76" font-size="12" font-weight="bold" fill="#34d399" text-anchor="middle">2</text>
+
+                <line x1="-5" y1="-120" x2="5" y2="-120" stroke="#10b981" stroke-width="2.5"/>
+                <text x="-16" y="-116" font-size="12" font-weight="bold" fill="#34d399" text-anchor="middle">3</text>
+
+                <line x1="-5" y1="40" x2="5" y2="40" stroke="#10b981" stroke-width="2.5"/>
+                <text x="-20" y="44" font-size="12" font-weight="bold" fill="#94a3b8" text-anchor="middle">-1</text>
             </g>` } },
 
             // Point (1, 1) (State 2+)
-            { id: "pt1", assetType: "raw_svg", baseX: 440, baseY: 180, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "pt1", assetType: "raw_svg", baseX: 400, baseY: 220, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
-                <circle cx="0" cy="0" r="7" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
-                <text x="12" y="4" font-size="12" font-weight="bold" fill="#60a5fa">(1, 1)</text>
+                <circle cx="40" cy="-40" r="7" fill="#60a5fa" stroke="#fff" stroke-width="2"/>
+                <text x="52" y="-36" font-size="12" font-weight="bold" fill="#60a5fa">(1, 1)</text>
             </g>` }, bindings: [{ property: "opacity", expression: "(state >= 2) * 1" }] },
 
             // Points (2, 2) and (3, 3) (State 3+)
@@ -357,6 +396,21 @@ function getL3S2Config() {
             
             { id: "line_track", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
+                <!-- Grid Ticks -->
+                <line x1="30" y1="-5" x2="30" y2="5" stroke="#3b82f6" stroke-width="2"/>
+                <text x="30" y="18" font-size="10" fill="#60a5fa" text-anchor="middle">1</text>
+                <line x1="60" y1="-5" x2="60" y2="5" stroke="#3b82f6" stroke-width="2"/>
+                <text x="60" y="18" font-size="10" fill="#60a5fa" text-anchor="middle">2</text>
+                <line x1="90" y1="-5" x2="90" y2="5" stroke="#3b82f6" stroke-width="2"/>
+                <text x="90" y="18" font-size="10" fill="#60a5fa" text-anchor="middle">3</text>
+                
+                <line x1="-5" y1="-30" x2="5" y2="-30" stroke="#10b981" stroke-width="2"/>
+                <text x="-14" y="-26" font-size="10" fill="#34d399" text-anchor="middle">1</text>
+                <line x1="-5" y1="-60" x2="5" y2="-60" stroke="#10b981" stroke-width="2"/>
+                <text x="-14" y="-56" font-size="10" fill="#34d399" text-anchor="middle">2</text>
+                <line x1="-5" y1="-90" x2="5" y2="-90" stroke="#10b981" stroke-width="2"/>
+                <text x="-14" y="-86" font-size="10" fill="#34d399" text-anchor="middle">3</text>
+
                 <!-- Axes -->
                 <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
                 <line x1="0" y1="-120" x2="0" y2="120" stroke="#10b981" stroke-width="3"/>
