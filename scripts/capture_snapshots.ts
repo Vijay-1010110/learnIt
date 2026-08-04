@@ -43,20 +43,20 @@ async function main() {
     console.log(`Navigating to Lesson 1 Page: ${url}`);
 
     await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
-    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
+    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1000)));
 
     // Click Show Town Square
     const btn1 = await page.$('button');
     if (btn1) {
         await btn1.click();
-        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
+        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1000)));
     }
 
-    // Click Walk 3 East, 2 North
-    const buttons = await page.$$('button');
-    for (const b of buttons) {
+    // Click Step 1: Walk 3 Blocks East
+    const buttons1 = await page.$$('button');
+    for (const b of buttons1) {
         const txt = await page.evaluate(el => el.textContent, b);
-        if (txt && txt.includes('Walk 3 East')) {
+        if (txt && txt.includes('Step 1')) {
             console.log(`Clicking: ${txt.trim()}`);
             await b.click();
             await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1500)));
@@ -64,9 +64,25 @@ async function main() {
         }
     }
 
-    const outPath = path.join(artifactDir, `ch8_l1_btn1.png`);
-    await page.screenshot({ path: outPath });
-    console.log(`Saved Lesson 1 snapshot to: ${outPath}`);
+    const outStep1 = path.join(artifactDir, `ch8_l1_step1_east.png`);
+    await page.screenshot({ path: outStep1 });
+    console.log(`Saved Step 1 (East) snapshot to: ${outStep1}`);
+
+    // Click Step 2: Turn & Walk 2 Blocks North
+    const buttons2 = await page.$$('button');
+    for (const b of buttons2) {
+        const txt = await page.evaluate(el => el.textContent, b);
+        if (txt && txt.includes('Step 2')) {
+            console.log(`Clicking: ${txt.trim()}`);
+            await b.click();
+            await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1500)));
+            break;
+        }
+    }
+
+    const outStep2 = path.join(artifactDir, `ch8_l1_step2_north.png`);
+    await page.screenshot({ path: outStep2 });
+    console.log(`Saved Step 2 (North) snapshot to: ${outStep2}`);
 
     await browser.close();
 }

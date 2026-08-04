@@ -52,7 +52,7 @@ function getL1S1Config() {
                 <text x="135" y="-92" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">☕ Coffee Shop</text>
             </g>` } },
 
-            // Town Square Central Star (State 2 & 3)
+            // Town Square Central Star (State >= 2)
             { id: "town_square", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <circle cx="0" cy="0" r="22" fill="rgba(245, 158, 11, 0.2)" stroke="#f59e0b" stroke-width="2"/>
@@ -61,11 +61,11 @@ function getL1S1Config() {
                 <text x="0" y="41" font-size="11" font-weight="bold" fill="#f59e0b" text-anchor="middle">Town Square (Center)</text>
             </g>` }, bindings: [{ property: "opacity", expression: "(state >= 2) * 1" }] },
 
-            // Path to Coffee Shop with Step Waypoint Dots (State 3)
-            { id: "path_nav", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            // Step 1: Path East (State >= 3)
+            { id: "path_east", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
-                <!-- Dashed Path: 3 blocks East (135px) then 2 blocks North (-70px) -->
-                <path d="M 0 0 L 135 0 L 135 -70" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="6,4"/>
+                <!-- Blue Dashed Path East: 135px -->
+                <path d="M 0 0 L 135 0" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6,4"/>
                 
                 <!-- East Step Waypoint Dots (Right) -->
                 <circle cx="45" cy="0" r="5" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
@@ -76,6 +76,13 @@ function getL1S1Config() {
 
                 <circle cx="135" cy="0" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
                 <text x="135" y="18" font-size="10" font-weight="bold" fill="#f59e0b" text-anchor="middle">3 East (Corner)</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state >= 3) * 1" }] },
+
+            // Step 2: Path North (State >= 4)
+            { id: "path_north", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <!-- Mint Green Dashed Path North: -70px -->
+                <path d="M 135 0 L 135 -70" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="6,4"/>
 
                 <!-- North Step Waypoint Dots (Up) -->
                 <circle cx="135" cy="-35" r="5" fill="#34d399" stroke="#fff" stroke-width="1.5"/>
@@ -83,13 +90,14 @@ function getL1S1Config() {
 
                 <circle cx="135" cy="-70" r="7" fill="#ef4444" stroke="#fff" stroke-width="2"/>
                 <text x="148" y="-66" font-size="10" font-weight="bold" fill="#ef4444" text-anchor="start">2 North (Arrived! ☕)</text>
-            </g>` }, bindings: [{ property: "opacity", expression: "(state == 3) * 1" }] }
+            </g>` }, bindings: [{ property: "opacity", expression: "(state >= 4) * 1" }] }
         ],
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
         tools: [
             { id: "btn1", type: "BUTTON", label: "Show Town Square", processingExpr: "state = 15", delayMs: 800, actionExpr: "state = 2", visibleWhen: "state == 1" },
-            { id: "btn2", type: "BUTTON", label: "Walk 3 East, 2 North", processingExpr: "state = 25", delayMs: 800, actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" },
-            { id: "btn_reset", type: "BUTTON", label: "Reset Map", actionExpr: "state = 1", visibleWhen: "state == 3" }
+            { id: "btn2", type: "BUTTON", label: "Step 1: Walk 3 Blocks East ➔", processingExpr: "state = 25", delayMs: 1000, actionExpr: "state = 3", visibleWhen: "state == 2" },
+            { id: "btn3", type: "BUTTON", label: "Step 2: Turn & Walk 2 Blocks North ↑", processingExpr: "state = 35", delayMs: 1000, actionExpr: "state = 4; _completed = true", visibleWhen: "state == 3" },
+            { id: "btn_reset", type: "BUTTON", label: "Reset Map", actionExpr: "state = 1", visibleWhen: "state == 4" }
         ]
     };
 }
