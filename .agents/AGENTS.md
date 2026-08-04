@@ -43,9 +43,10 @@ Key points include:
 
 <!-- BEGIN:learning-philosophy-rules -->
 ## Learning Philosophy & Course Design Specification
-CRITICAL RULE: This platform is built upon a very specific teaching philosophy. Before you create, edit, or propose any educational content (courses, chapters, lessons, slides, interactive sandboxes, quizzes, or scripts), you MUST first read `docs/learning_philosophy.md`.
+CRITICAL RULE: This platform is built upon a very specific teaching philosophy. Before you create, edit, or propose any educational content (courses, chapters, lessons, slides, interactive sandboxes, quizzes, or scripts), you MUST first read `docs/learning_philosophy.md` and `docs/learning_curve_progression.md`.
 1. You must apply these core principles (e.g. Curiosity Before Information, Reality Before Mathematics, Visual Thinking) in every piece of content.
-2. If you are generating a slide or lesson, verify that it adheres to the "LearnIt Explanation Framework" and the "Slide Design Principles" before presenting it to the user.
+2. **Terminology & Progression Audit**: Strictly obey the allowed vs forbidden terminology and approved everyday physical metaphors defined in `docs/learning_curve_progression.md` for each course and level.
+3. If you are generating a slide or lesson, verify that it adheres to the "LearnIt Explanation Framework" and the "Slide Design Principles" before presenting it to the user.
 <!-- END:learning-philosophy-rules -->
 
 <!-- BEGIN:svg-visual-rules -->
