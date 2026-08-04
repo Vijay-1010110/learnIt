@@ -126,10 +126,19 @@ export const useSandboxStore = create<SandboxState>((set, get) => ({
         const scope: any = {};
         Object.values(state.variables).forEach(v => scope[v.id] = v.value);
         
-        // If expr contains semicolons, we need to split it or evaluate it directly
-        // math.evaluate evaluates multiple statements if passed as an array, or if it's a block it returns a ResultSet
-        // Let's just evaluate it directly and it will mutate the scope
-        math.evaluate(expr, scope);
+        try {
+          math.evaluate(expr, scope);
+        } catch {
+          // JS Function fallback for expressions with &&, ||, or custom JS syntax
+          const keys = Object.keys(scope);
+          const fn = new Function('scope', `
+            ${keys.map(k => `let ${k} = scope['${k}'];`).join('\n')}
+            let _val = scope['_val'];
+            ${expr};
+            ${keys.map(k => `scope['${k}'] = ${k};`).join('\n')}
+          `);
+          fn(scope);
+        }
 
         // Map the mutated scope back to variables
         const newVariables = { ...state.variables };

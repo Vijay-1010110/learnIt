@@ -71,4 +71,11 @@ Whenever a lesson or chapter is audited, fixed, or approved by the user, we log:
 
 ---
 
+### Entry 9 — [Sandbox Evaluator] `mathjs` `&&` SyntaxError Fallback
+- **Initial Flaw**: Evaluating expressions containing JS logical AND (`&&`) via `math.evaluate` threw `SyntaxError: Value expected (char 31)` because `mathjs` expects `and` or single bitwise `&`.
+- **Fix Applied**: Added automatic fallback to JavaScript `Function` evaluation in `SVGSandbox2D.tsx`, `SandboxTools.tsx`, and `sandboxStore.ts` whenever an expression contains `&&` or `||` or throws a mathjs syntax error. Updated seed configs to use `and`.
+- **Distilled Rule**: Enforce dual evaluation (MathJS + JS Function fallback) in all sandbox store expression runners to prevent syntax error crashes when configs combine JS logical operators with math expressions.
+
+---
+
 *Note: As new chapters are approved or revised, append new entries above and update `.agents/AGENTS.md`.*

@@ -124,7 +124,24 @@ export default function SandboxTools() {
 
             const visibleButtons = toolGroup.buttons.filter((tool: any) => {
               if (!tool.visibleWhen) return true;
-              try { return !!math.evaluate(tool.visibleWhen, { ...scope }); } catch { return true; }
+              try {
+                if (tool.visibleWhen.includes('&&') || tool.visibleWhen.includes('||')) {
+                  const keys = Object.keys(scope);
+                  const vals = Object.values(scope);
+                  const fn = new Function(...keys, `return ${tool.visibleWhen}`);
+                  return !!fn(...vals);
+                }
+                return !!math.evaluate(tool.visibleWhen, { ...scope });
+              } catch {
+                try {
+                  const keys = Object.keys(scope);
+                  const vals = Object.values(scope);
+                  const fn = new Function(...keys, `return ${tool.visibleWhen}`);
+                  return !!fn(...vals);
+                } catch {
+                  return true;
+                }
+              }
             });
 
             if (visibleButtons.length === 0) return null;

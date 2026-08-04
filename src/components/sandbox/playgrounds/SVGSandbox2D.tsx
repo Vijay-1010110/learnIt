@@ -66,20 +66,26 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
 
   // Compile math expressions for bindings based on variables
   const getBindingValue = (expr: string, fallback: any = 0) => {
+    const scope: any = {};
+    Object.values(variables).forEach(v => scope[v.id] = v.value);
+
     try {
-      const scope: any = {};
-      Object.values(variables).forEach(v => scope[v.id] = v.value);
-      
-      if (expr.includes("'") || expr.includes('"') || expr.includes('`')) {
+      if (expr.includes("'") || expr.includes('"') || expr.includes('`') || expr.includes('&&') || expr.includes('||')) {
         const keys = Object.keys(scope);
         const vals = Object.values(scope);
         const fn = new Function(...keys, `return ${expr}`);
         return fn(...vals);
       }
-      
       return math.evaluate(expr, scope);
     } catch (e) {
-      return fallback;
+      try {
+        const keys = Object.keys(scope);
+        const vals = Object.values(scope);
+        const fn = new Function(...keys, `return ${expr}`);
+        return fn(...vals);
+      } catch {
+        return fallback;
+      }
     }
   };
 

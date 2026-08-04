@@ -286,12 +286,12 @@ function getL2S2Config() {
             <g font-family="sans-serif">
                 <rect x="-100" y="-18" width="200" height="36" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
                 <text x="0" y="5" font-size="13" font-weight="bold" fill="#34d399" text-anchor="middle">🔑 Found Key at (-2, -3)!</text>
-            </g>` }, bindings: [{ property: "opacity", expression: "(x == -2 && y == -3) * 1" }] }
+            </g>` }, bindings: [{ property: "opacity", expression: "(x == -2 and y == -3) * 1" }] }
         ],
         variables: [ { id: "x", value: 0 }, { id: "y", value: 0 }, { id: "_completed", value: false } ],
         tools: [
-            { id: "slider_x", type: "SLIDER", targetVariableId: "x", label: "X Position (Left / Right)", min: -5, max: 5, step: 1, defaultValue: 0, actionExpr: "x = _val; _completed = (x == -2 && y == -3) ? true : _completed" },
-            { id: "slider_y", type: "SLIDER", targetVariableId: "y", label: "Y Position (Down / Up)", min: -5, max: 5, step: 1, defaultValue: 0, actionExpr: "y = _val; _completed = (x == -2 && y == -3) ? true : _completed" }
+            { id: "slider_x", type: "SLIDER", targetVariableId: "x", label: "X Position (Left / Right)", min: -5, max: 5, step: 1, defaultValue: 0, actionExpr: "x = _val; _completed = (x == -2 and y == -3) ? true : _completed" },
+            { id: "slider_y", type: "SLIDER", targetVariableId: "y", label: "Y Position (Down / Up)", min: -5, max: 5, step: 1, defaultValue: 0, actionExpr: "y = _val; _completed = (x == -2 and y == -3) ? true : _completed" }
         ]
     };
 }
