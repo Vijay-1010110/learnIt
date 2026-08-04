@@ -40,6 +40,7 @@ function getLesson1Config(slideIndex: number, text: string) {
                 <rect x="-150" y="70" width="220" height="50" rx="6" fill="#0f172a" stroke="#475569" stroke-width="2"/>
                 <text x="-40" y="100" font-size="12" fill="#64748b" text-anchor="middle">Delivery Bin</text>
             </g>` } },
+            { id: "processing_msg", assetType: "raw_svg", baseX: 400, baseY: 170, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"><rect x="-110" y="-18" width="220" height="36" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/><text x="0" y="5" font-size="13" font-weight="bold" fill="#f59e0b" text-anchor="middle">⚙️ Dispensing A1 Chocolate...</text></g>` }, bindings: [{ property: "opacity", expression: "(state == 15) * 1" }] },
             { id: "chocolate_dispensed", assetType: "raw_svg", baseX: 360, baseY: 330, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <rect x="-50" y="-20" width="100" height="40" rx="6" fill="#78350f" stroke="#f59e0b" stroke-width="3"/>
@@ -48,7 +49,7 @@ function getLesson1Config(slideIndex: number, text: string) {
         ],
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
         tools: [
-            { id: "btn", type: "BUTTON", label: "Insert Coin & Press A1", actionExpr: "state = 2; _completed = true", visibleWhen: "state == 1" }
+            { id: "btn", type: "BUTTON", label: "Insert Coin & Press A1", processingExpr: "state = 15", delayMs: 1200, actionExpr: "state = 2; _completed = true", visibleWhen: "state == 1" }
         ],
         _developerNotes: text
     };
@@ -253,6 +254,20 @@ function getLesson6Config(slideIndex: number, text: string) {
                 <rect x="-65" y="26" width="130" height="22" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
                 <text x="0" y="41" font-size="11" font-weight="bold" fill="#f59e0b" text-anchor="middle">🪑 f(wood) = Chair</text>
             </g>` }, bindings: [{ property: "opacity", expression: "(state == 2) * 1" }] },
+            { id: "processing_f", assetType: "raw_svg", baseX: 240, baseY: 230, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <rect x="-70" y="-90" width="140" height="120" rx="14" fill="#0f172a" stroke="#60a5fa" stroke-width="4"/>
+                <text x="0" y="-45" font-size="20" font-weight="bold" fill="#60a5fa" text-anchor="middle">Machine f</text>
+                <text x="0" y="-15" font-size="12" font-weight="bold" fill="#f59e0b" text-anchor="middle">⚙️ Shaping Wood...</text>
+                <text x="0" y="15" font-size="14" font-weight="bold" fill="#38bdf8" text-anchor="middle">Processing...</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 15) * 1" }] },
+            { id: "processing_g", assetType: "raw_svg", baseX: 560, baseY: 230, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            <g font-family="sans-serif">
+                <rect x="-70" y="-90" width="140" height="120" rx="14" fill="#0f172a" stroke="#f43f5e" stroke-width="4"/>
+                <text x="0" y="-45" font-size="20" font-weight="bold" fill="#fca5a5" text-anchor="middle">Machine g</text>
+                <text x="0" y="-15" font-size="12" font-weight="bold" fill="#fca5a5" text-anchor="middle">🎨 Painting Red...</text>
+                <text x="0" y="15" font-size="14" font-weight="bold" fill="#fb7185" text-anchor="middle">Processing...</text>
+            </g>` }, bindings: [{ property: "opacity", expression: "(state == 25) * 1" }] },
             { id: "chair_painted", assetType: "raw_svg", baseX: 705, baseY: 230, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
                 <!-- Chair Back Slats -->
@@ -278,8 +293,8 @@ function getLesson6Config(slideIndex: number, text: string) {
         ],
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
         tools: [
-            { id: "btn1", type: "BUTTON", label: "Run Machine f (Shape Wood)", actionExpr: "state = 2", visibleWhen: "state == 1" },
-            { id: "btn2", type: "BUTTON", label: "Run Machine g (Paint Chair)", actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
+            { id: "btn1", type: "BUTTON", label: "Run Machine f (Shape Wood)", processingExpr: "state = 15", delayMs: 1200, actionExpr: "state = 2", visibleWhen: "state == 1" },
+            { id: "btn2", type: "BUTTON", label: "Run Machine g (Paint Chair)", processingExpr: "state = 25", delayMs: 1200, actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
         ],
         _developerNotes: text
     };
@@ -306,13 +321,15 @@ function getLesson7Config(slideIndex: number, text: string) {
                 <text x="0" y="20" font-size="14" fill="#cbd5e1" text-anchor="middle">(Decrypt: Shift -3)</text>
             </g>` } },
             { id: "state1_msg", assetType: "raw_svg", baseX: 250, baseY: 310, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="monospace" font-size="18" font-weight="bold" fill="#60a5fa" text-anchor="middle">Input: "HELLO"</text>` }, bindings: [{ property: "opacity", expression: "(state == 1) * 1" }] },
+            { id: "processing15_msg", assetType: "raw_svg", baseX: 250, baseY: 310, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="monospace" font-size="16" font-weight="bold" fill="#f59e0b" text-anchor="middle">🔐 Encrypting Shift (+3)...</text>` }, bindings: [{ property: "opacity", expression: "(state == 15) * 1" }] },
             { id: "state2_msg", assetType: "raw_svg", baseX: 400, baseY: 310, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="monospace" font-size="18" font-weight="bold" fill="#ef4444" text-anchor="middle">Encrypted Output f("HELLO") = "KHOOR"</text>` }, bindings: [{ property: "opacity", expression: "(state == 2) * 1" }] },
+            { id: "processing25_msg", assetType: "raw_svg", baseX: 550, baseY: 310, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="monospace" font-size="16" font-weight="bold" fill="#38bdf8" text-anchor="middle">🔓 Decrypting Shift (-3)...</text>` }, bindings: [{ property: "opacity", expression: "(state == 25) * 1" }] },
             { id: "state3_msg", assetType: "raw_svg", baseX: 550, baseY: 310, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="monospace" font-size="18" font-weight="bold" fill="#34d399" text-anchor="middle">Decrypted Output f⁻¹("KHOOR") = "HELLO"!</text>` }, bindings: [{ property: "opacity", expression: "(state == 3) * 1" }] }
         ],
         variables: [ { id: "state", value: 1 }, { id: "_completed", value: false } ],
         tools: [
-            { id: "btn1", type: "BUTTON", label: "Encrypt 'HELLO'", actionExpr: "state = 2", visibleWhen: "state == 1" },
-            { id: "btn2", type: "BUTTON", label: "Run Inverse f⁻¹", actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
+            { id: "btn1", type: "BUTTON", label: "Encrypt 'HELLO'", processingExpr: "state = 15", delayMs: 1200, actionExpr: "state = 2", visibleWhen: "state == 1" },
+            { id: "btn2", type: "BUTTON", label: "Run Inverse f⁻¹", processingExpr: "state = 25", delayMs: 1200, actionExpr: "state = 3; _completed = true", visibleWhen: "state == 2" }
         ],
         _developerNotes: text
     };

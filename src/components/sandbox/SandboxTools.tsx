@@ -94,33 +94,31 @@ export default function SandboxTools() {
     setPlaying(prev => ({ ...prev, [toolId]: !prev[toolId] }));
   };
 
-  const visibleTools = tools.filter((t: any) => !t.hidden);
-  if (visibleTools.length === 0) return null;
+  const [processingMap, setProcessingMap] = useState<Record<string, boolean>>({});
 
   // Group consecutive BUTTON tools together so they render side-by-side
-  const groupedTools: any[] = [];
+  const renderedToolGroups: any[] = [];
   let currentButtonGroup: any = null;
 
-  for (const tool of visibleTools) {
+  tools.forEach((tool: any) => {
     if (tool.type === 'BUTTON') {
       if (!currentButtonGroup) {
         currentButtonGroup = { type: 'BUTTON_GROUP', id: `group-${tool.id}`, buttons: [] };
-        groupedTools.push(currentButtonGroup);
+        renderedToolGroups.push(currentButtonGroup);
       }
       currentButtonGroup.buttons.push(tool);
     } else {
       currentButtonGroup = null;
-      groupedTools.push(tool);
+      renderedToolGroups.push(tool);
     }
-  }
+  });
 
   return (
     <div className={styles.toolsContainer}>
       <h3 className={styles.toolsTitle}>Sandbox Tools</h3>
       <div className={styles.toolsList}>
-        {groupedTools.map((toolGroup) => {
+        {renderedToolGroups.map((toolGroup: any) => {
           if (toolGroup.type === 'BUTTON_GROUP') {
-            // Build variable scope for evaluating visibleWhen expressions
             const scope: Record<string, number | boolean> = {};
             Object.entries(variables).forEach(([k, v]) => { scope[k] = v.value as number | boolean; });
 
@@ -133,25 +131,54 @@ export default function SandboxTools() {
 
             return (
               <div key={toolGroup.id} className={styles.toolItem} style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center', alignItems: 'center' }}>
-                {visibleButtons.map((tool: any) => (
-                  <button 
-                    key={tool.id}
-                    onClick={() => { if (tool.actionExpr) evaluateAction(tool.actionExpr); }}
-                    style={{
-                      padding: '0.6rem 1.2rem',
-                      background: 'var(--accent-blue)',
-                      color: 'white',
-                      border: 'none',
-                      borderRadius: '8px',
-                      cursor: 'pointer',
-                      fontWeight: 'bold',
-                      fontSize: '0.9rem',
-                      minWidth: '140px'
-                    }}
-                  >
-                    {tool.label}
-                  </button>
-                ))}
+                {visibleButtons.map((tool: any) => {
+                  const isProcessing = !!processingMap[tool.id];
+                  return (
+                    <button 
+                      key={tool.id}
+                      disabled={isProcessing}
+                      onClick={() => {
+                        const delay = tool.delayMs ?? (tool.processingExpr ? 1200 : 0);
+                        if (tool.processingExpr || delay > 0) {
+                          setProcessingMap(prev => ({ ...prev, [tool.id]: true }));
+                          if (tool.processingExpr) {
+                            evaluateAction(tool.processingExpr);
+                          }
+                          if (localStorage.getItem('learnit_haptics') !== 'false') {
+                            Haptics.impact({ style: ImpactStyle.Medium }).catch(() => {});
+                          }
+                          setTimeout(() => {
+                            if (tool.actionExpr) evaluateAction(tool.actionExpr);
+                            setProcessingMap(prev => ({ ...prev, [tool.id]: false }));
+                            if (localStorage.getItem('learnit_haptics') !== 'false') {
+                              Haptics.impact({ style: ImpactStyle.Heavy }).catch(() => {});
+                            }
+                          }, delay || 1200);
+                        } else {
+                          if (tool.actionExpr) evaluateAction(tool.actionExpr);
+                          if (localStorage.getItem('learnit_haptics') !== 'false') {
+                            Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
+                          }
+                        }
+                      }}
+                      style={{
+                        padding: '0.6rem 1.2rem',
+                        background: isProcessing ? '#475569' : 'var(--accent-blue)',
+                        color: 'white',
+                        border: 'none',
+                        borderRadius: '8px',
+                        cursor: isProcessing ? 'wait' : 'pointer',
+                        fontWeight: 'bold',
+                        fontSize: '0.9rem',
+                        minWidth: '140px',
+                        opacity: isProcessing ? 0.8 : 1,
+                        transition: 'all 0.2s ease'
+                      }}
+                    >
+                      {isProcessing ? "⚙️ Processing..." : tool.label}
+                    </button>
+                  );
+                })}
               </div>
             );
           }
