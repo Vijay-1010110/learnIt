@@ -99,4 +99,11 @@ Whenever a lesson or chapter is audited, fixed, or approved by the user, we log:
 
 ---
 
+### Entry 13 — [Content & UI Layout] KaTeX Math Scrollbar & Tool Spacing
+- **Initial Flaw**: Long inline descriptive text inside KaTeX `\text{...}` blocks (`\text{Line} = \{ \text{Infinite Points Following Rule } Y = X \}`) caused horizontal scrollbars on the left text container, and a large `2rem` gap separated the SVG playground from its controls.
+- **Fix Applied**: Simplified KaTeX block math to concise implication notation (`\text{Line } Y = X \implies \text{Infinite Points}`) and reduced playground-to-tools flex gap from `2rem` to `0.75rem`.
+- **Distilled Rule**: Avoid long text strings inside KaTeX `\text{...}` blocks. Keep math equations concise so they wrap/fit within text containers without horizontal scrollbars, and keep tool gaps tight (`0.75rem`) below interactive scenes.
+
+---
+
 *Note: As new chapters are approved or revised, append new entries above and update `.agents/AGENTS.md`.*

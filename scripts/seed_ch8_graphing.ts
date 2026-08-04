@@ -392,39 +392,65 @@ function getL3S2Config() {
         schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
         objects: [
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
-            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 25, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Infinite Points: Train Moving Along Line Y = X</text>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 18, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Infinite Points: Train Moving Along Line Y = X</text>` } },
             
-            { id: "line_track", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
+            { id: "line_track", assetType: "raw_svg", baseX: 370, baseY: 270, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `
             <g font-family="sans-serif">
-                <!-- Grid Ticks -->
-                <line x1="30" y1="-5" x2="30" y2="5" stroke="#3b82f6" stroke-width="2"/>
-                <text x="30" y="18" font-size="10" fill="#60a5fa" text-anchor="middle">1</text>
-                <line x1="60" y1="-5" x2="60" y2="5" stroke="#3b82f6" stroke-width="2"/>
-                <text x="60" y="18" font-size="10" fill="#60a5fa" text-anchor="middle">2</text>
-                <line x1="90" y1="-5" x2="90" y2="5" stroke="#3b82f6" stroke-width="2"/>
-                <text x="90" y="18" font-size="10" fill="#60a5fa" text-anchor="middle">3</text>
-                
-                <line x1="-5" y1="-30" x2="5" y2="-30" stroke="#10b981" stroke-width="2"/>
-                <text x="-14" y="-26" font-size="10" fill="#34d399" text-anchor="middle">1</text>
-                <line x1="-5" y1="-60" x2="5" y2="-60" stroke="#10b981" stroke-width="2"/>
-                <text x="-14" y="-56" font-size="10" fill="#34d399" text-anchor="middle">2</text>
-                <line x1="-5" y1="-90" x2="5" y2="-90" stroke="#10b981" stroke-width="2"/>
-                <text x="-14" y="-86" font-size="10" fill="#34d399" text-anchor="middle">3</text>
+                <!-- Grid Lines (65px per unit) -->
+                <g stroke="#334155" stroke-width="1" stroke-dasharray="5,5">
+                    <line x1="65" y1="-235" x2="65" y2="70"/>
+                    <line x1="130" y1="-235" x2="130" y2="70"/>
+                    <line x1="195" y1="-235" x2="195" y2="70"/>
+                    <line x1="-65" y1="-235" x2="-65" y2="70"/>
+                    <line x1="-95" y1="-65" x2="235" y2="-65"/>
+                    <line x1="-95" y1="-130" x2="235" y2="-130"/>
+                    <line x1="-95" y1="-195" x2="235" y2="-195"/>
+                    <line x1="-95" y1="65" x2="235" y2="65"/>
+                </g>
 
-                <!-- Axes -->
-                <line x1="-350" y1="0" x2="350" y2="0" stroke="#3b82f6" stroke-width="3"/>
-                <line x1="0" y1="-120" x2="0" y2="120" stroke="#10b981" stroke-width="3"/>
-                <!-- Line Y = X (Gold) -->
-                <line x1="-150" y1="150" x2="150" y2="-150" stroke="#475569" stroke-width="6"/>
-                <line x1="-150" y1="150" x2="150" y2="-150" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="8,4"/>
+                <!-- Axes (Enlarged 65px per unit, truncated to -1.5) -->
+                <line x1="-95" y1="0" x2="235" y2="0" stroke="#3b82f6" stroke-width="4"/>
+                <line x1="0" y1="95" x2="0" y2="-235" stroke="#10b981" stroke-width="4"/>
+                <circle cx="0" cy="0" r="6" fill="#f59e0b"/>
+                <text x="-16" y="20" font-size="13" font-weight="bold" fill="#94a3b8">0</text>
+
+                <!-- X-Axis Unit Numbers 1, 2, 3 -->
+                <line x1="65" y1="-7" x2="65" y2="7" stroke="#3b82f6" stroke-width="3"/>
+                <text x="65" y="24" font-size="14" font-weight="bold" fill="#60a5fa" text-anchor="middle">1</text>
+
+                <line x1="130" y1="-7" x2="130" y2="7" stroke="#3b82f6" stroke-width="3"/>
+                <text x="130" y="24" font-size="14" font-weight="bold" fill="#60a5fa" text-anchor="middle">2</text>
+
+                <line x1="195" y1="-7" x2="195" y2="7" stroke="#3b82f6" stroke-width="3"/>
+                <text x="195" y="24" font-size="14" font-weight="bold" fill="#60a5fa" text-anchor="middle">3</text>
+
+                <line x1="-65" y1="-7" x2="-65" y2="7" stroke="#3b82f6" stroke-width="3"/>
+                <text x="-65" y="24" font-size="14" font-weight="bold" fill="#94a3b8" text-anchor="middle">-1</text>
+
+                <!-- Y-Axis Unit Numbers 1, 2, 3 -->
+                <line x1="-7" y1="-65" x2="7" y2="-65" stroke="#10b981" stroke-width="3"/>
+                <text x="-20" y="-60" font-size="14" font-weight="bold" fill="#34d399" text-anchor="middle">1</text>
+
+                <line x1="-7" y1="-130" x2="7" y2="-130" stroke="#10b981" stroke-width="3"/>
+                <text x="-20" y="-125" font-size="14" font-weight="bold" fill="#34d399" text-anchor="middle">2</text>
+
+                <line x1="-7" y1="-195" x2="7" y2="-195" stroke="#10b981" stroke-width="3"/>
+                <text x="-20" y="-190" font-size="14" font-weight="bold" fill="#34d399" text-anchor="middle">3</text>
+
+                <line x1="-7" y1="65" x2="7" y2="65" stroke="#10b981" stroke-width="3"/>
+                <text x="-24" y="70" font-size="14" font-weight="bold" fill="#94a3b8" text-anchor="middle">-1</text>
+
+                <!-- Line Track Y = X (Gold) -->
+                <line x1="-80" y1="80" x2="225" y2="-225" stroke="#475569" stroke-width="7"/>
+                <line x1="-80" y1="80" x2="225" y2="-225" stroke="#f59e0b" stroke-width="4" stroke-dasharray="8,4"/>
             </g>` } },
 
             // Train position on line
-            { id: "train_obj", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"><circle cx="0" cy="0" r="12" fill="#f59e0b"/></g>` }, bindings: [{ property: "customProps.svgContent", expression: "'<g font-family=\"sans-serif\"><rect x=\"' + (pos * 30 - 18) + '\" y=\"' + (-pos * 30 - 12) + '\" width=\"36\" height=\"24\" rx=\"6\" fill=\"#f59e0b\" stroke=\"#78350f\" stroke-width=\"2\"/><text x=\"' + (pos * 30) + '\" y=\"' + (-pos * 30 + 4) + '\" font-size=\"14\" text-anchor=\"middle\">🚂</text><rect x=\"' + (pos * 30 - 50) + '\" y=\"' + (-pos * 30 - 36) + '\" width=\"100\" height=\"20\" rx=\"4\" fill=\"#0f172a\" stroke=\"#f59e0b\" stroke-width=\"1.5\"/><text x=\"' + (pos * 30) + '\" y=\"' + (-pos * 30 - 22) + '\" font-size=\"11\" font-weight=\"bold\" fill=\"#f59e0b\" text-anchor=\"middle\">Pos: (' + pos + ', ' + pos + ')</text></g>'" }] }
+            { id: "train_obj", assetType: "raw_svg", baseX: 370, baseY: 270, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"><circle cx="0" cy="0" r="12" fill="#f59e0b"/></g>` }, bindings: [{ property: "customProps.svgContent", expression: "'<g font-family=\"sans-serif\"><rect x=\"' + (pos * 65 - 20) + '\" y=\"' + (-pos * 65 - 14) + '\" width=\"40\" height=\"28\" rx=\"6\" fill=\"#f59e0b\" stroke=\"#78350f\" stroke-width=\"2\"/><text x=\"' + (pos * 65) + '\" y=\"' + (-pos * 65 + 5) + '\" font-size=\"16\" text-anchor=\"middle\">🚂</text><rect x=\"' + (pos * 65 - 55) + '\" y=\"' + (-pos * 65 - 42) + '\" width=\"110\" height=\"22\" rx=\"5\" fill=\"#0f172a\" stroke=\"#f59e0b\" stroke-width=\"1.5\"/><text x=\"' + (pos * 65) + '\" y=\"' + (-pos * 65 - 27) + '\" font-size=\"12\" font-weight=\"bold\" fill=\"#f59e0b\" text-anchor=\"middle\">Pos: (' + pos + ', ' + pos + ')</text></g>'" }] }
         ],
         variables: [ { id: "pos", value: 0 }, { id: "_completed", value: false } ],
         tools: [
-            { id: "slider", type: "SLIDER", targetVariableId: "pos", label: "Move Train Along Track", min: -4, max: 4, step: 1, defaultValue: 0, actionExpr: "pos = _val; _completed = (pos >= 3) ? true : _completed" }
+            { id: "slider", type: "SLIDER", targetVariableId: "pos", label: "Move Train Along Track", min: -1, max: 3, step: 1, defaultValue: 0, actionExpr: "pos = _val; _completed = (pos >= 3) ? true : _completed" }
         ]
     };
 }
@@ -579,7 +605,7 @@ const slideContentsEn = [
     // Lesson 3 (2 slides)
     [
         "We know how to plot single points. But what happens if we plot a series of points that follow a specific rule?\n\nLet's test the rule: *\"The Y value is exactly equal to the X value.\"*\n$$\n Y = X \n$$\n\nClick the buttons below to plot points and discover the pattern they create!",
-        "A line isn't just three points; it is made up of **infinite points** that follow the rule — even the fractions between whole numbers!\n\n$$\n\\text{Line} = \\{ \\text{Infinite Points Following Rule } Y = X \\}\n$$\n\nScrub the slider below to move the train along our line and watch its coordinates update in real time!"
+        "A line isn't just three points; it is made up of **infinite points** that follow the rule — even the fractions between whole numbers!\n\n$$\n\\text{Line } Y = X \\implies \\text{Infinite Points}\n$$\n\nScrub the slider below to move the train along our line and watch its coordinates update in real time!"
     ],
     // Lesson 4 (2 slides)
     [
@@ -608,7 +634,7 @@ const slideContentsHi = [
     // Lesson 3 (2 slides)
     [
         "हम सिंगल पॉइंट्स को प्लॉट करना जानते हैं। लेकिन क्या होगा यदि हम कई पॉइंट्स प्लॉट करें जो एक विशेष नियम (rule) का पालन करते हैं?\n\nआइए इस नियम को आज़माएँ: *\"Y की वैल्यू X की वैल्यू के बिल्कुल बराबर है।\"*\n$$\n Y = X \n$$\n\nपॉइंट्स प्लॉट करने और उनके द्वारा बनाए गए पैटर्न की खोज के लिए नीचे दिए गए बटनों पर क्लिक करें!",
-        "एक रेखा सिर्फ तीन पॉइंट्स नहीं होती; यह **अनंत (infinite) पॉइंट्स** से बनी होती है जो नियम का पालन करते हैं — यहाँ तक कि पूर्ण संख्याओं के बीच के भिन्न (fractions) भी!\n\n$$\n\\text{Line} = \\{ \\text{अनंत पॉइंट्स जो नियम } Y = X \\text{ का पालन करते हैं} \\}\n$$\n\nहमारी रेखा पर ट्रेन को आगे बढ़ाने और इसके कोऑर्डिनेट्स को लाइव देखने के लिए स्लाइडर को खिसकाएं!"
+        "एक रेखा सिर्फ तीन पॉइंट्स नहीं होती; यह **अनंत (infinite) पॉइंट्स** से बनी होती है जो नियम का पालन करते हैं — यहाँ तक कि पूर्ण संख्याओं के बीच के भिन्न (fractions) भी!\n\n$$\n\\text{Line } Y = X \\implies \\text{अनंत पॉइंट्स}\n$$\n\nहमारी रेखा पर ट्रेन को आगे बढ़ाने और इसके कोऑर्डिनेट्स को लाइव देखने के लिए स्लाइडर को खिसकाएं!"
     ],
     // Lesson 4 (2 slides)
     [

@@ -68,6 +68,21 @@ async function main() {
     await page.screenshot({ path: outStep });
     console.log(`Saved Lesson 3 Slide 1 snapshot with unit numbers to: ${outStep}`);
 
+    // Click Continue to go to Slide 2
+    const contButtons = await page.$$('button');
+    for (const b of contButtons) {
+        const txt = await page.evaluate(el => el.textContent, b);
+        if (txt && txt.includes('Continue')) {
+            await b.click();
+            await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1500)));
+            break;
+        }
+    }
+
+    const outSlide2 = path.join(artifactDir, `ch8_l3_slide2_units.png`);
+    await page.screenshot({ path: outSlide2 });
+    console.log(`Saved Lesson 3 Slide 2 snapshot to: ${outSlide2}`);
+
     await browser.close();
 }
 
