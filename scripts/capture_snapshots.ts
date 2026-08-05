@@ -43,18 +43,31 @@ async function main() {
         secure: false
     });
 
-    for (let i = 0; i < chapter.lessons.length; i++) {
-        const lesson = chapter.lessons[i];
-        const url = `http://localhost:3000/lessons/${lesson.id}`;
-        console.log(`Navigating to Lesson ${i + 1}: ${lesson.title}`);
+    // Lesson 6 (Finding Angles)
+    const lesson = chapter.lessons[5];
+    const url = `http://localhost:3000/lessons/${lesson.id}`;
+    console.log(`Navigating to Lesson 6: ${lesson.title}`);
 
-        await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
-        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
+    await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
+    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
 
-        const outPath = path.join(artifactDir, `ch10_redesigned_l${i + 1}_snapshot.png`);
-        await page.screenshot({ path: outPath });
-        console.log(`Captured Lesson ${i + 1} snapshot to: ${outPath}`);
+    // Step 1: Click "Reverse (Inverse Sine) 🔄"
+    let btn = await page.$('button');
+    if (btn) {
+        await btn.click();
+        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 600)));
     }
+
+    // Step 2: Click "Calculate Angle 🧮"
+    btn = await page.$('button');
+    if (btn) {
+        await btn.click();
+        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 800)));
+    }
+
+    const outPath = path.join(artifactDir, `ch10_l6_angle_arc_fixed_snapshot.png`);
+    await page.screenshot({ path: outPath });
+    console.log(`Captured Lesson 6 State 3 snapshot to: ${outPath}`);
 
     await browser.close();
 }
