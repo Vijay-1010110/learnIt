@@ -13,12 +13,12 @@ async function main() {
     }
 
     const chapter = await prisma.chapter.findFirst({
-        where: { order: 9, title: { contains: "Inequalities" } },
+        where: { order: 10, title: { contains: "Trigonometry" } },
         include: { lessons: { include: { slides: true }, orderBy: { order: 'asc' } } }
     });
 
     if (!chapter || !chapter.lessons.length) {
-        console.error("Chapter 9 Inequalities not found.");
+        console.error("Chapter 10 Trigonometry Basics not found.");
         return;
     }
 
@@ -43,17 +43,23 @@ async function main() {
         secure: false
     });
 
-    // Lesson 4 is 2D Inequalities
-    const lesson = chapter.lessons[3];
+    const lesson = chapter.lessons[0];
     const url = `http://localhost:3000/lessons/${lesson.id}`;
-    console.log(`Navigating to Lesson 4: ${lesson.title}`);
+    console.log(`Navigating to Lesson 1: ${lesson.title}`);
 
     await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
     await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
 
-    const outPath = path.join(artifactDir, `ch9_no_scrollbar_l4_snapshot.png`);
+    // Click Next button to advance to State 2 (Stand at Angle)
+    const btn = await page.$('button');
+    if (btn) {
+        await btn.click();
+        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 800)));
+    }
+
+    const outPath = path.join(artifactDir, `ch10_trig_l1_state2_snapshot.png`);
     await page.screenshot({ path: outPath });
-    console.log(`Captured fixed snapshot to: ${outPath}`);
+    console.log(`Captured State 2 snapshot to: ${outPath}`);
 
     await browser.close();
 }
