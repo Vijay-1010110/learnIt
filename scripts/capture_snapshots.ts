@@ -43,31 +43,32 @@ async function main() {
         secure: false
     });
 
-    // Lesson 6 (Finding Angles)
-    const lesson = chapter.lessons[5];
+    // Lesson 2: Pythagoras Theorem
+    const lesson = chapter.lessons[1];
     const url = `http://localhost:3000/lessons/${lesson.id}`;
-    console.log(`Navigating to Lesson 6: ${lesson.title}`);
+    console.log(`Navigating to Lesson 2: ${lesson.title}`);
 
     await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
     await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
 
-    // Step 1: Click "Reverse (Inverse Sine) 🔄"
+    // Step 1 -> Step 2
     let btn = await page.$('button');
-    if (btn) {
-        await btn.click();
-        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 600)));
-    }
+    if (btn) await btn.click();
+    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 600)));
 
-    // Step 2: Click "Calculate Angle 🧮"
+    // Step 2 -> Step 3
     btn = await page.$('button');
-    if (btn) {
-        await btn.click();
-        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 800)));
-    }
+    if (btn) await btn.click();
+    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 600)));
 
-    const outPath = path.join(artifactDir, `ch10_l6_angle_arc_fixed_snapshot.png`);
+    // Step 3 -> Step 4 (Combine Areas into Hypotenuse Square)
+    btn = await page.$('button');
+    if (btn) await btn.click();
+    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 800)));
+
+    const outPath = path.join(artifactDir, `ch10_l2_step4_fixed_snapshot.png`);
     await page.screenshot({ path: outPath });
-    console.log(`Captured Lesson 6 State 3 snapshot to: ${outPath}`);
+    console.log(`Captured Lesson 2 Step 4 snapshot to: ${outPath}`);
 
     await browser.close();
 }
