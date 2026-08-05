@@ -43,23 +43,18 @@ async function main() {
         secure: false
     });
 
-    const lesson = chapter.lessons[0];
-    const url = `http://localhost:3000/lessons/${lesson.id}`;
-    console.log(`Navigating to Lesson 1: ${lesson.title}`);
+    for (let i = 0; i < chapter.lessons.length; i++) {
+        const lesson = chapter.lessons[i];
+        const url = `http://localhost:3000/lessons/${lesson.id}`;
+        console.log(`Navigating to Lesson ${i + 1}: ${lesson.title}`);
 
-    await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
-    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
+        await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
+        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
 
-    // Click Next button to advance to State 2 (Stand at Angle)
-    const btn = await page.$('button');
-    if (btn) {
-        await btn.click();
-        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 800)));
+        const outPath = path.join(artifactDir, `ch10_redesigned_l${i + 1}_snapshot.png`);
+        await page.screenshot({ path: outPath });
+        console.log(`Captured Lesson ${i + 1} snapshot to: ${outPath}`);
     }
-
-    const outPath = path.join(artifactDir, `ch10_trig_l1_state2_snapshot.png`);
-    await page.screenshot({ path: outPath });
-    console.log(`Captured State 2 snapshot to: ${outPath}`);
 
     await browser.close();
 }
