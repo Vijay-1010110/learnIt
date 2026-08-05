@@ -238,10 +238,22 @@ a {
   background-color: rgba(0, 0, 0, 0.3) !important;
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
   border-radius: 12px !important;
-  padding: 1.5rem !important;
-  margin: 1.5rem 0 !important;
+  padding: 1.25rem 1.5rem !important;
+  margin: 1.25rem 0 !important;
   overflow-x: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
   box-shadow: inset 0 4px 6px rgba(0, 0, 0, 0.2) !important;
+}
+
+.math-display::-webkit-scrollbar,
+.math.math-display::-webkit-scrollbar,
+.katex-display::-webkit-scrollbar,
+.markdown-body .katex-display::-webkit-scrollbar,
+.markdown-body .math-display::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 [data-theme='light'] .math-display,

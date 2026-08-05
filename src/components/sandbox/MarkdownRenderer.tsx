@@ -103,7 +103,16 @@ export default function MarkdownRenderer({ content, language }: MarkdownRenderer
           width: max-content !important;
           max-width: 100% !important;
           overflow-x: auto !important;
+          scrollbar-width: none !important;
+          -ms-overflow-style: none !important;
           text-align: left !important;
+        }
+
+        .markdown-body .math-display::-webkit-scrollbar,
+        .markdown-body .katex-display::-webkit-scrollbar {
+          display: none !important;
+          width: 0 !important;
+          height: 0 !important;
         }
         
         [data-theme='light'] .markdown-body .math-display,
