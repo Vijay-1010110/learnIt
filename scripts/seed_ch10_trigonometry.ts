@@ -35,8 +35,8 @@ function getL2S1Config() {
             { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
             { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 18, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">Pythagoras Theorem: a² + b² = c²</text>` } },
             
-            { id: "pythagoras_scene", assetType: "raw_svg", baseX: 400, baseY: 230, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"></g>` }, bindings: [
-                { property: "customProps.svgContent", expression: "step == 1 ? '<g font-family=\"sans-serif\"><polygon points=\"-42,20 42,20 42,-92\" fill=\"rgba(30, 41, 59, 0.85)\" stroke=\"#38bdf8\" stroke-width=\"3.5\"/><rect x=\"26\" y=\"4\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\"/><rect x=\"-65\" y=\"35\" width=\"130\" height=\"30\" rx=\"6\" fill=\"#1e293b\" stroke=\"#10b981\" stroke-width=\"1.5\"/><text x=\"0\" y=\"55\" font-size=\"14\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">Side a = 3</text><rect x=\"60\" y=\"-45\" width=\"130\" height=\"30\" rx=\"6\" fill=\"#1e293b\" stroke=\"#f43f5e\" stroke-width=\"1.5\"/><text x=\"125\" y=\"-25\" font-size=\"14\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">Side b = 4</text><rect x=\"-75\" y=\"-50\" width=\"130\" height=\"30\" rx=\"6\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/><text x=\"-10\" y=\"-30\" font-size=\"14\" font-weight=\"bold\" fill=\"#38bdf8\" text-anchor=\"middle\">Hypotenuse c = 5</text></g>' : step == 2 ? '<g font-family=\"sans-serif\"><polygon points=\"-42,20 42,20 42,-92\" fill=\"rgba(30, 41, 59, 0.85)\" stroke=\"#38bdf8\" stroke-width=\"3.5\"/><rect x=\"26\" y=\"4\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\"/><rect x=\"-42\" y=\"20\" width=\"84\" height=\"84\" fill=\"rgba(16, 185, 129, 0.3)\" stroke=\"#10b981\" stroke-width=\"3\"/><text x=\"0\" y=\"55\" font-size=\"14\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">Square A</text><text x=\"0\" y=\"74\" font-size=\"15\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">3² = 9</text></g>' : step == 3 ? '<g font-family=\"sans-serif\"><polygon points=\"-42,20 42,20 42,-92\" fill=\"rgba(30, 41, 59, 0.85)\" stroke=\"#38bdf8\" stroke-width=\"3.5\"/><rect x=\"26\" y=\"4\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\"/><rect x=\"-42\" y=\"20\" width=\"84\" height=\"84\" fill=\"rgba(16, 185, 129, 0.3)\" stroke=\"#10b981\" stroke-width=\"3\"/><text x=\"0\" y=\"55\" font-size=\"14\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">Square A</text><text x=\"0\" y=\"74\" font-size=\"15\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">3² = 9</text><rect x=\"42\" y=\"-92\" width=\"112\" height=\"112\" fill=\"rgba(244, 63, 94, 0.3)\" stroke=\"#f43f5e\" stroke-width=\"3\"/><text x=\"98\" y=\"-45\" font-size=\"14\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">Square B</text><text x=\"98\" y=\"-26\" font-size=\"15\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">4² = 16</text></g>' : '<g font-family=\"sans-serif\"><polygon points=\"-42,20 42,20 42,-92\" fill=\"rgba(30, 41, 59, 0.85)\" stroke=\"#38bdf8\" stroke-width=\"3.5\"/><rect x=\"26\" y=\"4\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\"/><rect x=\"-42\" y=\"20\" width=\"84\" height=\"84\" fill=\"rgba(16, 185, 129, 0.3)\" stroke=\"#10b981\" stroke-width=\"3\"/><text x=\"0\" y=\"55\" font-size=\"14\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">Square A</text><text x=\"0\" y=\"74\" font-size=\"15\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">3² = 9</text><rect x=\"42\" y=\"-92\" width=\"112\" height=\"112\" fill=\"rgba(244, 63, 94, 0.3)\" stroke=\"#f43f5e\" stroke-width=\"3\"/><text x=\"98\" y=\"-45\" font-size=\"14\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">Square B</text><text x=\"98\" y=\"-26\" font-size=\"15\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">4² = 16</text><g transform=\"rotate(-53.13, -42, 20)\"><rect x=\"-42\" y=\"-120\" width=\"140\" height=\"140\" fill=\"rgba(245, 158, 11, 0.35)\" stroke=\"#f59e0b\" stroke-width=\"3.5\"/><text x=\"28\" y=\"-60\" font-size=\"14\" font-weight=\"bold\" fill=\"#f59e0b\" text-anchor=\"middle\">Square C</text><text x=\"28\" y=\"-40\" font-size=\"16\" font-weight=\"bold\" fill=\"#f59e0b\" text-anchor=\"middle\">c² = 25</text><text x=\"28\" y=\"-20\" font-size=\"13\" font-weight=\"bold\" fill=\"#f59e0b\" text-anchor=\"middle\">(c = 5)</text></g><rect x=\"-210\" y=\"-185\" width=\"420\" height=\"38\" rx=\"8\" fill=\"#0f172a\" stroke=\"#f59e0b\" stroke-width=\"2\"/><text x=\"0\" y=\"-160\" font-size=\"15\" font-weight=\"bold\" fill=\"#f59e0b\" text-anchor=\"middle\">Square A (9) + Square B (16) = Square C (25) ➔ c = 5</text></g>'" }
+            { id: "pythagoras_scene", assetType: "raw_svg", baseX: 400, baseY: 200, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"></g>` }, bindings: [
+                { property: "customProps.svgContent", expression: "step == 1 ? '<g font-family=\"sans-serif\"><polygon points=\"-42,20 42,20 42,-92\" fill=\"rgba(30, 41, 59, 0.85)\" stroke=\"#38bdf8\" stroke-width=\"3.5\"/><rect x=\"26\" y=\"4\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\"/><rect x=\"-65\" y=\"35\" width=\"130\" height=\"30\" rx=\"6\" fill=\"#1e293b\" stroke=\"#10b981\" stroke-width=\"1.5\"/><text x=\"0\" y=\"55\" font-size=\"14\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">Side a = 3</text><rect x=\"60\" y=\"-45\" width=\"130\" height=\"30\" rx=\"6\" fill=\"#1e293b\" stroke=\"#f43f5e\" stroke-width=\"1.5\"/><text x=\"125\" y=\"-25\" font-size=\"14\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">Side b = 4</text><rect x=\"-75\" y=\"-50\" width=\"130\" height=\"30\" rx=\"6\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/><text x=\"-10\" y=\"-30\" font-size=\"14\" font-weight=\"bold\" fill=\"#38bdf8\" text-anchor=\"middle\">Hypotenuse c = 5</text></g>' : step == 2 ? '<g font-family=\"sans-serif\"><polygon points=\"-42,20 42,20 42,-92\" fill=\"rgba(30, 41, 59, 0.85)\" stroke=\"#38bdf8\" stroke-width=\"3.5\"/><rect x=\"26\" y=\"4\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\"/><rect x=\"-42\" y=\"20\" width=\"84\" height=\"84\" fill=\"rgba(16, 185, 129, 0.3)\" stroke=\"#10b981\" stroke-width=\"3\"/><text x=\"0\" y=\"55\" font-size=\"14\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">Square A</text><text x=\"0\" y=\"74\" font-size=\"15\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">3² = 9</text></g>' : step == 3 ? '<g font-family=\"sans-serif\"><polygon points=\"-42,20 42,20 42,-92\" fill=\"rgba(30, 41, 59, 0.85)\" stroke=\"#38bdf8\" stroke-width=\"3.5\"/><rect x=\"26\" y=\"4\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\"/><rect x=\"-42\" y=\"20\" width=\"84\" height=\"84\" fill=\"rgba(16, 185, 129, 0.3)\" stroke=\"#10b981\" stroke-width=\"3\"/><text x=\"0\" y=\"55\" font-size=\"14\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">Square A</text><text x=\"0\" y=\"74\" font-size=\"15\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">3² = 9</text><rect x=\"42\" y=\"-92\" width=\"112\" height=\"112\" fill=\"rgba(244, 63, 94, 0.3)\" stroke=\"#f43f5e\" stroke-width=\"3\"/><text x=\"98\" y=\"-45\" font-size=\"14\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">Square B</text><text x=\"98\" y=\"-26\" font-size=\"15\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">4² = 16</text></g>' : '<g font-family=\"sans-serif\"><polygon points=\"-42,20 42,20 42,-92\" fill=\"rgba(30, 41, 59, 0.85)\" stroke=\"#38bdf8\" stroke-width=\"3.5\"/><rect x=\"26\" y=\"4\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\"/><rect x=\"-42\" y=\"20\" width=\"84\" height=\"84\" fill=\"rgba(16, 185, 129, 0.3)\" stroke=\"#10b981\" stroke-width=\"3\"/><text x=\"0\" y=\"55\" font-size=\"14\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">Square A</text><text x=\"0\" y=\"74\" font-size=\"15\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">3² = 9</text><rect x=\"42\" y=\"-92\" width=\"112\" height=\"112\" fill=\"rgba(244, 63, 94, 0.3)\" stroke=\"#f43f5e\" stroke-width=\"3\"/><text x=\"98\" y=\"-45\" font-size=\"14\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">Square B</text><text x=\"98\" y=\"-26\" font-size=\"15\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">4² = 16</text><g transform=\"rotate(-53.13, -42, 20)\"><rect x=\"-42\" y=\"-120\" width=\"140\" height=\"140\" fill=\"rgba(245, 158, 11, 0.35)\" stroke=\"#f59e0b\" stroke-width=\"3.5\"/><text x=\"28\" y=\"-60\" font-size=\"14\" font-weight=\"bold\" fill=\"#f59e0b\" text-anchor=\"middle\">Square C</text><text x=\"28\" y=\"-40\" font-size=\"16\" font-weight=\"bold\" fill=\"#f59e0b\" text-anchor=\"middle\">c² = 25</text><text x=\"28\" y=\"-20\" font-size=\"13\" font-weight=\"bold\" fill=\"#f59e0b\" text-anchor=\"middle\">(c = 5)</text></g><rect x=\"-240\" y=\"115\" width=\"480\" height=\"42\" rx=\"10\" fill=\"#0f172a\" stroke=\"#f59e0b\" stroke-width=\"2.5\"/><text x=\"0\" y=\"141\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\"><tspan fill=\"#34d399\">Square A (9)</tspan><tspan fill=\"#cbd5e1\"> + </tspan><tspan fill=\"#fca5a5\">Square B (16)</tspan><tspan fill=\"#cbd5e1\"> = </tspan><tspan fill=\"#f59e0b\">Square C (25)</tspan><tspan fill=\"#38bdf8\">  ➔  c = 5</tspan></text></g>'" }
             ] }
         ],
         variables: [ { id: "step", value: 1 }, { id: "_completed", value: false } ],
@@ -44,6 +44,27 @@ function getL2S1Config() {
             { id: "b1", type: "BUTTON", label: "Build Square A (3²) 🟩", actionExpr: "step = 2", visibleWhen: "step == 1" },
             { id: "b2", type: "BUTTON", label: "Build Square B (4²) 🟥", actionExpr: "step = 3", visibleWhen: "step == 2" },
             { id: "b3", type: "BUTTON", label: "Combine Areas Into Hypotenuse Square (c²) 🟨", actionExpr: "step = 4; _completed = true", visibleWhen: "step == 3" }
+        ]
+    };
+}
+
+function getL2S2Config() {
+    return {
+        schemaVersion: 2, playgroundType: "SVG_SCENE", requireCompletion: true, viewBox: "0 0 800 400",
+        objects: [
+            { id: "bg", assetType: "raw_svg", baseX: 0, baseY: 0, baseScale: 1, baseColor: "#0f172a", customProps: { svgContent: `<rect width="800" height="400" fill="#0f172a"/>` } },
+            { id: "status_hdr", assetType: "raw_svg", baseX: 400, baseY: 22, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<text x="0" y="0" font-family="sans-serif" font-size="17" font-weight="bold" fill="#60a5fa" text-anchor="middle">Step-by-Step Mathematical Derivation</text>` } },
+            
+            { id: "math_step_scene", assetType: "raw_svg", baseX: 400, baseY: 210, baseScale: 1, baseColor: "#fff", customProps: { svgContent: `<g font-family="sans-serif"></g>` }, bindings: [
+                { property: "customProps.svgContent", expression: "m_step == 1 ? '<g font-family=\"sans-serif\"><rect x=\"-240\" y=\"-85\" width=\"480\" height=\"150\" rx=\"14\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"0\" y=\"-42\" font-size=\"18\" font-weight=\"bold\" fill=\"#38bdf8\" text-anchor=\"middle\">Step 1: Identify Given Side Lengths</text><text x=\"0\" y=\"2\" font-size=\"22\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">Side a = 3   |   Side b = 4</text><text x=\"0\" y=\"42\" font-size=\"15\" fill=\"#cbd5e1\" text-anchor=\"middle\">Objective: Calculate Hypotenuse (c)</text></g>' : m_step == 2 ? '<g font-family=\"sans-serif\"><rect x=\"-240\" y=\"-85\" width=\"480\" height=\"150\" rx=\"14\" fill=\"#1e293b\" stroke=\"#f59e0b\" stroke-width=\"2.5\"/><text x=\"0\" y=\"-42\" font-size=\"18\" font-weight=\"bold\" fill=\"#f59e0b\" text-anchor=\"middle\">Step 2: State Pythagoras Formula</text><text x=\"0\" y=\"12\" font-size=\"28\" font-weight=\"bold\" fill=\"#f59e0b\" text-anchor=\"middle\">a² + b² = c²</text></g>' : m_step == 3 ? '<g font-family=\"sans-serif\"><rect x=\"-250\" y=\"-95\" width=\"500\" height=\"170\" rx=\"14\" fill=\"#1e293b\" stroke=\"#f43f5e\" stroke-width=\"2.5\"/><text x=\"0\" y=\"-55\" font-size=\"18\" font-weight=\"bold\" fill=\"#f43f5e\" text-anchor=\"middle\">Step 3: Substitute Values & Square Terms</text><text x=\"0\" y=\"-12\" font-size=\"22\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">3² + 4² = c²</text><text x=\"0\" y=\"38\" font-size=\"24\" font-weight=\"bold\" fill=\"#fca5a5\" text-anchor=\"middle\">9 + 16 = c²</text></g>' : m_step == 4 ? '<g font-family=\"sans-serif\"><rect x=\"-240\" y=\"-85\" width=\"480\" height=\"150\" rx=\"14\" fill=\"#1e293b\" stroke=\"#10b981\" stroke-width=\"2.5\"/><text x=\"0\" y=\"-42\" font-size=\"18\" font-weight=\"bold\" fill=\"#10b981\" text-anchor=\"middle\">Step 4: Combine Square Areas</text><text x=\"0\" y=\"18\" font-size=\"30\" font-weight=\"bold\" fill=\"#34d399\" text-anchor=\"middle\">25 = c²</text></g>' : '<g font-family=\"sans-serif\"><rect x=\"-260\" y=\"-105\" width=\"520\" height=\"190\" rx=\"16\" fill=\"#1e293b\" stroke=\"#10b981\" stroke-width=\"3.5\"/><text x=\"0\" y=\"-60\" font-size=\"18\" font-weight=\"bold\" fill=\"#10b981\" text-anchor=\"middle\">Step 5: Take Square Root of Both Sides</text><text x=\"0\" y=\"-15\" font-size=\"24\" font-weight=\"bold\" fill=\"#38bdf8\" text-anchor=\"middle\">c = √25</text><text x=\"0\" y=\"42\" font-size=\"34\" font-weight=\"bold\" fill=\"#f59e0b\" text-anchor=\"middle\">c = 5</text></g>'" }
+            ] }
+        ],
+        variables: [ { id: "m_step", value: 1 }, { id: "_completed", value: false } ],
+        tools: [
+            { id: "b_m1", type: "BUTTON", label: "Step 2: Apply Formula (a² + b² = c²) 📐", actionExpr: "m_step = 2", visibleWhen: "m_step == 1" },
+            { id: "b_m2", type: "BUTTON", label: "Step 3: Substitute & Square (3² + 4²) ✏️", actionExpr: "m_step = 3", visibleWhen: "m_step == 2" },
+            { id: "b_m3", type: "BUTTON", label: "Step 4: Combine Areas (9 + 16 = 25) ➕", actionExpr: "m_step = 4", visibleWhen: "m_step == 3" },
+            { id: "b_m4", type: "BUTTON", label: "Step 5: Take Square Root (c = √25 = 5) 🚀", actionExpr: "m_step = 5; _completed = true", visibleWhen: "m_step == 4" }
         ]
     };
 }
@@ -171,7 +192,8 @@ const slideContentsEn = [
     ],
     // Lesson 2
     [
-        "If you walk 3 blocks east, then 4 blocks north, how far are you from where you started in a straight line?\n\nPythagoras discovered that building squares on the two shorter sides equals the square of the longest side:\n\n$$\na^2 + b^2 = c^2\n$$\n\n$$\n3^2 + 4^2 = 9 + 16 = 25 \\implies c = 5\n$$\n\nClick the buttons below to build the physical squares and combine their areas!"
+        "If you walk 3 blocks east, then 4 blocks north, how far are you from where you started in a straight line?\n\nPythagoras discovered that building squares on the two shorter sides equals the square of the longest side:\n\n$$\na^2 + b^2 = c^2\n$$\n\nClick the buttons below to build the physical squares and combine their areas!",
+        "Now let us construct the exact mathematical steps to calculate the hypotenuse algebraically:\n\n1. **Identify Given Sides**: $a = 3, \\, b = 4$\n2. **Apply Pythagoras Formula**: $a^2 + b^2 = c^2$\n3. **Substitute & Square**: $3^2 + 4^2 = c^2 \\implies 9 + 16 = c^2$\n4. **Combine Areas**: $25 = c^2$\n5. **Take Square Root**: $c = \\sqrt{25} = 5$\n\n$$\nc = \\sqrt{a^2 + b^2} = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5\n$$\n\nClick through the steps below to watch the equation simplify step-by-step!"
     ],
     // Lesson 3
     [
@@ -202,7 +224,8 @@ const slideContentsHi = [
     ],
     // Lesson 2
     [
-        "यदि आप 3 ब्लॉक पूर्व और 4 ब्लॉक उत्तर चलते हैं, तो आप प्रारंभिक बिंदु से कितनी दूर हैं?\n\nपाइथागोरस ने पाया कि दो छोटी भुजाओं पर बने वर्गों का योग सबसे लंबी भुजा पर बने वर्ग के बराबर होता है:\n\n$$\na^2 + b^2 = c^2\n$$\n\n$$\n3^2 + 4^2 = 9 + 16 = 25 \\implies c = 5\n$$\n\nवर्गों को बनाने और उनके क्षेत्रफल को मिलाने के लिए नीचे दिए गए बटनों पर क्लिक करें!"
+        "यदि आप 3 ब्लॉक पूर्व और 4 ब्लॉक उत्तर चलते हैं, तो आप प्रारंभिक बिंदु से कितनी दूर हैं?\n\nपाइथागोरस ने पाया कि दो छोटी भुजाओं पर बने वर्गों का योग सबसे लंबी भुजा पर बने वर्ग के बराबर होता है:\n\n$$\na^2 + b^2 = c^2\n$$\n\nवर्गों को बनाने और उनके क्षेत्रफल को मिलाने के लिए नीचे दिए गए बटनों पर क्लिक करें!",
+        "आइए अब बीजीय रूप से कर्ण की गणना करने के लिए सटीक गणितीय चरणों का निर्माण करें:\n\n1. **दी गई भुजाएँ लिखें**: $a = 3, \\, b = 4$\n2. **पाइथागोरस सूत्र लागू करें**: $a^2 + b^2 = c^2$\n3. **मान रखें और वर्ग करें**: $3^2 + 4^2 = c^2 \\implies 9 + 16 = c^2$\n4. **क्षेत्रफल जोड़ें**: $25 = c^2$\n5. **वर्गमूल निकालें**: $c = \\sqrt{25} = 5$\n\n$$\nc = \\sqrt{a^2 + b^2} = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5\n$$\n\nसमीकरण के सरल होने के चरणों को देखने के लिए नीचे क्लिक करें!"
     ],
     // Lesson 3
     [
@@ -252,13 +275,13 @@ async function seed() {
         }
 
         const lessons = [
-            { title: "Right-Angled Triangles", hiTitle: "समकोण त्रिभुज", configGen: getL1S1Config },
-            { title: "Pythagoras Theorem", hiTitle: "पाइथागोरस प्रमेय", configGen: getL2S1Config },
-            { title: "The Sine Ratio", hiTitle: "साइन अनुपात", configGen: getL3S1Config },
-            { title: "Cosine and Tangent Ratios", hiTitle: "कोसाइन और टेंजेंट अनुपात", configGen: getL4S1Config },
-            { title: "Using SOH CAH TOA", hiTitle: "SOH CAH TOA का उपयोग", configGen: getL5S1Config },
-            { title: "Finding Angles", hiTitle: "कोण खोजना", configGen: getL6S1Config },
-            { title: "Trigonometric Identities", hiTitle: "त्रिकोणमितीय सर्वसमिकाएँ", configGen: getL7S1Config }
+            { title: "Right-Angled Triangles", hiTitle: "समकोण त्रिभुज", configs: [getL1S1Config] },
+            { title: "Pythagoras Theorem", hiTitle: "पाइथागोरस प्रमेय", configs: [getL2S1Config, getL2S2Config] },
+            { title: "The Sine Ratio", hiTitle: "साइन अनुपात", configs: [getL3S1Config] },
+            { title: "Cosine and Tangent Ratios", hiTitle: "कोसाइन और टेंजेंट अनुपात", configs: [getL4S1Config] },
+            { title: "Using SOH CAH TOA", hiTitle: "SOH CAH TOA का उपयोग", configs: [getL5S1Config] },
+            { title: "Finding Angles", hiTitle: "कोण खोजना", configs: [getL6S1Config] },
+            { title: "Trigonometric Identities", hiTitle: "त्रिकोणमितीय सर्वसमिकाएँ", configs: [getL7S1Config] }
         ];
 
         let lessonOrder = 1;
@@ -281,31 +304,35 @@ async function seed() {
             }
 
             const slideTexts = c.isHindi ? slideContentsHi[lIdx] : slideContentsEn[lIdx];
-            const sandboxConfig = lData.configGen();
 
-            const existingSlide = await prisma.slide.findFirst({
-                where: { lessonId: lesson.id, order: 1 }
-            });
+            for (let sIdx = 0; sIdx < slideTexts.length; sIdx++) {
+                const configGen = lData.configs[sIdx] || lData.configs[0];
+                const sandboxConfig = configGen();
 
-            if (existingSlide) {
-                await prisma.slide.update({
-                    where: { id: existingSlide.id },
-                    data: {
-                        title: lTitle,
-                        content: slideTexts[0],
-                        sandboxConfigJson: JSON.stringify(sandboxConfig)
-                    }
+                const existingSlide = await prisma.slide.findFirst({
+                    where: { lessonId: lesson.id, order: sIdx + 1 }
                 });
-            } else {
-                await prisma.slide.create({
-                    data: {
-                        lessonId: lesson.id,
-                        title: lTitle,
-                        content: slideTexts[0],
-                        order: 1,
-                        sandboxConfigJson: JSON.stringify(sandboxConfig)
-                    }
-                });
+
+                if (existingSlide) {
+                    await prisma.slide.update({
+                        where: { id: existingSlide.id },
+                        data: {
+                            title: sIdx === 0 ? lTitle : `${lTitle} (Step-by-Step Math)`,
+                            content: slideTexts[sIdx],
+                            sandboxConfigJson: JSON.stringify(sandboxConfig)
+                        }
+                    });
+                } else {
+                    await prisma.slide.create({
+                        data: {
+                            lessonId: lesson.id,
+                            title: sIdx === 0 ? lTitle : `${lTitle} (Step-by-Step Math)`,
+                            content: slideTexts[sIdx],
+                            order: sIdx + 1,
+                            sandboxConfigJson: JSON.stringify(sandboxConfig)
+                        }
+                    });
+                }
             }
         }
     }

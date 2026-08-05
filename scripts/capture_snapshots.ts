@@ -14,7 +14,7 @@ async function main() {
 
     const chapter = await prisma.chapter.findFirst({
         where: { order: 10, title: { contains: "Trigonometry" } },
-        include: { lessons: { include: { slides: true }, orderBy: { order: 'asc' } } }
+        include: { lessons: { include: { slides: { orderBy: { order: 'asc' } } }, orderBy: { order: 'asc' } } }
     });
 
     if (!chapter || !chapter.lessons.length) {
@@ -54,21 +54,48 @@ async function main() {
     // Step 1 -> Step 2
     let btn = await page.$('button');
     if (btn) await btn.click();
-    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 600)));
+    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 500)));
 
     // Step 2 -> Step 3
     btn = await page.$('button');
     if (btn) await btn.click();
-    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 600)));
+    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 500)));
 
     // Step 3 -> Step 4 (Combine Areas into Hypotenuse Square)
     btn = await page.$('button');
     if (btn) await btn.click();
     await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 800)));
 
-    const outPath = path.join(artifactDir, `ch10_l2_step4_fixed_snapshot.png`);
-    await page.screenshot({ path: outPath });
-    console.log(`Captured Lesson 2 Step 4 snapshot to: ${outPath}`);
+    const outPath1 = path.join(artifactDir, `ch10_l2_step4_fixed_snapshot.png`);
+    await page.screenshot({ path: outPath1 });
+    console.log(`Captured Lesson 2 Slide 1 Step 4 snapshot to: ${outPath1}`);
+
+    // Click "Continue ➔" button at bottom right to advance to Slide 2
+    const clicked = await page.evaluate(() => {
+        const buttons = Array.from(document.querySelectorAll('button'));
+        const contBtn = buttons.find(b => b.textContent && b.textContent.includes('Continue'));
+        if (contBtn) {
+            contBtn.click();
+            return true;
+        }
+        return false;
+    });
+
+    if (clicked) {
+        console.log("Clicked Continue button. Waiting for Slide 2...");
+        await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
+    } else {
+        console.log("Continue button not found, navigating directly to Slide 2 URL...");
+        const slide2 = lesson.slides[1];
+        if (slide2) {
+            await page.goto(`http://localhost:3000/lessons/${lesson.id}?slide=${slide2.id}`, { waitUntil: 'networkidle2' });
+            await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1200)));
+        }
+    }
+
+    const outPath2 = path.join(artifactDir, `ch10_l2_slide2_snapshot.png`);
+    await page.screenshot({ path: outPath2 });
+    console.log(`Captured Lesson 2 Slide 2 snapshot to: ${outPath2}`);
 
     await browser.close();
 }
