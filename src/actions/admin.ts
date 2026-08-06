@@ -101,7 +101,7 @@ export async function updateLessonContent(lessonId: string, courseId: string, ch
   }
 
   revalidatePath(`/admin/courses/${courseId}/chapters/${chapterId}/lessons/${lessonId}`);
-  revalidatePath(`/courses/${courseId}/chapters/${chapterId}/lessons/${lessonId}`);
+  revalidatePath(`/lessons/${lessonId}`);
   
   return { success: true };
 }

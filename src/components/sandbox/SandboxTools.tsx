@@ -202,6 +202,33 @@ export default function SandboxTools() {
 
           const tool = toolGroup;
 
+          // Check visibleWhen condition for individual tools (SLIDER, INPUT, BUTTON, etc.)
+          if (tool.visibleWhen) {
+            const scope: Record<string, number | boolean> = {};
+            Object.entries(variables).forEach(([k, v]) => { scope[k] = v.value as number | boolean; });
+            let isVisible = true;
+            try {
+              if (tool.visibleWhen.includes('&&') || tool.visibleWhen.includes('||')) {
+                const keys = Object.keys(scope);
+                const vals = Object.values(scope);
+                const fn = new Function(...keys, `return ${tool.visibleWhen}`);
+                isVisible = !!fn(...vals);
+              } else {
+                isVisible = !!math.evaluate(tool.visibleWhen, { ...scope });
+              }
+            } catch {
+              try {
+                const keys = Object.keys(scope);
+                const vals = Object.values(scope);
+                const fn = new Function(...keys, `return ${tool.visibleWhen}`);
+                isVisible = !!fn(...vals);
+              } catch {
+                isVisible = true;
+              }
+            }
+            if (!isVisible) return null;
+          }
+
           const variable = tool.targetVariableId ? variables[tool.targetVariableId] : undefined;
           if (!variable) return null;
 

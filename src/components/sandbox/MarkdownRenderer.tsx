@@ -17,13 +17,38 @@ export default function MarkdownRenderer({ content, language }: MarkdownRenderer
   const variables = useSandboxStore(state => state.variables);
   const config = getTypography(language);
 
+  // Compute state fingerprint to force re-animating dynamic blocks on state change
+  const stateFingerprint = useMemo(() => {
+    return Object.values(variables).map(v => `${v.id}:${v.value}`).join('|');
+  }, [variables]);
+
   const markdownComponents = useMemo(() => ({
     h1: ({node, ...props}: any) => <h1 style={{ borderBottom: '1px solid #eaeaea', paddingBottom: '0.3em', marginTop: config.headingMarginTop, marginBottom: config.headingMarginBottom }} {...props} />,
     h2: ({node, ...props}: any) => <h2 style={{ marginTop: config.headingMarginTop, marginBottom: config.headingMarginBottom }} {...props} />,
     h3: ({node, ...props}: any) => <h3 style={{ marginTop: config.headingMarginTop, marginBottom: config.headingMarginBottom }} {...props} />,
     h4: ({node, ...props}: any) => <h4 style={{ marginTop: config.headingMarginTop, marginBottom: config.headingMarginBottom }} {...props} />,
     p: ({node, className, ...props}: any) => <p className={className} style={{ marginBottom: config.paragraphSpacing, lineHeight: config.lineHeight, wordSpacing: config.wordSpacing, letterSpacing: config.letterSpacing }} {...props} />,
-  }), [config]);
+    blockquote: ({node, children, ...props}: any) => (
+      <blockquote
+        key={stateFingerprint}
+        className="dynamic-step-card"
+        style={{
+          background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(217, 119, 6, 0.08) 100%)',
+          borderLeft: '4px solid #f59e0b',
+          borderRadius: '0 12px 12px 0',
+          padding: '1.25rem 1.25rem 1rem 1.25rem',
+          margin: '1.25rem 0',
+          boxShadow: '0 4px 20px rgba(245, 158, 11, 0.2), inset 0 0 15px rgba(245, 158, 11, 0.08)',
+          position: 'relative',
+          animation: 'dynamicStepPulse 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          color: 'var(--foreground)'
+        }}
+        {...props}
+      >
+        <div>{children}</div>
+      </blockquote>
+    ),
+  }), [config, stateFingerprint]);
 
   // Process live equations {{ expression }} and conditional blocks [[if expr]] ... [[/if]]
   const processedContent = useMemo(() => {
@@ -39,13 +64,23 @@ export default function MarkdownRenderer({ content, language }: MarkdownRenderer
       }
     };
 
+    const formatAsBlockquote = (rawText: string): string => {
+      const trimmed = rawText.trim();
+      if (!trimmed) return '';
+      // Strip any existing leading '>' and optional space from lines
+      const cleanLines = trimmed.split('\n').map(line => line.trim().replace(/^>\s?/, ''));
+      // Re-prefix non-empty lines with '> ' and empty lines with '>'
+      const formattedLines = cleanLines.map(l => (l ? `> ${l}` : '>'));
+      return '\n\n' + formattedLines.join('\n') + '\n\n';
+    };
+
     const processConditionals = (text: string): string => {
       const ifRegex = /\[\[if\s+([\s\S]+?)\]\]([\s\S]*?)\[\[\/if\]\]/g;
       return text.replace(ifRegex, (match, condition, body) => {
         const parts = body.split(/\[\[else(?:\s+if\s+([\s\S]+?))?\]\]/);
         
         if (evaluateCondition(condition)) {
-          return parts[0];
+          return formatAsBlockquote(parts[0]);
         }
 
         for (let i = 1; i < parts.length; i += 2) {
@@ -54,9 +89,9 @@ export default function MarkdownRenderer({ content, language }: MarkdownRenderer
 
           if (branchCond === undefined) {
             // [[else]] branch
-            return branchContent;
+            return formatAsBlockquote(branchContent);
           } else if (evaluateCondition(branchCond)) {
-            return branchContent;
+            return formatAsBlockquote(branchContent);
           }
         }
 
@@ -92,6 +127,27 @@ export default function MarkdownRenderer({ content, language }: MarkdownRenderer
     }}>
       <style>{`
         /* Scoped Markdown Styles */
+        @keyframes dynamicStepPulse {
+          0% {
+            box-shadow: 0 0 0px rgba(245, 158, 11, 0), inset 0 0 0px rgba(245, 158, 11, 0);
+            border-left-color: #fbbf24;
+            transform: scale(0.98);
+            opacity: 0.8;
+          }
+          40% {
+            box-shadow: 0 0 35px rgba(245, 158, 11, 0.6), inset 0 0 20px rgba(245, 158, 11, 0.25);
+            border-left-color: #f59e0b;
+            transform: scale(1.015);
+            opacity: 1;
+          }
+          100% {
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.2), inset 0 0 15px rgba(245, 158, 11, 0.08);
+            border-left-color: #f59e0b;
+            transform: scale(1);
+            opacity: 1;
+          }
+        }
+
         .markdown-body .math-display,
         .markdown-body .katex-display {
           display: block !important;
@@ -151,3 +207,4 @@ export default function MarkdownRenderer({ content, language }: MarkdownRenderer
     </div>
   );
 }
+

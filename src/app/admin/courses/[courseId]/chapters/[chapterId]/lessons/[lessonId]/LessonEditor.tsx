@@ -145,7 +145,7 @@ export default function LessonEditor({
         <h2 style={{ fontSize: '1.25rem', margin: 0, color: 'var(--accent-blue)', display: 'flex', justifyContent: 'space-between' }}>
           3. Live Preview
           <Link 
-            href={`/courses/${courseId}/chapters/${chapterId}/lessons/${lesson.id}`}
+            href={`/lessons/${lesson.id}`}
             target="_blank"
             style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', textDecoration: 'none', fontWeight: 'normal' }}
           >

@@ -215,25 +215,74 @@ function getL4S2Config() {
 // Bilingual Slide Markdown Contents
 // ----------------------------------------------------
 const slideContentsEn = [
-    // Lesson 1 (2 slides)
+    // Lesson 1
     [
-        "Imagine standing at the entrance of a rollercoaster. An equation says \"You must be *exactly* 4 feet tall.\"\n\nBut real life uses flexible rules! An inequality says \"You must be **at least** 4 feet tall ($H \\ge 4$).\"\n\n$$\n\\text{Height Requirement} \\implies H \\ge 4\n$$\n\nScrub the slider below to test rider heights and check who gets allowed to ride!",
-        "In mathematics, we use 4 primary inequality symbols to express boundaries:\n\n- $<$ : Less than (strictly smaller)\n- $>$ : Greater than (strictly bigger)\n- $\\le$ : Less than or equal to (includes boundary)\n- $\\ge$ : Greater than or equal to (includes boundary)\n\n$$\n\\text{Strict } (<, >) \\quad \\text{vs} \\quad \\text{Inclusive } (\\le, \\ge)\n$$\n\nReview the 4 symbol cards on the right!"
+        `Everyday Boundaries: Height Requirement ($Height \\ge 4 \\text{ Feet}$)
+
+[[if height >= 4]]
+> ✅ **ALLOWED TO RIDE! (Height >= 4 ft)**
+> 
+> Great! Your rider height of $4\\text{ ft}$ or taller satisfies the inequality $Height \\ge 4\\text{ ft}$.
+[[else]]
+> ❌ **TOO SHORT! (Height < 4 ft)**
+> 
+> Drag the height slider to $4\\text{ ft}$ or above to pass the ride height limit!
+[[/if]]`,
+
+        `The Four Inequality Symbols:
+
+- $<$ Strict Less Than (Excludes boundary)
+- $>$ Strict Greater Than (Excludes boundary)
+- $\\le$ Less Than or Equal (Includes boundary)
+- $\\ge$ Greater Than or Equal (Includes boundary)`
     ],
-    // Lesson 2 (2 slides)
+    // Lesson 2
     [
-        "How do we plot inequalities on a number line?\n\n- **Strict ($x > 3$)**: We use an **open (hollow) circle** $\\circ$ at 3 because 3 itself is NOT included.\n- **Inclusive ($x \\ge 3$)**: We use a **solid (filled) circle** $\\bullet$ at 3 because 3 IS included.\n\n$$\n\\text{Strict } \\implies \\circ \\quad | \\quad \\text{Inclusive } \\implies \\bullet\n$$\n\nClick the buttons below to toggle between strict and inclusive boundaries!",
-        "What if a value is bounded between two limits? We call this a **Compound Inequality**!\n\nFor example, a comfortable room temperature might be between $2$ and $7$:\n$$\n2 < x \\le 7\n$$\n\nScrub the boundary sliders below to adjust the lower and upper limits on the number line!"
+        `Open vs Closed Circles on a Number Line:
+
+- Open Circle $\\circ$ indicates strict inequality ($<$ or $>$). Boundary point is NOT included.
+- Closed Solid Circle $\\bullet$ indicates inclusive inequality ($\\le$ or $\\ge$). Boundary point IS included.`,
+
+        `Compound Boundaries:
+
+$
+-2 < X \\le 5
+$
+
+Combines an open circle at $-2$ and a closed circle at $5$!`
     ],
-    // Lesson 3 (2 slides)
+    // Lesson 3
     [
-        "Solving linear inequalities is very similar to solving equations. Adding or subtracting a number shifts both sides without altering the boundary direction:\n\n$$\nx + 3 > 7 \\implies x > 4\n$$\n\nClick **Subtract 3** below to isolate $x$ and keep the boundary intact!",
-        "Here is the single most critical secret rule in all of algebra:\n\nWhen you **multiply or divide by a negative number**, the number line direction reverses, so you MUST **FLIP THE INEQUALITY SIGN**!\n\n$$\n-2x > 6 \\implies x < -3\n$$\n\nClick **Divide by -2** below to execute the negative sign flip!"
+        `Solving Linear Inequalities (Shifting Boundaries):
+
+Adding or subtracting numbers from both sides shifts the boundary line without changing its direction!
+
+$
+X + 3 > 7 \\implies X > 4
+$`,
+
+        `The Negative Flip Rule:
+
+When multiplying or dividing an inequality by a **negative number**, you MUST **FLIP the inequality symbol**!
+
+$
+-2X < 6 \\implies X > -3
+$`
     ],
-    // Lesson 4 (2 slides)
+    // Lesson 4
     [
-        "When graphing inequalities on a 2D coordinate plane, the boundary line divides the entire plane into two halves (called **half-planes**):\n\n- **Strict ($<, >$)**: Drawn with a **dashed line** (points on the line are excluded).\n- **Inclusive ($\\le, \\ge$)**: Drawn with a **solid line** (points on the line are included).\n\n$$\n\\text{Strict } \\implies \\text{Dashed} \\quad | \\quad \\text{Inclusive } \\implies \\text{Solid}\n$$\n\nClick **Toggle Solid / Dashed Line** below to see the boundary line transform!",
-        "Finally, to show all possible solutions to $y \\le x + 1$, we shade the entire side of the plane that satisfies the rule!\n\n$$\ny \\le x + 1 \\implies \\text{Shade Region Below Line}\n$$\n\nClick **Shade Solution Half-Plane** below to illuminate the solution region on the graph!"
+        `2D Inequalities: Solid vs. Dashed Lines
+
+- Strict inequality ($y > mx + b$) uses a **Dashed Line**.
+- Inclusive inequality ($y \\ge mx + b$) uses a **Solid Line**.`,
+
+        `Shading Half-Planes:
+
+$
+Y \\ge 2X + 1
+$
+
+All points ABOVE the boundary line satisfy the inequality and are highlighted in the shaded half-plane!`
     ]
 ];
 

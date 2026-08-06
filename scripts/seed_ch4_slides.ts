@@ -20,7 +20,7 @@ function parseContent(content: string) {
       const slideLines = slideBlock.split('\n');
       const slideTitle = slideLines[0].trim().replace(/^\d+:\s*/, '');
       
-      const visualMatch = slideBlock.match(/> 🎬 \*\*VISUAL DIRECTION:\*\*\n> (.*?)\n\n/s);
+      const visualMatch = slideBlock.match(/> 🎬 \*\*VISUAL DIRECTION:\*\*\n> ([\s\S]*?)\n\n/);
       const visual = visualMatch ? visualMatch[1].trim() : '';
 
       const hiStart = slideBlock.indexOf('*(HI:');

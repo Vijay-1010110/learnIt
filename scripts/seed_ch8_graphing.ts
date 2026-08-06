@@ -632,29 +632,221 @@ function getL5S2Config() {
 const slideContentsEn = [
     // Lesson 1 (3 slides)
     [
-        "Imagine you need to tell a friend where you are in a large city. If you just say \"I am at the coffee shop,\" they might not know which one.\n\nHow do you describe a precise location?\n\nWe use reference points! Let's start at a central location we both know, like the town square.\n\nClick **Show Town Square** below to establish our starting point!",
-        "This idea of starting from a center point and moving in two directions (side-to-side, then up-and-down) is the foundation of graphing.\n\nIn mathematics, we call this center point the **Origin** ($0,0$). It is where our journey always begins.\n\n$$\n\\text{Origin} = (0, 0)\n$$\n\nClick **Draw Grid** below to see how mathematicians map the city!",
-        "Now the city looks like a grid!\n\nThe horizontal road passing through the origin is called the **X-axis**, and the vertical road is the **Y-axis**.\n\n$$\n\\text{Horizontal Road} \\implies \\text{X-axis}\n$$\n$$\n\\text{Vertical Road} \\implies \\text{Y-axis}\n$$\n\nObserve how the two axes meet right at the Origin!"
+        `Imagine you need to tell a friend where you are in a large city. If you just say "I am at the coffee shop," they might not know which one.
+
+How do you describe a precise location?
+
+[[if state == 1]]
+> 📍 **STEP 1 of 3: Establishing a Reference Point**
+> 
+> We use reference points! Let's start at a central location we both know, like the town square.
+> 
+> 👉 **Next Action:** Click **Show Town Square** below to establish our starting point!
+[[/if]]
+
+[[if state == 2]]
+> ⭐ **STEP 2 of 3: Town Square Established**
+> 
+> Great! The Town Square is marked as our central reference point $(0,0)$.
+> 
+> 👉 **Next Action:** Click **Draw Grid** to map the city.
+[[/if]]
+
+[[if state == 3]]
+> 🗺️ **STEP 3 of 3: City Grid Mapped**
+> 
+> The horizontal road is the **X-axis**, and the vertical road is the **Y-axis**.
+[[/if]]`,
+
+        `This idea of starting from a center point and moving in two directions (side-to-side, then up-and-down) is the foundation of graphing.
+
+In mathematics, we call this center point the **Origin** ($0,0$). It is where our journey always begins.
+
+$
+\\text{Origin} = (0, 0)
+$
+
+[[if state == 1]]
+> 📍 **STEP 1 of 2: Origin (0,0)**
+> 
+> 👉 **Next Action:** Click **Draw Grid** below to see how mathematicians map the city!
+[[/if]]
+
+[[if state == 2]]
+> 🗺️ **STEP 2 of 2: Full Cartesian Grid**
+> 
+> Observe how the grid lines extend infinitely in all 4 directions!
+[[/if]]`,
+
+        `Now the city looks like a grid!
+
+The horizontal road passing through the origin is called the **X-axis**, and the vertical road is the **Y-axis**.
+
+$
+\\text{Horizontal Road} \\implies \\text{X-axis}
+$
+$
+\\text{Vertical Road} \\implies \\text{Y-axis}
+$
+
+Observe how the two axes meet right at the Origin!`
     ],
     // Lesson 2 (2 slides)
     [
-        "Now that we have our grid, how do we write down an exact address? We use a pair of numbers called an **Ordered Pair**.\n\nWe always list the horizontal movement (along the X-axis) first, followed by the vertical movement (along the Y-axis):\n$$\n(X, Y) = (3, 4)\n$$\n\nClick **Next: Walk to (3, 4)** to follow the path to the treasure chest!",
-        "What if we want to go left or down? We use negative numbers!\n\n- Moving Left $\\implies$ Negative X\n- Moving Down $\\implies$ Negative Y\n\n$$\n\\text{Target Address} = (-2, -3)\n$$\n\nScrub the sliders below to drag the marker to $(-2, -3)$ and uncover the hidden key!"
+        `Now that we have our grid, how do we write down an exact address? We use a pair of numbers called an **Ordered Pair**.
+
+We always list the horizontal movement (along the X-axis) first, followed by the vertical movement (along the Y-axis):
+$
+(X, Y) = (3, 4)
+$
+
+[[if state == 1]]
+> 📍 **STEP 1 of 3: Address (3, 4)**
+> 
+> 👉 **Next Action:** Click **Step 1: Walk X = 3 Right** to start at the Origin and walk 3 units East.
+[[/if]]
+
+[[if state == 2]]
+> 🚶 **STEP 2 of 3: Walked 3 Units Right**
+> 
+> You walked 3 units along the X-axis.
+> 
+> 👉 **Next Action:** Click **Step 2: Turn & Walk Y = 4 Up** to walk 4 units North.
+[[/if]]
+
+[[if state == 3]]
+> 🏁 **STEP 3 of 3: Reached Destination (3, 4)**
+> 
+> 👉 **Next Action:** Click **Open Treasure Chest** to claim your reward!
+[[/if]]
+
+[[if state == 4]]
+> 🏴‍☠️ **TREASURE UNCOVERED!**
+> 
+> You found the treasure chest at coordinates $(3, 4)$!
+[[/if]]`,
+
+        `What if we want to go left or down? We use negative numbers!
+
+- Moving Left $\\implies$ Negative X
+- Moving Down $\\implies$ Negative Y
+
+$
+\\text{Target Address} = (-2, -3)
+$
+
+[[if x == -2 and y == -3]]
+> 🔑 **KEY UNLOCKED AT (-2, -3)!**
+> 
+> Perfect! Both coordinates $X = -2$ and $Y = -3$ are negative in Quadrant III.
+[[else]]
+> 📍 **SCRUB SLIDERS TO TARGET (-2, -3)**
+> 
+> Adjust the X slider to $-2$ and Y slider to $-3$ to locate the key!
+[[/if]]`
     ],
     // Lesson 3 (2 slides)
     [
-        "We know how to plot single points. But what happens if we plot a series of points that follow a specific rule?\n\nLet's test the rule: *\"The Y value is exactly equal to the X value.\"*\n$$\n Y = X \n$$\n\nClick the buttons below to plot points and discover the pattern they create!",
-        "A line isn't just three points; it is made up of **infinite points** that follow the rule — even the fractions between whole numbers!\n\n$$\n\\text{Line } Y = X \\implies \\text{Infinite Points}\n$$\n\nScrub the slider below to move the train along our line and watch its coordinates update in real time!"
+        `We know how to plot single points. But what happens if we plot a series of points that follow a specific rule?
+
+Let's test the rule: *"The Y value is exactly equal to the X value."*
+$
+ Y = X 
+$
+
+[[if state == 1]]
+> 📍 **STEP 1 of 3: Plot Initial Point**
+> 
+> 👉 **Next Action:** Click **Plot Point (1, 1)**.
+[[/if]]
+
+[[if state == 2]]
+> 📍 **STEP 2 of 3: Plot Second Point**
+> 
+> 👉 **Next Action:** Click **Plot Point (2, 2)**.
+[[/if]]
+
+[[if state == 3]]
+> 📏 **STEP 3 of 3: Connect Points into Line**
+> 
+> Notice how all points lying on $Y = X$ form a perfect straight line!
+[[/if]]`,
+
+        `A line isn't just three points; it is made up of **infinite points** that follow the rule — even the fractions between whole numbers!
+
+$
+\\text{Line } Y = X \\implies \\text{Infinite Points}
+$
+
+Scrub the slider below to move the train along our line and watch its coordinates update in real time!`
     ],
     // Lesson 4 (2 slides)
     [
-        "Not all lines look the same. Some are flat, and some are very steep. Think about walking up a hill!\n\nThe steepness of a line is called its **Slope**. We measure it by comparing how far the line goes UP (the **Rise**) to how far it goes RIGHT (the **Run**):\n$$\n\\text{Slope} = \\frac{\\text{Rise}}{\\text{Run}}\n$$\n\nClick **Build Stairs** below to build a path with a slope of 2!",
-        "Let's experiment with steepness!\n\n- Slope of 3 means the hill goes UP 3 steps for every 1 step forward.\n- Slope of 0 means the hill is completely flat!\n\n$$\n\\text{Slope } m = \\frac{\\Delta Y}{\\Delta X}\n$$\n\nScrub the Slope slider below to change the hill steepness and observe the hiker's effort!"
+        `Not all lines look the same. Some are flat, and some are very steep. Think about walking up a hill!
+
+The steepness of a line is called its **Slope**. We measure it by comparing how far the line goes UP (the **Rise**) to how far it goes RIGHT (the **Run**):
+$
+\\text{Slope} = \\frac{\\text{Rise}}{\\text{Run}}
+$
+
+[[if state == 1]]
+> 📍 **STEP 1 of 2: Slope Formula**
+> 
+> 👉 **Next Action:** Click **Build Stairs** to construct a path with slope $= 2$.
+[[/if]]
+
+[[if state == 2]]
+> 🪜 **STEP 2 of 2: Stairs Built (Slope = 2)**
+> 
+> The path rises 2 units for every 1 unit run forward!
+[[/if]]`,
+
+        `Let's experiment with steepness!
+
+- Slope of 3 means the hill goes UP 3 steps for every 1 step forward.
+- Slope of 0 means the hill is completely flat!
+
+$
+\\text{Slope } m = \\frac{\\Delta Y}{\\Delta X}
+$
+
+Scrub the Slope slider below to change the hill steepness and observe the hiker's effort!`
     ],
     // Lesson 5 (2 slides)
     [
-        "We've seen how the slope changes the steepness of a line. But what if two lines have the exact same steepness?\n\nImagine two runners running at the exact same speed:\n$$\n\\text{Same Slope} \\implies \\text{Parallel Lines}\n$$\n\nClick **Ready Runners** then **Start Race!** to see why the blue runner stays ahead!",
-        "The blue runner is ahead because they got a **head start**! They started their race at 3 on the Y-axis instead of 0.\n\nThe point where a line crosses the vertical Y-axis is called the **Y-Intercept**. It's the starting position when $X = 0$:\n$$\n\\text{Y-Intercept} = (0, Y_{\\text{start}})\n$$\n\nScrub the slider below to give the red runner a different head start and shift the line vertically!"
+        `We've seen how the slope changes the steepness of a line. But what if two lines have the exact same steepness?
+
+Imagine two runners running at the exact same speed:
+$
+\\text{Same Slope} \\implies \\text{Parallel Lines}
+$
+
+[[if state == 1]]
+> 📍 **STEP 1 of 3: Parallel Lines Setup**
+> 
+> 👉 **Next Action:** Click **Ready Runners**.
+[[/if]]
+
+[[if state == 2]]
+> 🏃 **STEP 2 of 3: Runners Ready**
+> 
+> 👉 **Next Action:** Click **Start Race!**.
+[[/if]]
+
+[[if state == 3]]
+> 🏁 **STEP 3 of 3: Parallel Race**
+> 
+> Both runners move at identical speeds along parallel lines, so they will NEVER cross!
+[[/if]]`,
+
+        `The blue runner is ahead because they got a **head start**! They started their race at 3 on the Y-axis instead of 0.
+
+The point where a line crosses the vertical Y-axis is called the **Y-Intercept**. It's the starting position when $X = 0$:
+$
+\\text{Y-Intercept} = (0, Y_{\\text{start}})
+$
+
+Scrub the slider below to give the red runner a different head start and shift the line vertically!`
     ]
 ];
 
