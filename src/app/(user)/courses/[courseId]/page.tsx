@@ -223,13 +223,23 @@ export default async function CourseLandingPage({
               <div style={{ fontSize: '0.9rem', color: '#a1a1aa', fontWeight: 500, marginBottom: '2rem' }}>
                 {nextUpLesson}
               </div>
-              <Link href={`/lessons/${resumeLessonId}`} style={{ display: 'block', textDecoration: 'none' }}>
-                <button className={styles.enrollBtn} style={{ background: '#10b981', color: '#064e3b', width: '100%' }}>
-                  Resume Learning &rarr;
+              {resumeLessonId ? (
+                <Link href={`/lessons/${resumeLessonId}`} style={{ display: 'block', textDecoration: 'none' }}>
+                  <button className={styles.enrollBtn} style={{ background: '#10b981', color: '#064e3b', width: '100%' }}>
+                    Resume Learning &rarr;
+                  </button>
+                </Link>
+              ) : (
+                <button className={styles.enrollBtn} disabled style={{ opacity: 0.6, cursor: 'not-allowed', background: '#475569', color: '#cbd5e1', width: '100%' }}>
+                  Content Coming Soon
                 </button>
-              </Link>
+              )}
               <ResetProgressButton courseId={course.id} />
             </div>
+          ) : course.chapters.length === 0 ? (
+            <button className={styles.enrollBtn} disabled style={{ opacity: 0.6, cursor: 'not-allowed', background: '#475569', color: '#cbd5e1', width: '100%' }}>
+              Coming Soon
+            </button>
           ) : course.pricingType === 'FREE' ? (
             <form action={async () => { 'use server'; await enrollInFreeCourse(course.id); }}>
               <button type="submit" className={styles.enrollBtn}>

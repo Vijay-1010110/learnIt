@@ -81,7 +81,13 @@ Here is the JSON config to build an interactive 3D Cube.
 
 ## 4. Theory Markdown
 The `content` field in `update_lesson_config` supports GitHub Flavored Markdown and KaTeX math equations.
-- Use `$$ equation $$` for block math.
-- Use `$ equation $` for inline math.
+- **Block Math Syntax:** When using `$$`, the tags MUST be placed on entirely separate lines from the equation:
+  ```markdown
+  $$
+  equation
+  $$
+  ```
+  Never write `$$ equation $$` on a single line or inline inside paragraphs.
+- Keep equations visually isolated with double line breaks before and after for scannability.
 
 **Agent Directive:** When the user asks you to "build a course on [Topic]", use the tools in sequence to generate the Course, Chapters, and Lessons, and inject high-quality Markdown and JSON configurations for the user to instantly view on the platform.

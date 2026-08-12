@@ -298,7 +298,7 @@ async function main() {
         title: courseData.title,
         description: courseData.description,
         language: "hi",
-        status: "DRAFT",
+        status: c === 0 ? "PUBLISHED" : "DRAFT",
         pricingType: "FREE",
         order: c,
         authorId: instructor.id,

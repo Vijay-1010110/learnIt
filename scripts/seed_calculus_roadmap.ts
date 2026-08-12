@@ -216,7 +216,7 @@ async function main() {
       data: {
         title: courseData.title,
         description: courseData.description,
-        status: "DRAFT",
+        status: c === 0 ? "PUBLISHED" : "DRAFT",
         pricingType: "FREE",
         order: c,
         authorId: instructor.id,

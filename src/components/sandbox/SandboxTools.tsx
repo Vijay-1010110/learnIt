@@ -147,7 +147,7 @@ export default function SandboxTools() {
             if (visibleButtons.length === 0) return null;
 
             return (
-              <div key={toolGroup.id} className={styles.toolItem} style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center', alignItems: 'center' }}>
+              <div key={toolGroup.id} className={styles.toolItem} style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center', alignItems: 'center', margin: '0.25rem 0' }}>
                 {visibleButtons.map((tool: any) => {
                   const isProcessing = !!processingMap[tool.id];
                   return (
@@ -179,15 +179,16 @@ export default function SandboxTools() {
                         }
                       }}
                       style={{
-                        padding: '0.6rem 1.2rem',
-                        background: isProcessing ? '#475569' : 'var(--accent-blue)',
+                        padding: '0.7rem 1.4rem',
+                        background: isProcessing ? '#475569' : 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
                         color: 'white',
-                        border: 'none',
-                        borderRadius: '8px',
+                        border: '1px solid rgba(255, 255, 255, 0.2)',
+                        borderRadius: '12px',
                         cursor: isProcessing ? 'wait' : 'pointer',
-                        fontWeight: 'bold',
-                        fontSize: '0.9rem',
-                        minWidth: '140px',
+                        fontWeight: 700,
+                        fontSize: '0.95rem',
+                        letterSpacing: '0.01em',
+                        boxShadow: '0 4px 14px rgba(37, 99, 235, 0.35)',
                         opacity: isProcessing ? 0.8 : 1,
                         transition: 'all 0.2s ease'
                       }}

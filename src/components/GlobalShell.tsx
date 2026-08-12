@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { logout } from '@/actions/auth';
 import styles from './GlobalShell.module.css';
-import { LayoutDashboard, Compass, LogOut, Settings, User, Zap, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Compass, LogOut, Settings, User, Zap, Menu, X, Sparkles } from 'lucide-react';
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -21,12 +21,10 @@ export default function GlobalShell({
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [pathname]);
   
-  // Hide shell on immersive or independent routes
   const isLesson = pathname.startsWith('/lessons');
   const isAdmin = pathname.startsWith('/admin');
   const isCheckout = pathname.startsWith('/checkout');
@@ -44,11 +42,13 @@ export default function GlobalShell({
       <div className={styles.container}>
         {/* Mobile Header */}
         <div className={styles.mobileHeader}>
-          <div className={styles.logo}>
-            LearnIt {isPro && <span style={{ fontSize: '0.7rem', verticalAlign: 'top', background: 'linear-gradient(90deg, #f59e0b, #ef4444)', padding: '0.1rem 0.4rem', borderRadius: '4px', color: '#fff', marginLeft: '0.25rem', letterSpacing: '1px' }}>PRO</span>}
-          </div>
+          <Link href="/dashboard" className={styles.logoLink}>
+            <div className={styles.logoBadge}>L</div>
+            <span className={styles.logoText}>LearnIt</span>
+            {isPro && <span className={styles.proChip}>PRO</span>}
+          </Link>
           <button className={styles.menuButton} onClick={() => setIsMobileMenuOpen(true)}>
-            <Menu size={24} />
+            <Menu size={22} />
           </button>
         </div>
 
@@ -57,65 +57,65 @@ export default function GlobalShell({
           <div className={styles.mobileBackdrop} onClick={() => setIsMobileMenuOpen(false)} />
         )}
 
+        {/* Sidebar */}
         <aside className={`${styles.sidebar} ${isMobileMenuOpen ? styles.sidebarOpen : ''}`}>
           
-          <div className={styles.mobileCloseContainer}>
-            <div className={styles.logo}>
-              LearnIt {isPro && <span style={{ fontSize: '0.7rem', verticalAlign: 'top', background: 'linear-gradient(90deg, #f59e0b, #ef4444)', padding: '0.1rem 0.4rem', borderRadius: '4px', color: '#fff', marginLeft: '0.25rem', letterSpacing: '1px' }}>PRO</span>}
-            </div>
+          <div className={styles.sidebarHeader}>
+            <Link href="/dashboard" className={styles.logoLink}>
+              <div className={styles.logoBadge}>L</div>
+              <span className={styles.logoText}>LearnIt</span>
+              {isPro && <span className={styles.proChip}>PRO</span>}
+            </Link>
             <button className={styles.closeButton} onClick={() => setIsMobileMenuOpen(false)}>
-              <X size={24} />
+              <X size={20} />
             </button>
           </div>
 
-          <div className={styles.desktopLogo}>
-            <div className={styles.logo}>
-              LearnIt {isPro && <span style={{ fontSize: '0.7rem', verticalAlign: 'top', background: 'linear-gradient(90deg, #f59e0b, #ef4444)', padding: '0.1rem 0.4rem', borderRadius: '4px', color: '#fff', marginLeft: '0.25rem', letterSpacing: '1px' }}>PRO</span>}
-            </div>
-          </div>
-          
           <nav className={styles.nav}>
-            <ul>
+            <div className={styles.navSectionLabel}>NAVIGATION</div>
+            <ul className={styles.navList}>
               <li>
                 <Link href="/dashboard" className={`${styles.navLink} ${pathname === '/dashboard' ? styles.navLinkActive : ''}`}>
-                  <LayoutDashboard size={20} /> My Dashboard
+                  <LayoutDashboard size={19} />
+                  <span>My Dashboard</span>
                 </Link>
               </li>
               <li>
                 <Link href="/courses" className={`${styles.navLink} ${pathname.startsWith('/courses') ? styles.navLinkActive : ''}`}>
-                  <Compass size={20} /> Explore Courses
+                  <Compass size={19} />
+                  <span>Explore Courses</span>
                 </Link>
               </li>
               <li>
                 <Link href={`/profile/${session.userId}`} className={`${styles.navLink} ${pathname.startsWith('/profile') ? styles.navLinkActive : ''}`}>
-                  <User size={20} /> My Profile
+                  <User size={19} />
+                  <span>My Profile</span>
                 </Link>
               </li>
               <li>
                 <Link href="/pro" className={`${styles.navLink} ${pathname === '/pro' ? styles.navLinkActive : ''}`}>
-                  <Zap size={20} style={{ color: isPro ? '#10b981' : '#f59e0b' }} /> 
-                  {isPro ? 'Manage Pro' : 'LearnIt Pro'}
+                  <Zap size={19} className={isPro ? styles.proIconActive : styles.proIconUpgrade} /> 
+                  <span>{isPro ? 'Manage Pro' : 'LearnIt Pro'}</span>
                 </Link>
               </li>
             </ul>
           </nav>
 
-          <div style={{ padding: '1.5rem', borderTop: '1px solid var(--border-color)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem', padding: '0 0.5rem' }}>
+          <div className={styles.sidebarFooter}>
+            <div className={styles.toggleRow}>
               <ThemeToggle />
               <LanguageSwitcher />
             </div>
-            <Link href="/dashboard/settings" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem', color: 'var(--text-secondary)', textDecoration: 'none', fontWeight: 500, borderRadius: '8px', marginBottom: '0.5rem' }}>
+
+            <Link href="/dashboard/settings" className={styles.settingsLink}>
               <Settings size={18} />
               <span>Settings</span>
             </Link>
+
             <form action={logout}>
-              <button type="submit" style={{ 
-                width: '100%', padding: '0.75rem', background: 'transparent', color: '#ef4444', 
-                border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '8px', cursor: 'pointer', 
-                fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem'
-              }}>
-                <LogOut size={18} /> Logout
+              <button type="submit" className={styles.logoutButton}>
+                <LogOut size={18} />
+                <span>Logout</span>
               </button>
             </form>
           </div>
@@ -130,10 +130,13 @@ export default function GlobalShell({
 
   return (
     <>
-      <header style={{ padding: '1rem 2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #eaeaea', background: 'var(--bg-card)' }}>
-        <Link href="/" style={{ textDecoration: 'none', color: 'var(--text-primary)', fontWeight: 'bold', fontSize: '1.5rem' }}>LearnIt</Link>
-        <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
-          <Link href="/courses" style={{ color: 'var(--text-primary)', textDecoration: 'none' }}>Courses</Link>
+      <header className={styles.publicHeader}>
+        <Link href="/" className={styles.logoLink}>
+          <div className={styles.logoBadge}>L</div>
+          <span className={styles.logoText}>LearnIt</span>
+        </Link>
+        <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center' }}>
+          <Link href="/courses" style={{ color: 'var(--text-primary)', textDecoration: 'none', fontWeight: 600, fontSize: '0.95rem' }}>Courses</Link>
           <LanguageSwitcher />
           <ThemeToggle />
         </div>

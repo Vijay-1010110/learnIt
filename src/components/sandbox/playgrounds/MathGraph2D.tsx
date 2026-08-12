@@ -423,12 +423,15 @@ export default function MathGraph2D() {
   }, [variables]);
 
   return (
-    <div className="card" style={{ 
+    <div style={{ 
       width: '100%', 
       height: layout?.height || 'auto',
       position: 'relative',
       padding: 0,
-      overflow: 'hidden'
+      overflow: 'hidden',
+      background: 'rgba(0, 0, 0, 0.25)',
+      borderRadius: '12px',
+      border: '1px solid rgba(255, 255, 255, 0.08)'
     }}>
       <svg ref={svgRef} style={{ width: '100%', height: layout?.height ? '100%' : 'auto', display: 'block' }}></svg>
       {layout?.enableZoom && (

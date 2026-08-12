@@ -125,75 +125,86 @@ export default function LessonPlayer({ lesson, nextLessonId, prevLessonId, isNex
 
   return (
     <div className={styles.playerWrapper}>
-      
+      {/* Background Decorative Light SVG Shapes */}
+      <div className={styles.bgShapesWrapper}>
+        {/* Top-Right Orbit Ring */}
+        <svg className={styles.bgShapeTopRight} width="400" height="400" viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="160" stroke="rgba(99, 102, 241, 0.12)" strokeWidth="1.5" strokeDasharray="6 6" />
+          <circle cx="200" cy="200" r="100" stroke="rgba(168, 85, 247, 0.15)" strokeWidth="1" />
+          <circle cx="340" cy="200" r="6" fill="rgba(99, 102, 241, 0.3)" />
+          <polygon points="200,90 210,105 190,105" fill="rgba(56, 189, 248, 0.25)" />
+        </svg>
+
+        {/* Bottom-Left Geometry Grid */}
+        <svg className={styles.bgShapeBottomLeft} width="450" height="450" viewBox="0 0 450 450" fill="none">
+          <circle cx="150" cy="300" r="220" stroke="rgba(56, 189, 248, 0.08)" strokeWidth="1.5" />
+          <path d="M50 400 L250 200 M50 200 L250 400" stroke="rgba(99, 102, 241, 0.08)" strokeWidth="1" strokeDasharray="4 4" />
+          <rect x="235" y="185" width="30" height="30" rx="6" stroke="rgba(236, 72, 153, 0.15)" strokeWidth="1.5" transform="rotate(45 250 200)" />
+        </svg>
+      </div>
+
       {/* Top Header & Progress Bar */}
-      <header className={`app-header ${styles.header}`}>
-        <div className={styles.headerContent}>
-          <Link 
-            href={`/courses/${lesson.chapter.course.id}`}
-            className={styles.closeButton}
-          >
-            &larr; <span className={styles.hideMobile}>Back to Course</span>
-          </Link>
-          <div className={styles.headerTitle}>
-            <h2 style={{ fontSize: '1rem', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{lesson.chapter.title}</h2>
-            <p style={{ fontSize: '0.8rem', margin: 0, color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{lesson.title}</p>
-          </div>
-        </div>
-
-        {/* Segmented Progress Bar */}
-        <div className={styles.progressContainer}>
-          {slides.map((s, idx) => (
-            <div 
-              key={s.id} 
-              style={{
-                height: '8px',
-                flex: 1,
-                borderRadius: '4px',
-                backgroundColor: idx <= currentIndex ? 'var(--accent-blue)' : 'rgba(100, 116, 139, 0.25)',
-                transition: 'background-color 0.3s'
-              }}
-            />
-          ))}
-        </div>
-
-        <div style={{ flex: 1, textAlign: 'right', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '0.5rem', whiteSpace: 'nowrap', flexShrink: 0 }}>
-          {Object.keys(alternateLessons).length > 0 && (
-            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }} className={styles.hideMobile}>Language:</span>
-              <select 
-                value="current"
-                onChange={(e) => {
-                  const val = e.target.value;
-                  if (val && val !== 'current') {
-                    window.location.href = `/lessons/${val}`;
-                  }
-                }}
-                style={{
-                  padding: '0.2rem 0.5rem', 
-                  border: '1px solid var(--border-color)', 
-                  borderRadius: '4px', 
-                  fontSize: '0.75rem', 
-                  textTransform: 'uppercase', 
-                  color: 'var(--text-primary)',
-                  background: 'var(--bg-card)',
-                  fontWeight: 'bold',
-                  cursor: 'pointer'
-                }}
-              >
-                <option value="current">
-                  {lesson.chapter.course.language || 'EN'}
-                </option>
-                {Object.entries(alternateLessons).map(([lang, altLessonId]) => (
-                  <option key={lang} value={altLessonId}>
-                    {lang}
-                  </option>
-                ))}
-              </select>
+      <header className={styles.header}>
+        <div className={styles.headerInner}>
+          {/* Left: Back Button & Lesson Info */}
+          <div className={styles.headerLeft}>
+            <Link 
+              href={`/courses/${lesson.chapter.course.id}`}
+              className={styles.closeButton}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span className={styles.hideMobile}>Back to Course</span>
+            </Link>
+            <div className={styles.headerTitle}>
+              <div className={styles.titleRow}>
+                <span className={styles.chapterBadge}>{lesson.chapter.title}</span>
+                <h2 className={styles.lessonHeading}>{lesson.title}</h2>
+              </div>
             </div>
-          )}
-          <div style={{ fontWeight: 500, color: 'var(--text-secondary)' }}>
-            {currentIndex + 1} / {slides.length}
+          </div>
+
+          {/* Center: Segmented Progress Bar */}
+          <div className={styles.progressContainer}>
+            {slides.map((s, idx) => (
+              <div 
+                key={s.id} 
+                className={`${styles.progressTrack} ${idx <= currentIndex ? styles.progressTrackActive : ''}`}
+              />
+            ))}
+          </div>
+
+          {/* Right: Language Selector & Slide Counter */}
+          <div className={styles.headerRight}>
+            {Object.keys(alternateLessons).length > 0 && (
+              <div className={styles.langSelectorContainer}>
+                <span className={styles.langLabel}>Language:</span>
+                <select 
+                  value="current"
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (val && val !== 'current') {
+                      window.location.href = `/lessons/${val}`;
+                    }
+                  }}
+                  className={styles.langSelect}
+                >
+                  <option value="current">
+                    {lesson.chapter.course.language || 'EN'}
+                  </option>
+                  {Object.entries(alternateLessons).map(([lang, altLessonId]) => (
+                    <option key={lang} value={altLessonId}>
+                      {lang}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+            <div className={styles.slideCounterPill}>
+              {currentIndex + 1} / {slides.length}
+            </div>
           </div>
         </div>
       </header>
@@ -201,18 +212,35 @@ export default function LessonPlayer({ lesson, nextLessonId, prevLessonId, isNex
       {/* Main Content Area (Split Screen) */}
       <main className={`container ${styles.mainContent}`} style={layoutStyles}>
         
-        {/* Left: Theory/Markdown */}
+        {/* Left: Theory/Markdown Panel */}
         <div className={hasSandbox ? styles.theoryPanel : styles.theoryPanelFull}>
-          <div style={{ fontSize: '1.1rem', lineHeight: '1.8' }}>
+          <svg className={styles.cardCornerShape} width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <path d="M100 0 L100 100 L0 100" stroke="rgba(99, 102, 241, 0.15)" strokeWidth="1" strokeDasharray="4 4" />
+            <circle cx="80" cy="20" r="14" stroke="rgba(99, 102, 241, 0.2)" strokeWidth="1" />
+            <circle cx="80" cy="20" r="3" fill="#6366f1" opacity="0.5" />
+          </svg>
+          <div className={styles.cardHeaderTag}>
+            <span className={styles.cardDotTheory} />
+            <span>LEARNING CONCEPT</span>
+          </div>
+          <div style={{ fontSize: '1.05rem', lineHeight: '1.85', position: 'relative', zIndex: 2 }}>
             <MarkdownRenderer content={currentSlide.content} language={lesson.chapter.course.language} />
           </div>
         </div>
 
-        {/* Right: Sandbox Area */}
+        {/* Right: Interactive Sandbox Panel */}
         {hasSandbox && (
           <div className={styles.sandboxPanel}>
-             {/* Key trick: we use a React key based on slide ID to force remount the sandbox config. */}
-            <div key={currentSlide.id} style={{ width: '100%' }}>
+            <svg className={styles.cardCornerShape} width="100" height="100" viewBox="0 0 100 100" fill="none">
+              <rect x="55" y="10" width="35" height="35" rx="6" stroke="rgba(56, 189, 248, 0.18)" strokeWidth="1" transform="rotate(15 72 27)" />
+              <circle cx="72" cy="27" r="3.5" fill="#38bdf8" opacity="0.6" />
+            </svg>
+            <div className={styles.cardHeaderTag}>
+              <span className={styles.cardDotInteractive} />
+              <span>INTERACTIVE PLAYGROUND</span>
+            </div>
+            {/* Key trick: we use a React key based on slide ID to force remount the sandbox config. */}
+            <div key={currentSlide.id} style={{ width: '100%', position: 'relative', zIndex: 2 }}>
                <DynamicSandboxLoader configJson={currentSlide.sandboxConfigJson} />
             </div>
           </div>

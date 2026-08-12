@@ -126,7 +126,10 @@ export default function MarkdownRenderer({ content, language }: MarkdownRenderer
       color: 'var(--foreground)'
     }}>
       <style>{`
-        /* Scoped Markdown Styles */
+        .markdown-body > *:first-child {
+          margin-top: 0 !important;
+        }
+
         @keyframes dynamicStepPulse {
           0% {
             box-shadow: 0 0 0px rgba(245, 158, 11, 0), inset 0 0 0px rgba(245, 158, 11, 0);

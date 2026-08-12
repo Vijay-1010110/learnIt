@@ -120,4 +120,18 @@ Whenever a lesson or chapter is audited, fixed, or approved by the user, we log:
 
 ---
 
+### Entry 16 — [Visual Design & Typography] SVG Visual Text Font Sizes Matching Content Scale
+- **Initial Flaw**: Small font sizes (`11px` - `14px`) in SVG visual scenes appeared tiny and difficult to read on desktop screens compared to the large, bold left-panel markdown content text.
+- **Fix Applied**: Upgraded font sizes across all SVG visual scenes in `seed_ch10_trigonometry.ts` (minimum label size `16px-18px`, main formula/title size `18px-24px`, primary equations `24px-30px`).
+---
+
+### Entry 17 — [UI/UX & Performance] High-Performance Solid Cards vs Heavy Glassmorphism
+- **Initial Flaw**: Heavy `backdrop-filter: blur(...)` glassmorphism on cards and headers caused unnecessary GPU rendering overhead and made card interiors look muddy/dull against radial gradient page backgrounds.
+- **Fix Applied**: Removed `backdrop-filter: blur(...)` filters. Applied distinct solid card background fills (`#161e33` midnight indigo-slate for Theory, `#122336` midnight ocean-slate for Sandbox), top accent glowing strips (`3px solid #6366f1` / `#38bdf8`), 1px high-contrast borders, and lightweight corner SVG shape accents.
+- **Distilled Rule**: Do not use `backdrop-filter: blur(...)` on main content cards or headers. Use distinct solid card background colors with 1px borders, top accent strips, and lightweight SVG shape accents for high-contrast, butter-smooth rendering.
+
+---
+
 *Note: As new chapters are approved or revised, append new entries above and update `.agents/AGENTS.md`.*
+
+

@@ -117,4 +117,7 @@ Whenever a lesson, visual, or chapter is audited, fixed, or approved by the user
    - **Negative Axis Truncation**: Truncate unused negative axis spans to $-1.5$ units on positive-focused graphs to eliminate visual clutter.
    - **Distinct Function Line Colors**: Never color a function line green when the Y-axis is green; use Amber Gold (`#f59e0b`) or Coral Pink (`#f43f5e`).
    - **No 0-Slide 404 Routes**: Never seed empty placeholder chapters in the database.
+   - **Visual Typography Scale**: Never generate tiny font sizes in SVG visual scenes. Always match visual SVG font scale to content legibility (minimum font-size 16px for secondary labels, 18px-24px for key text/formulas, 24px-30px for primary titles).
+   - **High-Performance Solid Cards**: Do not use `backdrop-filter: blur(...)` on main content cards or headers. Use distinct solid card background colors (`#161e33` / `#122336`) with 1px borders, top accent strips (`3px solid #6366f1` / `#38bdf8`), and lightweight SVG shape accents for butter-smooth rendering.
 <!-- END:continuous-learning-rules -->
+
