@@ -287,15 +287,15 @@
   font-weight: 800;
   letter-spacing: 0.06em;
   color: var(--text-muted);
-  margin-bottom: 0.35rem;
-  padding-bottom: 0.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 0.15rem;
+  padding-bottom: 0;
+  border-bottom: none;
   position: relative;
   z-index: 2;
 }
 
 [data-theme='light'] .cardHeaderTag {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: none;
 }
 
 .cardDotTheory {
