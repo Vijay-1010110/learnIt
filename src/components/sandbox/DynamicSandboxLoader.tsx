@@ -95,7 +95,7 @@ export default function DynamicSandboxLoader({ configJson }: { configJson: strin
     <div style={{ 
       display: 'flex', 
       flexDirection: 'column', 
-      gap: '0.75rem', 
+      gap: '0.25rem', 
       width: layout.width || '100%', 
       maxWidth: layout.width ? 'none' : '900px', 
       margin: layout.float ? '1rem' : '0 auto',

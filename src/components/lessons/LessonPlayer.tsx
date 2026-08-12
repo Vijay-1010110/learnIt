@@ -214,16 +214,11 @@ export default function LessonPlayer({ lesson, nextLessonId, prevLessonId, isNex
         
         {/* Left: Theory/Markdown Panel */}
         <div className={hasSandbox ? styles.theoryPanel : styles.theoryPanelFull}>
-          <svg className={styles.cardCornerShape} width="100" height="100" viewBox="0 0 100 100" fill="none">
-            <path d="M100 0 L100 100 L0 100" stroke="rgba(99, 102, 241, 0.15)" strokeWidth="1" strokeDasharray="4 4" />
-            <circle cx="80" cy="20" r="14" stroke="rgba(99, 102, 241, 0.2)" strokeWidth="1" />
-            <circle cx="80" cy="20" r="3" fill="#6366f1" opacity="0.5" />
-          </svg>
           <div className={styles.cardHeaderTag}>
             <span className={styles.cardDotTheory} />
             <span>LEARNING CONCEPT</span>
           </div>
-          <div style={{ fontSize: '1.05rem', lineHeight: '1.85', position: 'relative', zIndex: 2 }}>
+          <div style={{ fontSize: '1.05rem', lineHeight: '1.85' }}>
             <MarkdownRenderer content={currentSlide.content} language={lesson.chapter.course.language} />
           </div>
         </div>
@@ -231,16 +226,12 @@ export default function LessonPlayer({ lesson, nextLessonId, prevLessonId, isNex
         {/* Right: Interactive Sandbox Panel */}
         {hasSandbox && (
           <div className={styles.sandboxPanel}>
-            <svg className={styles.cardCornerShape} width="100" height="100" viewBox="0 0 100 100" fill="none">
-              <rect x="55" y="10" width="35" height="35" rx="6" stroke="rgba(56, 189, 248, 0.18)" strokeWidth="1" transform="rotate(15 72 27)" />
-              <circle cx="72" cy="27" r="3.5" fill="#38bdf8" opacity="0.6" />
-            </svg>
             <div className={styles.cardHeaderTag}>
               <span className={styles.cardDotInteractive} />
               <span>INTERACTIVE PLAYGROUND</span>
             </div>
             {/* Key trick: we use a React key based on slide ID to force remount the sandbox config. */}
-            <div key={currentSlide.id} style={{ width: '100%', position: 'relative', zIndex: 2 }}>
+            <div key={currentSlide.id} style={{ width: '100%' }}>
                <DynamicSandboxLoader configJson={currentSlide.sandboxConfigJson} />
             </div>
           </div>

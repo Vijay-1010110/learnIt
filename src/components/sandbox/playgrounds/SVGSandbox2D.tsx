@@ -95,8 +95,8 @@ export default function SVGSandbox2D({ config }: { config: SVGSandboxConfig }) {
   const flexStr = config.layout?.width === '100%' ? '1 1 100%' : '1 1 50%';
 
   return (
-    <div className="svg-sandbox-container" style={{ flex: flexStr, minHeight: 'auto', display: 'flex', justifyContent: 'center', alignItems: 'flex-start', padding: '0.25rem 0' }}>
-      <svg width="100%" height="auto" viewBox={viewBox} preserveAspectRatio="xMidYMin meet" style={{ overflow: 'hidden', borderRadius: '8px', padding: '12px 6px 6px 6px', boxSizing: 'border-box' }}>
+    <div className="svg-sandbox-container" style={{ flex: flexStr, minHeight: 'auto', display: 'flex', justifyContent: 'center', alignItems: 'flex-start' }}>
+      <svg width="100%" height="auto" viewBox={viewBox} preserveAspectRatio="xMidYMin meet" style={{ overflow: 'hidden', borderRadius: '8px' }}>
         {config.objects?.map((obj) => {
           const AssetComponent = AssetMap[obj.assetType];
           if (!AssetComponent) return null;
