@@ -259,7 +259,7 @@
   flex-direction: var(--mcp-desktop-flex-dir, row);
   gap: 1rem;
   justify-content: center;
-  margin-top: 0.6rem;
+  margin-top: 1.5rem;
   margin-bottom: 4rem;
   max-width: 1380px;
   width: 100%;
@@ -360,7 +360,7 @@
 .sandboxPanel {
   width: var(--mcp-desktop-visual-width, 55%);
   position: sticky;
-  top: 55px;
+  top: 70px;
   align-self: flex-start;
   overflow: hidden;
   background: #122336;
