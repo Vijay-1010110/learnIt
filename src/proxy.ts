@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { verifyAuth } from './lib/auth';
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Prevent logged-in users from accessing login/signup pages
@@ -43,7 +43,6 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(new URL('/admin/login', request.url));
     }
   }
-
 
   // Protect /citadel-os-8x9q2 routes with Blackhole logic
   if (pathname.startsWith('/citadel-os-8x9q2')) {
