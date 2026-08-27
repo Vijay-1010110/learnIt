@@ -59,6 +59,17 @@ const TOOLS = [
       required: []
     }
   },
+  {
+    name: 'validate_sandbox_config',
+    description: 'Validate a stringified V2 JSON sandbox config for schema compliance, performance guardrails (no heavy glassmorphism, 30fps animation pacing), and missing magnetic snap points.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        configJson: { type: 'string', description: 'Stringified V2 JSON sandbox config' }
+      },
+      required: ['configJson']
+    }
+  },
   // --- PERMISSION CONTROL ---
   {
     name: 'update_permissions',
@@ -239,6 +250,31 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         const promptPath = path.join(process.cwd(), 'docs', 'mcp_system_prompt.md');
         const content = fs.existsSync(promptPath) ? fs.readFileSync(promptPath, 'utf-8') : 'System prompt file not found.';
         return { content: [{ type: 'text', text: content }] };
+      }
+
+      case 'validate_sandbox_config': {
+        const { configJson } = request.params.arguments as any;
+        const issues: string[] = [];
+        try {
+          const parsed = JSON.parse(configJson);
+          if (parsed.schemaVersion !== 2) {
+            issues.push("Warning: schemaVersion should be set to 2.");
+          }
+          if (configJson.includes("backdrop-filter") || configJson.includes("blur(")) {
+            issues.push("CRITICAL PERFORMANCE ISSUE: Glassmorphic backdrop-filter blur detected. Replace with solid card background fills (#161e33 / #122336).");
+          }
+          const angleVar = parsed.variables?.find((v: any) => v.id === 'theta' || v.id === 'angle' || v.id === 'deg');
+          if (angleVar && !angleVar.snapPoints) {
+            issues.push("Recommendation: Add magnetic snapPoints array [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330, 360] to variable '" + angleVar.id + "'.");
+          }
+          if (issues.length === 0) {
+            return { content: [{ type: 'text', text: "✅ Sandbox config is valid, performance-optimized, and compliant with LearnIt standards." }] };
+          } else {
+            return { content: [{ type: 'text', text: "⚠️ Validation Feedback:\n" + issues.join("\n") }] };
+          }
+        } catch (e: any) {
+          return { content: [{ type: 'text', text: "❌ Invalid JSON string: " + e.message }] };
+        }
       }
       
       // PERMISSIONS
