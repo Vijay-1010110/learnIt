@@ -13,13 +13,15 @@ These are the core React components that handle rendering and user interaction b
 | :--- | :--- | :--- | :--- |
 | **`2D_MATH`** | v1 / v2 | 2D Graphing Engine | Renders functions (`f(x)=sin(x)`), points, labels, and adjustable slider variables. |
 | **`3D_PHYSICS`** | v2 | 3D Physics Engine | Uses Three.js to render 3D scenes (e.g., vectors, particles). Supports `responsiveLayout`. |
-| **`SVG_SCENE`** | v2 | Interactive Vector Graphics | Animates SVG elements (e.g., gears, cannons) via mathematical bindings to variables. Supports `strokeDashoffset` bindings and `cx`/`cy` pivoting. |
+| **`SVG_SCENE`** | v2 | Direct Touch/Mouse Dragging Vector Engine | Direct canvas drag interaction on vectors & points. Magnetic angle snapping to $0^\circ, 30^\circ, 45^\circ, 60^\circ, 90^\circ, 180^\circ$ with crisp 10ms haptics. Animates SVG elements via mathematical bindings, `strokeDashoffset`, and `cx`/`cy` pivoting. |
 | **`EXPRESSION`** | v1 / v2 | Mathematical Expression Sandbox | Allows users to write and evaluate complex mathematical expressions dynamically. |
 | **`QUIZ`** | v2 | Interactive Quizzes | Overrides graphing tools to present multiple-choice or input-based questions. Supports pagination via a `config.quizzes` array, triggering confetti upon full completion. |
 | **`BAKED_ANIMATION`**| v3 | Media Player & Interactive Zones | Renders WebM, MP4, GIF, or SVG files. Supports **Interactive Click Zones** for "Observation Challenges" with win states and toast feedback. |
 | **`DRAG_AND_DROP`**| v3 | Virtual Measuring Tools | Renders a central video/image (`mediaUrl`) and provides a tray of draggable tools (e.g., Ruler, Scale). Dropping tools reveals quantitative properties. |
 | **`CLASSIFICATION`**| v3 | Category Sorting Activity | Renders a tray of draggable items and a grid of drop zones. Automatically validates drops based on `targetCategory` and fires success/failure toasts. |
 | **`FUNCTION_MACHINE`**| v4 | Interactive Function Visualization | Renders a flexible visual machine (Input -> Rule -> Output). Supports `BASIC`, `GROWING_CIRCLE`, `DRAG_DROP`, and `REVERSIBLE` modes. |
+| **`TRIG_WAVE_UNROLLER`**| v5 | Generalized Wave Function Engine | Abstract 30 FPS synchronized engine connecting unit circle rotations to unrolling wave graphs (Sine, Cosine, Harmonic Motion). |
+
 
 ---
 
