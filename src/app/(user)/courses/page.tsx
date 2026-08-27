@@ -24,17 +24,52 @@ export default async function PublicCourseCatalog() {
   // Fetch Roadmaps
   const roadmapsRaw = await prisma.roadmap.findMany({
     orderBy: { order: 'asc' },
-    include: {
+    select: {
+      id: true,
+      title: true,
+      description: true,
+      order: true,
+      language: true,
+      translationGroupId: true,
       levels: {
         orderBy: { order: 'asc' },
-        include: {
+        select: {
+          id: true,
+          title: true,
+          order: true,
+          language: true,
+          translationGroupId: true,
           courses: {
             orderBy: { order: 'asc' },
-            include: {
+            select: {
               course: {
-                include: {
-                  author: true,
-                  chapters: { include: { lessons: true } }
+                select: {
+                  id: true,
+                  title: true,
+                  description: true,
+                  language: true,
+                  translationGroupId: true,
+                  order: true,
+                  status: true,
+                  pricingType: true,
+                  price: true,
+                  hasFreeTrial: true,
+                  totalChapters: true,
+                  totalLessons: true,
+                  views: true,
+                  metadata: true,
+                  updatedAt: true,
+                  author: {
+                    select: {
+                      name: true,
+                      email: true
+                    }
+                  },
+                  _count: {
+                    select: {
+                      chapters: true
+                    }
+                  }
                 }
               }
             }
@@ -61,9 +96,33 @@ export default async function PublicCourseCatalog() {
       roadmapCourses: { none: {} },
       ...(isDev ? {} : { status: 'PUBLISHED' })
     },
-    include: {
-      author: true,
-      chapters: { include: { lessons: true } }
+    select: {
+      id: true,
+      title: true,
+      description: true,
+      language: true,
+      translationGroupId: true,
+      order: true,
+      status: true,
+      pricingType: true,
+      price: true,
+      hasFreeTrial: true,
+      totalChapters: true,
+      totalLessons: true,
+      views: true,
+      metadata: true,
+      updatedAt: true,
+      author: {
+        select: {
+          name: true,
+          email: true
+        }
+      },
+      _count: {
+        select: {
+          chapters: true
+        }
+      }
     },
     orderBy: { createdAt: 'desc' }
   });
@@ -116,10 +175,9 @@ export default async function PublicCourseCatalog() {
   const processedStandalone = filterByLocale(standaloneCourses);
 
   const renderCourseCard = (course: any, isTimeline = false, index = 0) => {
-    const totalLessons = course.chapters.reduce((acc: number, chap: any) => acc + chap.lessons.length, 0);
     const cardClass = isTimeline ? styles.timelineCard : styles.card;
-    const finalChapters = course.totalChapters > 0 ? course.totalChapters : course.chapters.length;
-    const finalLessons = course.totalLessons > 0 ? course.totalLessons : totalLessons;
+    const finalChapters = course.totalChapters > 0 ? course.totalChapters : (course._count?.chapters || 0);
+    const finalLessons = course.totalLessons || 0;
 
     return (
       <Link key={course.id} href={`/courses/${course.id}`} className={cardClass}>

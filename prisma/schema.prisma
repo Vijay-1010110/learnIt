@@ -190,6 +190,10 @@ model Course {
   publishRequests PublishRequest[]
   logs            CourseLog[]
   transactions    Transaction[]
+
+  @@index([status, language, order])
+  @@index([status, createdAt])
+  @@index([authorId])
 }
 
 model Chapter {
@@ -205,6 +209,8 @@ model Chapter {
   difficultyLevel Int     @default(0)
 
   lessons Lesson[]
+
+  @@index([courseId, order])
 }
 
 model Lesson {
@@ -220,6 +226,8 @@ model Lesson {
   difficultyLevel Int     @default(0)
 
   slides Slide[]
+
+  @@index([chapterId, order])
 }
 
 model Slide {
@@ -244,6 +252,8 @@ model Slide {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([lessonId, order])
 }
 
 model Enrollment {
@@ -261,6 +271,8 @@ model Enrollment {
   updatedAt DateTime @updatedAt
 
   @@unique([userId, courseId])
+  @@index([userId, status])
+  @@index([courseId])
 }
 
 model PublishRequest {
